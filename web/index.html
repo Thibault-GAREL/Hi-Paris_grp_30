@@ -1,0 +1,624 @@
+<!doctype html>
+<!--
+  The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center
+  Copyright (C) 2026 Hi!ckathon #7, Group 30. LGPL-3.0-or-later, see LICENSE.
+-->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les parlements parlent-ils comme ChatGPT ? · Hi!ckathon #7, groupe 30</title>
+  <meta name="description" content="Le vocabulaire typique des LLM dans 573 644 discours parlementaires (Congrès américain, Assemblée nationale, Sénat, Chambre des communes), 2012 à 2026.">
+  <!-- Theme and language before the first paint, so the page never flashes. -->
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('darkMode');
+        var dark = s === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : s === 'true';
+        if (dark) document.documentElement.classList.add('dark');
+        if (localStorage.getItem('hickathon30-lang') === 'en') document.documentElement.lang = 'en';
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">Hi!ckathon #7 · <span lang="fr">Groupe 30</span><span lang="en">Group 30</span></div>
+    <nav class="site-nav">
+      <a href="#top">🏠 <span lang="fr">Accueil</span><span lang="en">Home</span></a>
+      <a href="#overview">📈 <span lang="fr">Vue d'ensemble</span><span lang="en">Overview</span></a>
+      <a href="#us">🗽 <span lang="fr">États-Unis</span><span lang="en">United States</span></a>
+      <a href="#europe">🏛️ Europe</a>
+      <a href="#controls">🧪 <span lang="fr">Contrôles</span><span lang="en">Checks</span></a>
+      <a href="#method">🧭 <span lang="fr">Méthode</span><span lang="en">Method</span></a>
+    </nav>
+    <div class="toggles">
+      <button id="lang-toggle" class="icon-btn lang" type="button">
+        <span aria-hidden="true"><span lang="fr">EN</span><span lang="en">FR</span></span>
+        <span class="sr-only"><span lang="fr">Passer en anglais</span><span lang="en">Switch to French</span></span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button">
+        <span class="moon" aria-hidden="true">🌙</span><span class="sun" aria-hidden="true">☀️</span>
+        <span class="sr-only"><span lang="fr">Basculer le mode sombre</span><span lang="en">Toggle dark mode</span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========================================================== HERO -->
+  <section class="hero">
+    <span class="kicker">Hi!ckathon #7 · <span lang="fr">IA et démocratie</span><span lang="en">AI and democracy</span></span>
+    <h1><span lang="fr">Les parlements parlent-ils comme ChatGPT ?</span><span lang="en">Do parliaments talk like ChatGPT?</span></h1>
+    <p class="lead" lang="fr">
+      Depuis la sortie de ChatGPT, le 30 novembre 2022, quelques mots sont devenus la signature des textes écrits avec une IA :
+      « delve », « testament », « crucial », « unwavering ». Nous avons compté ces mots dans
+      <strong><span data-stat="corpus"></span> discours</strong> prononcés de 2012 à 2026 au Congrès américain,
+      à l'Assemblée nationale, au Sénat et à la Chambre des communes britannique.
+    </p>
+    <p class="lead" lang="en">
+      Since ChatGPT came out on 30 November 2022, a few words have become the signature of AI-written text:
+      "delve", "testament", "crucial", "unwavering". We counted these words in
+      <strong><span data-stat="corpus"></span> speeches</strong> given from 2012 to 2026 in the US Congress,
+      the French National Assembly, the French Senate and the UK House of Commons.
+    </p>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="tile-value"><span class="swatch" style="background:var(--s-us)"></span><span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span></div>
+        <div class="tile-label" lang="fr">Congrès américain en 2024 : mots typiques des LLM par rapport à la tendance d'avant ChatGPT (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</div>
+        <div class="tile-label" lang="en">US Congress in 2024: typical LLM words against the pre-ChatGPT trend (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</div>
+      </div>
+      <div class="tile">
+        <div class="tile-value"><span class="swatch" style="background:var(--s-us)"></span><span data-stat="test|share_gap|real|us_congress|2024|pts"></span></div>
+        <div class="tile-label" lang="fr">de discours du Congrès avec un mot marqueur en 2024 (<span data-stat="test|share_observed|real|us_congress|2024|pct"></span> au lieu de <span data-stat="test|share_expected|real|us_congress|2024|pct"></span>). C'est une borne basse de la part des discours touchés.</div>
+        <div class="tile-label" lang="en">more Congress speeches with a marker word in 2024 (<span data-stat="test|share_observed|real|us_congress|2024|pct"></span> instead of <span data-stat="test|share_expected|real|us_congress|2024|pct"></span>). A lower bound on the share of speeches touched.</div>
+      </div>
+      <div class="tile">
+        <div class="tile-value"><span class="swatch" style="background:var(--s-an)"></span><span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span></div>
+        <div class="tile-label" lang="fr">Assemblée nationale en 2024, non significatif (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>). Sénat en 2025 : <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>).</div>
+        <div class="tile-label" lang="en">French National Assembly in 2024, not significant (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>). French Senate in 2025: <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>).</div>
+      </div>
+      <div class="tile">
+        <div class="tile-value"><span data-stat="placebo"></span></div>
+        <div class="tile-label" lang="fr">test placebo significatif : même calcul avec un faux point de rupture en 2017 et 2018, quand aucun LLM n'existait.</div>
+        <div class="tile-label" lang="en">significant placebo test: same computation with a fake break in 2017 and 2018, when no LLM existed.</div>
+      </div>
+    </div>
+
+    <div class="key-points">
+      <strong lang="fr">En bref</strong><strong lang="en">In short</strong>
+      <ul lang="fr">
+        <li><strong>Congrès américain :</strong> le vocabulaire typique des LLM décolle en 2024, et la hausse résiste à tous nos contrôles.</li>
+        <li><strong>Des mots d'éloge :</strong> ceux qui montent le plus sont « unwavering », « testament », « promising », « remarkable ». Ils apparaissent surtout dans des hommages, un genre souvent rédigé à l'écrit.</li>
+        <li><strong>Parlement français :</strong> rien de significatif. Les mots qui montent en 2024 sont des sujets (fin de vie, crise agricole), pas un style.</li>
+        <li><strong>« critical », notre intuition de départ,</strong> est un mauvais marqueur : il monte depuis 2012 pour des raisons politiques.</li>
+      </ul>
+      <ul lang="en">
+        <li><strong>US Congress:</strong> typical LLM vocabulary takes off in 2024, and the rise survives every check we ran.</li>
+        <li><strong>Words of praise:</strong> the fastest risers are "unwavering", "testament", "promising", "remarkable". They mostly appear in tributes, a genre often drafted in writing.</li>
+        <li><strong>French Parliament:</strong> nothing significant. The words that rise in 2024 are topics (end of life, farming crisis), not a style.</li>
+        <li><strong>"critical", our first intuition,</strong> is a poor marker: it has been rising since 2012 for political reasons.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========================================================== OVERVIEW -->
+  <section id="overview">
+    <h2>📈 <span lang="fr">Vue d'ensemble</span><span lang="en">Overview</span></h2>
+
+    <div class="card" id="chart-overview">
+      <h3><span lang="fr">Indice du vocabulaire LLM, par semestre</span><span lang="en">LLM vocabulary index, by half-year</span></h3>
+      <p class="card-sub" lang="fr">100 = niveau moyen de 2016 à 2022 dans chaque parlement. Survolez la courbe pour lire les valeurs, cliquez sur un parlement pour le masquer.</p>
+      <p class="card-sub" lang="en">100 = average level of 2016 to 2022 in each parliament. Hover the chart to read the values, click a parliament to hide it.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="index-overview"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>On fixe à l'avance une liste de mots typiques des LLM, tirée d'études publiées : 28 mots anglais (« delve », « testament », « crucial », « unwavering »…) et 18 mots français, notre traduction de ces mêmes mots.</li>
+            <li>Dans chaque discours, on compte ces mots sous toutes leurs formes (« delve », « delves », « delved », « delving »).</li>
+            <li>On additionne par parlement et par semestre, puis on divise par le nombre total de mots. On obtient des occurrences par million de mots, ce qui neutralise la longueur des discours.</li>
+            <li>On divise par la moyenne de 2016 à 2022 du même parlement et on multiplie par 100. 100 est donc le niveau habituel d'avant ChatGPT.</li>
+            <li>Un semestre avec moins de 500 discours est retiré, il serait trop bruité.</li>
+          </ol>
+          <ol lang="en">
+            <li>We fix in advance a list of typical LLM words, taken from published studies: 28 English words ("delve", "testament", "crucial", "unwavering"…) and 18 French words, our translation of the same words.</li>
+            <li>In every speech, we count these words in all their forms ("delve", "delves", "delved", "delving").</li>
+            <li>We sum per parliament and per half-year, then divide by the total number of words. This gives occurrences per million words, which cancels out the length of the speeches.</li>
+            <li>We divide by the 2016 to 2022 average of the same parliament and multiply by 100. So 100 is the usual level before ChatGPT.</li>
+            <li>A half-year with fewer than 500 speeches is dropped, it would be too noisy.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>Au-dessus de 100, le parlement utilise plus ces mots que d'habitude. 200 veut dire deux fois plus.</li>
+            <li>Chaque parlement est comparé à lui-même. On compare des évolutions, pas des niveaux : une liste anglaise et une liste française ne se comparent pas mot pour mot.</li>
+            <li>Un semestre isolé bouge beaucoup, souvent de 25 % autour de 100. Ce qui compte, c'est un écart net et durable.</li>
+            <li>Le trait gris marque la sortie de ChatGPT. C'est un repère de date, pas la preuve qu'un modèle a été utilisé.</li>
+          </ul>
+          <ul lang="en">
+            <li>Above 100, the parliament uses these words more than usual. 200 means twice as much.</li>
+            <li>Each parliament is compared with itself. We compare changes, not levels: an English list and a French list cannot be compared word for word.</li>
+            <li>A single half-year moves a lot, often 25% around 100. What matters is a clear and lasting gap.</li>
+            <li>The grey line marks the release of ChatGPT. It is a date, not a proof that a model was used.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_markers.py</code> : <code>EN_MARKERS</code>, <code>FR_MARKERS</code> <span lang="fr">(les listes et leurs sources)</span><span lang="en">(the lists and their sources)</span></li>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>count_markers</code>, <code>aggregate</code>, <code>marker_index</code></li>
+            <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>count_all_sources</code></li>
+            <li><span lang="fr">Figure statique pour le papier :</span><span lang="en">Static figure for the paper:</span> <code>fig1_marker_index.pdf</code> (<code>plots.py</code>, <code>plot_marker_index</code>)</li>
+          </ul>
+
+          <details class="inner">
+            <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
+            <div data-table="index" data-sources="us_congress,assemblee,senat,uk_commons"></div>
+          </details>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================== UNITED STATES -->
+  <section id="us">
+    <h2>🗽 <span lang="fr">Parlement américain</span><span lang="en">US Congress</span></h2>
+    <p class="section-intro" lang="fr">
+      Le compte rendu du Congrès (Congressional Record) publie les interventions en séance, mais aussi des textes écrits ajoutés après coup :
+      hommages, félicitations, annonces. Nos fichiers contiennent environ 5 000 à 6 000 discours du Congrès par an.
+    </p>
+    <p class="section-intro" lang="en">
+      The Congressional Record publishes the speeches given on the floor, but also written texts added afterwards:
+      tributes, congratulations, announcements. Our files hold about 5,000 to 6,000 Congress speeches per year.
+    </p>
+
+    <!-- US index -->
+    <div class="card" id="chart-us-index">
+      <h3><span lang="fr">Indice du vocabulaire LLM au Congrès</span><span lang="en">LLM vocabulary index in the US Congress</span></h3>
+      <p class="card-sub" lang="fr">Par semestre, 100 = moyenne de 2016 à 2022. Les traits gris marquent les sorties publiques de modèles.</p>
+      <p class="card-sub" lang="en">By half-year, 100 = 2016 to 2022 average. Grey lines mark public model releases.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="index-us"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>Le même indice que la vue d'ensemble, pour le Congrès seul : les 28 mots anglais, par million de mots, 100 = moyenne de 2016 à 2022.</li>
+            <li>Le test statistique se fait par année. On trace la droite de tendance de 2016 à 2022 (moindres carrés), on la prolonge, et on compare chaque année après 2022 à ce prolongement.</li>
+            <li>Le z-score divise l'écart par son incertitude. Celle-ci combine le bruit de comptage de l'année testée et le bruit de la tendance d'une année sur l'autre. Au-delà de 2, l'écart a peu de chances d'être dû au hasard.</li>
+          </ol>
+          <ol lang="en">
+            <li>The same index as the overview, for the Congress alone: the 28 English words, per million words, 100 = 2016 to 2022 average.</li>
+            <li>The statistical test works per year. We fit the 2016 to 2022 trend line (least squares), extend it, and compare every year after 2022 with this extension.</li>
+            <li>The z-score divides the gap by its uncertainty, which combines the counting noise of the tested year and the year to year noise of the trend. Above 2, the gap is unlikely to come from chance.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>L'indice reste autour de 100 jusqu'en 2023, puis monte à <span data-stat="index|us_congress|2023-H2"></span> au 2e semestre 2023 et à <span data-stat="index|us_congress|2024-H1"></span> au 1er semestre 2024.</li>
+            <li>Par année : 2023 donne <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> la tendance (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), 2024 donne <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
+            <li>La hausse arrive environ un an après ChatGPT. Cela colle avec une adoption progressive des outils, pas avec un modèle précis : les sorties de modèles sont des repères, on ne peut pas dire lequel a été utilisé.</li>
+            <li>Nos données du Congrès s'arrêtent fin 2024. On ne peut donc pas encore voir de stabilisation.</li>
+          </ul>
+          <ul lang="en">
+            <li>The index stays around 100 until 2023, then climbs to <span data-stat="index|us_congress|2023-H2"></span> in H2 2023 and <span data-stat="index|us_congress|2024-H1"></span> in H1 2024.</li>
+            <li>Per year: 2023 gives <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> the trend (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), 2024 gives <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
+            <li>The rise comes about a year after ChatGPT. This fits a gradual adoption of the tools, not one specific model: the releases are landmarks, we cannot tell which model was used.</li>
+            <li>Our Congress data stop at the end of 2024, so a plateau cannot be seen yet.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>marker_index</code>, <code>linear_counterfactual</code>, <code>excess</code></li>
+            <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>test_marker_set</code></li>
+            <li><code>src/config.py</code> : <code>LLM_BASELINE_START</code>, <code>LLM_BASELINE_END</code>, <code>LLM_MODEL_RELEASES</code></li>
+          </ul>
+
+          <details class="inner">
+            <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
+            <div data-table="index" data-sources="us_congress"></div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <!-- US words -->
+    <div class="card" id="chart-us-words">
+      <h3><span lang="fr">Mot par mot</span><span lang="en">Word by word</span></h3>
+      <p class="card-sub" lang="fr">Choisissez un mot. La Chambre des communes (jusqu'en 2019) sert de point de comparaison d'avant ChatGPT. Cliquez sur une ligne du tableau pour afficher son mot.</p>
+      <p class="card-sub" lang="en">Pick a word. The House of Commons (until 2019) is a pre-ChatGPT point of comparison. Click a table row to show its word.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+      <div class="word-table"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="words-us" data-word="unwavering"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>Pour le mot choisi, on compte toutes ses formes dans le texte mis en minuscules, puis on divise par le nombre de mots de l'année : occurrences par million de mots.</li>
+            <li>Avant de compter, on efface « critical race theory », « critical minerals », « critical infrastructure », « critical care » et « critical access ». Un débat politique ne doit pas passer pour un style.</li>
+            <li>Le tableau compare 2024 à la moyenne de 2016 à 2022. Il est trié par hausse en occurrences par million de mots, pour qu'un mot rare (quelques emplois par an) ne passe pas devant avec un gros ratio. C'est une lecture simple. Le test rigoureux, avec la tendance prolongée et le z-score, porte sur l'ensemble des mots (carte précédente).</li>
+          </ol>
+          <ol lang="en">
+            <li>For the chosen word, we count all its forms in the lower-cased text, then divide by the number of words of the year: occurrences per million words.</li>
+            <li>Before counting, we erase "critical race theory", "critical minerals", "critical infrastructure", "critical care" and "critical access". A policy debate must not pass for a style.</li>
+            <li>The table compares 2024 with the 2016 to 2022 average. It is sorted by the rise in occurrences per million words, so that a rare word (a few uses a year) does not lead with a large ratio. It is a simple reading. The rigorous test, with the extended trend and the z-score, covers the whole word set (previous card).</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>« unwavering » (<span data-stat="wordratio|us_congress|unwavering"></span>), « testament » (<span data-stat="wordratio|us_congress|testament"></span>) et « crucial » (<span data-stat="wordratio|us_congress|crucial"></span>) font les plus grands sauts en 2024.</li>
+            <li>« comprehensive » (<span data-stat="wordratio|us_congress|comprehensive"></span>) et « robust » (<span data-stat="wordratio|us_congress|robust"></span>) ne bougent pas : tous les mots repérés dans les articles scientifiques ne passent pas dans les discours politiques.</li>
+            <li>« critical » est un contrôle, hors de l'indice. Même nettoyé des sujets politiques, il monte régulièrement depuis 2012, avant ChatGPT.</li>
+            <li>La Chambre des communes reste plate jusqu'en 2019 pour la plupart des mots. C'est le comportement attendu sans LLM.</li>
+          </ul>
+          <ul lang="en">
+            <li>"unwavering" (<span data-stat="wordratio|us_congress|unwavering"></span>), "testament" (<span data-stat="wordratio|us_congress|testament"></span>) and "crucial" (<span data-stat="wordratio|us_congress|crucial"></span>) make the largest jumps in 2024.</li>
+            <li>"comprehensive" (<span data-stat="wordratio|us_congress|comprehensive"></span>) and "robust" (<span data-stat="wordratio|us_congress|robust"></span>) do not move: not every word spotted in scientific papers carries over to political speeches.</li>
+            <li>"critical" is a control, left out of the index. Even cleaned of policy topics, it has been rising steadily since 2012, before ChatGPT.</li>
+            <li>The House of Commons stays flat until 2019 for most words. That is the expected behaviour without LLMs.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_markers.py</code> : <code>EN_MARKERS</code>, <code>EN_CONTROLS</code>, <code>EN_CONFOUNDS</code></li>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>count_markers</code>, <code>word_rates</code></li>
+            <li><span lang="fr">Figure statique :</span><span lang="en">Static figure:</span> <code>fig2_words_en.pdf</code> (<code>plot_word_rates</code>)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- US excess words -->
+    <div class="card" id="chart-us-excess">
+      <h3><span lang="fr">Les mots qui montent le plus en 2024, sans liste a priori</span><span lang="en">The fastest rising words in 2024, with no list set in advance</span></h3>
+      <p class="card-sub" lang="fr">Part des discours qui contiennent le mot en 2024, divisée par ce que prévoit la tendance. En gras : mots de notre liste a priori. <span data-stat="excess|us_congress|count"></span> mots passent le test, <span data-stat="excess|us_congress|replication"></span> sont retrouvés sur la partie test.</p>
+      <p class="card-sub" lang="en">Share of speeches containing the word in 2024, divided by what the trend predicts. Bold: words of our a priori list. <span data-stat="excess|us_congress|count"></span> words pass the test, <span data-stat="excess|us_congress|replication"></span> are found again on the test split.</p>
+      <div class="chart-box" data-source="us_congress"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="excess-us"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>On prend tout le vocabulaire écrit en minuscules, mots de 3 lettres ou plus. Les mots qui commencent par une majuscule sont exclus d'office : aucun nom de personne ne peut entrer dans l'analyse.</li>
+            <li>Pour chaque mot et chaque année, on calcule la part des discours qui le contiennent, sur la partie « train » des données seulement.</li>
+            <li>On prolonge la tendance de 2016 à 2022 jusqu'en 2024 et on garde les mots au moins 1,5 fois au-dessus, avec z ≥ 4 et au moins 30 discours.</li>
+            <li>On refait le calcul sur la partie « test », que la découverte n'a jamais vue. Un mot est retrouvé si son ratio y dépasse 1 avec z > 2. Seuls les mots retrouvés sont affichés.</li>
+          </ol>
+          <ol lang="en">
+            <li>We take the whole lower-case vocabulary, words of 3 letters or more. Words starting with a capital letter are left out by design: no person's name can enter the analysis.</li>
+            <li>For every word and every year, we compute the share of speeches containing it, on the "train" split of the data only.</li>
+            <li>We extend the 2016 to 2022 trend to 2024 and keep the words at least 1.5 times above it, with z ≥ 4 and at least 30 speeches.</li>
+            <li>We redo the computation on the "test" split, never seen by the discovery. A word is found again if its ratio there is above 1 with z > 2. Only the words found again are shown.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>C'est « toutes causes confondues » : un mot peut monter pour une raison de style ou de sujet.</li>
+            <li>Ici, presque tous sont des mots d'éloge : « promising », « demonstrating », « skills », « bright », « congratulate », « journey », « success », « remarkable ». Ils évoquent des hommages et des félicitations, un genre souvent rédigé à l'avance, là où un LLM s'utilise le plus facilement. C'est une hypothèse, à vérifier sur un échantillon de discours, sans jamais nommer personne.</li>
+            <li>« unwavering », « testament » et « crucial » sont à la fois dans notre liste a priori et dans la découverte : deux méthodes indépendantes pointent vers eux.</li>
+            <li>« opposition » et « claim » ressemblent plutôt à des sujets politiques.</li>
+          </ul>
+          <ul lang="en">
+            <li>This is "all causes": a word can rise because of style or because of a topic.</li>
+            <li>Here, almost all of them are words of praise: "promising", "demonstrating", "skills", "bright", "congratulate", "journey", "success", "remarkable". They suggest tributes and congratulations, a genre often written in advance, where an LLM is easiest to use. This is a hypothesis, to check on a sample of speeches, without ever naming anyone.</li>
+            <li>"unwavering", "testament" and "crucial" are both in our a priori list and in the discovery: two independent methods point at them.</li>
+            <li>"opposition" and "claim" look more like policy topics.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>LOWERCASE_WORD</code>, <code>yearly_document_counts</code>, <code>discover_excess_words</code></li>
+            <li><code>src/config.py</code> : <code>LLM_DISCOVERY_MIN_RATIO</code>, <code>LLM_DISCOVERY_MIN_Z</code>, <code>LLM_DISCOVERY_MIN_DOCS</code></li>
+            <li><span lang="fr">Figure statique :</span><span lang="en">Static figure:</span> <code>fig4_excess_words.pdf</code> (<code>plot_excess_words</code>)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================== EUROPE -->
+  <section id="europe">
+    <h2>🏛️ <span lang="fr">Parlements européens</span><span lang="en">European parliaments</span></h2>
+    <p class="section-intro" lang="fr">
+      <strong>France :</strong> l'Assemblée nationale (données jusqu'en 2024) et le Sénat (jusqu'en juin 2026).
+      <strong>Royaume-Uni :</strong> la Chambre des communes, mais nos données s'arrêtent en 2019, avant ChatGPT. Elle sert donc de témoin : sans LLM, l'indice doit rester autour de 100.
+      L'Italie (fichier <code>x_Italia</code>) s'arrête en septembre 2022, deux mois avant ChatGPT, et les données allemandes annoncées n'ont pas été fournies. Aucune des deux ne peut répondre à la question.
+    </p>
+    <p class="section-intro" lang="en">
+      <strong>France:</strong> the National Assembly (data until 2024) and the Senate (until June 2026).
+      <strong>United Kingdom:</strong> the House of Commons, but our data stop in 2019, before ChatGPT. It is therefore a control: without LLMs, the index should stay around 100.
+      Italy (file <code>x_Italia</code>) stops in September 2022, two months before ChatGPT, and the announced German data were not delivered. Neither can answer the question.
+    </p>
+
+    <!-- Europe index -->
+    <div class="card" id="chart-eu-index">
+      <h3><span lang="fr">Indice du vocabulaire LLM en Europe</span><span lang="en">LLM vocabulary index in Europe</span></h3>
+      <p class="card-sub" lang="fr">Par semestre, 100 = moyenne de 2016 à 2022 (2016 à 2019 pour les Communes). Liste française pour l'Assemblée et le Sénat, liste anglaise pour les Communes.</p>
+      <p class="card-sub" lang="en">By half-year, 100 = 2016 to 2022 average (2016 to 2019 for the Commons). French list for the Assembly and the Senate, English list for the Commons.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="index-europe"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>Le même indice que la vue d'ensemble. Pour la France, la liste compte 18 mots traduits par nous : « crucial », « primordial », « incontournable », « indéfectible » (unwavering), « témoigne de » (testament to), « naviguer », « paysage », « robuste », « holistique », « pilier », « levier »…</li>
+            <li>Aucune liste française publiée n'existe. Cette liste est donc une hypothèse, que la découverte sans a priori (plus bas) vient vérifier.</li>
+            <li>Le test par année est le même qu'aux États-Unis : tendance de 2016 à 2022 prolongée, écart, z-score.</li>
+          </ol>
+          <ol lang="en">
+            <li>The same index as the overview. For France, the list holds 18 words we translated: "crucial", "primordial", "incontournable", "indéfectible" (unwavering), "témoigne de" (testament to), "naviguer", "paysage", "robuste", "holistique", "pilier", "levier"…</li>
+            <li>No published French list exists, so this list is a hypothesis, checked by the discovery with no list set in advance (below).</li>
+            <li>The yearly test is the same as for the United States: 2016 to 2022 trend extended, gap, z-score.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>Assemblée nationale, 2024 : <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> la tendance (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), dans le bruit habituel.</li>
+            <li>Sénat, 2025 : <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), puis 2026 : <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. Le Sénat oscille fortement d'un semestre à l'autre, déjà avant 2022.</li>
+            <li>La Chambre des communes reste autour de 100 de 2012 à 2019 : c'est ce qu'on attend sans LLM.</li>
+            <li>Une piste pour expliquer l'écart avec les États-Unis : les comptes rendus français transcrivent surtout de l'oral, alors que le Congrès publie aussi des textes écrits.</li>
+          </ul>
+          <ul lang="en">
+            <li>National Assembly, 2024: <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> the trend (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), within the usual noise.</li>
+            <li>Senate, 2025: <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), then 2026: <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. The Senate swings widely from one half-year to the next, already before 2022.</li>
+            <li>The House of Commons stays around 100 from 2012 to 2019: what we expect without LLMs.</li>
+            <li>One lead to explain the gap with the United States: French records mostly transcribe spoken words, while the Congress also publishes written texts.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_markers.py</code> : <code>FR_MARKERS</code>, <code>LANGUAGE_OF_SOURCE</code></li>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>marker_index</code>, <code>excess</code></li>
+          </ul>
+
+          <details class="inner">
+            <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
+            <div data-table="index" data-sources="assemblee,senat,uk_commons"></div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <!-- French words -->
+    <div class="card" id="chart-fr-words">
+      <h3><span lang="fr">Mot par mot, Parlement français</span><span lang="en">Word by word, French Parliament</span></h3>
+      <p class="card-sub" lang="fr">Choisissez un mot, ou cliquez sur une ligne du tableau. Assemblée nationale et Sénat sur la même courbe.</p>
+      <p class="card-sub" lang="en">Pick a word, or click a table row. National Assembly and Senate on the same chart.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+      <div class="word-table"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="words-france" data-word="crucial"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>Comme pour l'anglais : toutes les formes du mot (« crucial », « cruciale », « cruciaux », « cruciales »), par million de mots et par an.</li>
+            <li>« témoigne de » n'est compté que suivi de « de », « du », « des » ou « d' », comme « testament to » en anglais.</li>
+            <li>Le tableau compare 2024 à la moyenne de 2016 à 2022, pour l'Assemblée et pour le Sénat. Il est trié par hausse à l'Assemblée, en occurrences par million de mots.</li>
+          </ol>
+          <ol lang="en">
+            <li>As for English: every form of the word ("crucial", "cruciale", "cruciaux", "cruciales"), per million words and per year.</li>
+            <li>"témoigne de" is only counted when followed by "de", "du", "des" or "d'", like "testament to" in English.</li>
+            <li>The table compares 2024 with the 2016 to 2022 average, for the Assembly and for the Senate. It is sorted by the rise in the Assembly, in occurrences per million words.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>« crucial » est le seul mot qui monte nettement à l'Assemblée : de <span data-stat="word|assemblee|crucial|2022"></span> à <span data-stat="word|assemblee|crucial|2024"></span> occurrences par million de mots entre 2022 et 2024. Le Sénat suit plus faiblement.</li>
+            <li>« témoigne de » monte dès 2021, avant ChatGPT. On ne peut pas l'attribuer aux LLM.</li>
+            <li>Les autres mots restent dans leur bruit habituel. Un seul mot qui monte ne suffit pas à conclure, d'où le test sur l'ensemble de la liste.</li>
+          </ul>
+          <ul lang="en">
+            <li>"crucial" is the only word that clearly rises in the Assembly: from <span data-stat="word|assemblee|crucial|2022"></span> to <span data-stat="word|assemblee|crucial|2024"></span> occurrences per million words between 2022 and 2024. The Senate follows more weakly.</li>
+            <li>"témoigne de" rises from 2021, before ChatGPT. It cannot be put down to LLMs.</li>
+            <li>The other words stay within their usual noise. One rising word is not enough to conclude, hence the test on the whole list.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_markers.py</code> : <code>FR_MARKERS</code></li>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>word_rates</code></li>
+            <li><span lang="fr">Figure statique :</span><span lang="en">Static figure:</span> <code>fig3_words_fr.pdf</code> (<code>plot_word_rates</code>)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <!-- French excess words -->
+    <div class="card" id="chart-fr-excess">
+      <h3><span lang="fr">Les mots qui montent le plus en 2024, Parlement français</span><span lang="en">The fastest rising words in 2024, French Parliament</span></h3>
+      <p class="card-sub" lang="fr">Même méthode qu'aux États-Unis : découverte sur la partie train, vérification sur la partie test. Assemblée : <span data-stat="excess|assemblee|count"></span> mots, <span data-stat="excess|assemblee|replication"></span> retrouvés. Sénat : <span data-stat="excess|senat|count"></span> mot.</p>
+      <p class="card-sub" lang="en">Same method as for the United States: discovery on the train split, check on the test split. Assembly: <span data-stat="excess|assemblee|count"></span> words, <span data-stat="excess|assemblee|replication"></span> found again. Senate: <span data-stat="excess|senat|count"></span> words.</p>
+      <h4 style="margin-top:.5rem"><span class="sw" style="background:var(--s-an);margin-right:.4rem"></span><span lang="fr">Assemblée nationale</span><span lang="en">National Assembly</span></h4>
+      <div class="chart-box" data-source="assemblee"></div>
+      <h4><span class="sw" style="background:var(--s-senat);margin-right:.4rem"></span><span lang="fr">Sénat</span><span lang="en">Senate</span></h4>
+      <div class="chart-box" data-source="senat"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="excess-france"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <p lang="fr">Exactement la même découverte qu'aux États-Unis, sur le vocabulaire français en minuscules (accents compris) : part des discours qui contiennent chaque mot, tendance de 2016 à 2022 prolongée jusqu'en 2024, seuils (ratio ≥ 1,5, z ≥ 4, au moins 30 discours), puis vérification sur la partie test.</p>
+          <p lang="en">Exactly the same discovery as for the United States, on the lower-case French vocabulary (accents included): share of speeches containing each word, 2016 to 2022 trend extended to 2024, thresholds (ratio ≥ 1.5, z ≥ 4, at least 30 speeches), then a check on the test split.</p>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>À l'Assemblée, tous les mots qui montent en 2024 sont des sujets. Le projet de loi sur la fin de vie : « létale », « palliatifs », « euthanasie », « mourir », « anticipées », « directives », « assisté ». La crise agricole : « élevage », « agriculture », « exploitations », « normes ».</li>
+            <li>Aucun de ces mots n'est dans notre liste de style.</li>
+            <li>Au Sénat, aucun mot ne passe le test en 2024.</li>
+            <li>Conclusion : en 2024, le vocabulaire des chambres françaises bouge avec l'actualité, pas avec le style des LLM.</li>
+          </ul>
+          <ul lang="en">
+            <li>In the Assembly, every word that rises in 2024 is a topic. The end of life bill: "létale" (lethal), "palliatifs" (palliative), "euthanasie", "mourir" (to die), "anticipées", "directives", "assisté" (assisted). The farming crisis: "élevage" (livestock), "agriculture", "exploitations" (farms), "normes" (standards).</li>
+            <li>None of these words is in our style list.</li>
+            <li>In the Senate, no word passes the test in 2024.</li>
+            <li>Conclusion: in 2024, the vocabulary of the French chambers moves with the news, not with the LLM style.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>yearly_document_counts</code>, <code>discover_excess_words</code></li>
+            <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>discover_all_sources</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================== CONTROLS -->
+  <section id="controls">
+    <h2>🧪 <span lang="fr">Contrôles de robustesse</span><span lang="en">Robustness checks</span></h2>
+
+    <div class="card" id="tests">
+      <h3><span lang="fr">Tous les tests statistiques</span><span lang="en">Every statistical test</span></h3>
+      <p class="card-sub" lang="fr">Ensemble de la liste de mots, par parlement et par année. En gras : |z| ≥ 2. Choisissez les tests à afficher.</p>
+      <p class="card-sub" lang="en">Whole word list, per parliament and per year. Bold: |z| ≥ 2. Pick the tests to show.</p>
+      <div class="chips"></div>
+      <div class="tests-table"></div>
+
+      <details class="explain" data-title-fr="Reproduire et comprendre ce tableau" data-title-en="Reproduce and understand this table">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="tests"></div>
+          <div class="cmd-step">
+            <p lang="fr">5. Vérifier que les calculs font ce qu'ils annoncent (8 tests unitaires sur des données fabriquées à la main) :</p>
+            <p lang="en">5. Check that the computations do what they claim (8 unit tests on hand-made data):</p>
+            <pre class="code"><code>python -m tests.test_llm_vocabulary</code><button class="copy-btn" type="button"></button></pre>
+          </div>
+
+          <h4><span lang="fr">2. Les quatre tests</span><span lang="en">2. The four tests</span></h4>
+          <ul lang="fr">
+            <li><strong>Réel :</strong> tendance de 2016 à 2022 prolongée, chaque année après 2022 comparée à ce prolongement.</li>
+            <li><strong>Placebo :</strong> le même calcul avec un faux point de rupture. Tendance de 2012 à 2016, test en 2017 et 2018, quand aucun LLM n'existait. Un bon test ne doit rien trouver : <span data-stat="placebo"></span> significatif.</li>
+            <li><strong>Sans copies :</strong> on masque les mots en majuscule et les chiffres, et on ne garde qu'un discours par texte identique dans l'année. Si un même hommage est collé cent fois avec des noms différents, il ne compte qu'une fois. Au Congrès, 2024 reste à <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
+            <li><strong>Placebo sans copies :</strong> les deux contrôles à la fois.</li>
+          </ul>
+          <ul lang="en">
+            <li><strong>Real:</strong> 2016 to 2022 trend extended, every year after 2022 compared with this extension.</li>
+            <li><strong>Placebo:</strong> the same computation with a fake break. Trend from 2012 to 2016, test in 2017 and 2018, when no LLM existed. A sound test must find nothing: <span data-stat="placebo"></span> significant.</li>
+            <li><strong>No copies:</strong> we mask capitalised words and digits, and keep one speech per identical text within the year. If the same tribute is pasted a hundred times with different names, it counts once. In the Congress, 2024 stays at <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
+            <li><strong>Placebo, no copies:</strong> both checks at once.</li>
+          </ul>
+
+          <h4><span lang="fr">3. Comment lire les colonnes</span><span lang="en">3. How to read the columns</span></h4>
+          <ul lang="fr">
+            <li><strong>Marqueurs par M :</strong> occurrences des mots de la liste par million de mots, observées puis attendues selon la tendance. Le ratio est leur quotient.</li>
+            <li><strong>z :</strong> l'écart divisé par son incertitude (bruit de comptage de l'année plus bruit de la tendance). |z| ≥ 2 est significatif.</li>
+            <li><strong>Discours avec un marqueur :</strong> part des discours qui contiennent au moins un mot de la liste. L'écart à l'attendu est une borne basse de la part des discours touchés par le style LLM (méthode de Kobak et al., 2025) : un discours retouché par une IA ne contient pas forcément un de nos mots.</li>
+            <li>Le fichier <code>marker_excess.csv</code> du run contient aussi la variante de Kobak et al. (colonne <code>rate_ratio_kobak</code>), qui prolonge seulement la dernière hausse. Elle donne la même conclusion.</li>
+          </ul>
+          <ul lang="en">
+            <li><strong>Markers per M:</strong> occurrences of the list words per million words, observed then expected from the trend. The ratio is their quotient.</li>
+            <li><strong>z:</strong> the gap divided by its uncertainty (counting noise of the year plus noise of the trend). |z| ≥ 2 is significant.</li>
+            <li><strong>Speeches with a marker:</strong> share of speeches containing at least one list word. The gap to the expected share is a lower bound on the share of speeches touched by the LLM style (method of Kobak et al., 2025): a speech edited with an AI does not always contain one of our words.</li>
+            <li>The run's <code>marker_excess.csv</code> file also holds the variant of Kobak et al. (column <code>rate_ratio_kobak</code>), which only extends the last rise. It leads to the same conclusion.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>test_marker_set</code></li>
+            <li><code>src/analysis/llm_vocabulary.py</code> : <code>excess</code>, <code>linear_counterfactual</code>, <code>kobak_counterfactual</code>, <code>first_of_template</code></li>
+            <li><code>tests/test_llm_vocabulary.py</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ========================================================== METHOD -->
+  <section id="method">
+    <h2>🧭 <span lang="fr">Méthode et limites</span><span lang="en">Method and limits</span></h2>
+
+    <div class="card">
+      <h3><span lang="fr">Pourquoi compter des mots</span><span lang="en">Why count words</span></h3>
+      <ul lang="fr">
+        <li><strong>Transparent :</strong> chaque chiffre de cette page se refait avec une commande et se vérifie mot par mot.</li>
+        <li><strong>Sobre :</strong> toute l'étude tourne en environ 3 minutes sur le processeur d'un portable, sans GPU et sans appel à un service d'IA.</li>
+        <li><strong>Conforme aux règles :</strong> les modèles pré-entraînés sont interdits dans ce concours, et aucun discours n'est lu ni noté par un LLM. Seul notre code compte des mots.</li>
+        <li><strong>Respectueux des personnes :</strong> on n'affiche que des agrégats par parlement et par période. Aucun texte de discours, aucun nom, aucune intention prêtée à quelqu'un.</li>
+      </ul>
+      <ul lang="en">
+        <li><strong>Transparent:</strong> every number on this page can be recomputed with one command and checked word by word.</li>
+        <li><strong>Frugal:</strong> the whole study runs in about 3 minutes on a laptop CPU, no GPU and no call to an AI service.</li>
+        <li><strong>Within the rules:</strong> pretrained models are banned in this contest, and no speech is read or scored by an LLM. Only our code counts words.</li>
+        <li><strong>Respectful of people:</strong> we only show aggregates per parliament and period. No speech text, no name, no intention attributed to anyone.</li>
+      </ul>
+
+      <h4><span lang="fr">Limites</span><span lang="en">Limits</span></h4>
+      <ul lang="fr">
+        <li><strong>La liste française est une hypothèse :</strong> nous l'avons traduite, aucune étude ne l'a validée. Un effet français pourrait passer par d'autres mots.</li>
+        <li><strong>Oral contre écrit :</strong> les comptes rendus français transcrivent surtout de l'oral, le Congrès publie aussi de l'écrit. La différence entre pays peut venir de là plutôt que de l'usage des LLM.</li>
+        <li><strong>Borne basse :</strong> un discours retouché par une IA ne contient pas forcément un de nos mots. Les vraies proportions sont sans doute plus hautes.</li>
+        <li><strong>Pas d'attribution :</strong> on ne peut pas dire quel modèle a été utilisé, ni par qui. Et on ne le cherche pas.</li>
+        <li><strong>Échantillon :</strong> nos fichiers contiennent un échantillon des discours (environ 5 000 à 6 000 par an pour le Congrès), pas les comptes rendus complets.</li>
+      </ul>
+      <ul lang="en">
+        <li><strong>The French list is a hypothesis:</strong> we translated it, no study validated it. A French effect could go through other words.</li>
+        <li><strong>Spoken against written:</strong> French records mostly transcribe speech, the Congress also publishes written text. The gap between countries may come from there rather than from LLM use.</li>
+        <li><strong>Lower bound:</strong> a speech edited with an AI does not always contain one of our words. The true shares are probably higher.</li>
+        <li><strong>No attribution:</strong> we cannot tell which model was used, nor by whom. And we do not try.</li>
+        <li><strong>Sample:</strong> our files hold a sample of the speeches (about 5,000 to 6,000 per year for the Congress), not the full records.</li>
+      </ul>
+
+      <h4><span lang="fr">Références</span><span lang="en">References</span></h4>
+      <ul>
+        <li>Kobak et al. (2025), <a href="https://arxiv.org/abs/2406.07016" target="_blank" rel="noopener noreferrer">Delving into ChatGPT usage in academic writing through excess vocabulary</a></li>
+        <li>Liang et al. (2024), <a href="https://arxiv.org/abs/2403.07183" target="_blank" rel="noopener noreferrer">Monitoring AI-modified content at scale</a></li>
+        <li>Yakura et al. (2024), <a href="https://arxiv.org/abs/2409.01754" target="_blank" rel="noopener noreferrer">Empirical evidence of large language model's influence on human spoken communication</a></li>
+        <li>Juzek and Ward (2025), <a href="https://aclanthology.org/2025.coling-main.426" target="_blank" rel="noopener noreferrer">Why does ChatGPT "delve" so much?</a></li>
+        <li>Algan, Subtil and Renault (2025), <a href="https://cepremap.fr/depot/2025/01/2025-01-Fievre-Parlementaire.pdf" target="_blank" rel="noopener noreferrer">La fièvre parlementaire</a></li>
+      </ul>
+
+      <details class="explain" data-title-fr="Refaire toute l'étude de zéro" data-title-en="Redo the whole study from scratch">
+        <div class="explain-body">
+          <div class="cmds" data-show="tests"></div>
+          <p lang="fr">Les résultats de chaque run sont rangés dans <code>outputs/results/llm-vocab_run-NN_date-AAAA-MM-JJ/</code> (tableaux CSV, figures PNG et PDF, <code>web_data.json</code>), le journal dans <code>outputs/logs/</code>, les métriques dans MLflow (<code>mlflow ui</code> depuis la racine du dépôt). Cette page affiche le run <code data-stat="run"></code>.</p>
+          <p lang="en">The results of every run go to <code>outputs/results/llm-vocab_run-NN_date-YYYY-MM-DD/</code> (CSV tables, PNG and PDF figures, <code>web_data.json</code>), the journal to <code>outputs/logs/</code>, the metrics to MLflow (<code>mlflow ui</code> from the root of the repository). This page shows the run <code data-stat="run"></code>.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Hi!ckathon #7</strong> · <span lang="fr">IA et démocratie</span><span lang="en">AI and democracy</span> · <span lang="fr">Groupe 30 :</span><span lang="en">Group 30:</span> Daniel Bal, Noah Belz, Rayane Djoma, Thibault Garel, Joao Pedro Pereira de Almeida Tavares de Lima</p>
+  <p lang="fr">Données : discours parlementaires fournis par les organisateurs du Hi!ckathon, non redistribués. Cette page n'affiche que des agrégats (taux par an et par semestre, statistiques de test), aucun texte de discours et aucun nom.</p>
+  <p lang="en">Data: parliamentary speeches provided by the Hi!ckathon organizers, not redistributed. This page only shows aggregates (rates per year and per half-year, test statistics), no speech text and no name.</p>
+  <p>The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center. LGPL-3.0-or-later.</p>
+</footer>
+
+<script src="data/llm_vocab.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

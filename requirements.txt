@@ -1,0 +1,13 @@
+# Versions of the local venv pytorch_py310 (Python 3.10), all already installed.
+pandas==2.3.3
+numpy==1.26.4
+pyarrow==23.0.1
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib==3.10.8
+mlflow==3.10.1
+pydantic-settings==2.14.0
+tqdm==4.67.3
+# Next steps (emotion model), installed but not used yet
+xgboost==3.2.0
+shap==0.49.1

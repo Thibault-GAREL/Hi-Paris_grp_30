@@ -115,28 +115,32 @@ Le règlement demande aussi que ce dossier couvre la méthodologie, ses **limite
 
 **Données utilisables** : US Congress (jusqu'à 2024), Assemblée (jusqu'à 2024), Sénat (jusqu'à juin 2026). Les Communes s'arrêtent en 2019 et l'Italie en septembre 2022, donc avant ChatGPT : elles servent seulement de période de référence.
 
-**Premiers chiffres** (script de vérification du 27 nov., train et test réunis, occurrences par million de mots, à refaire proprement dans le code du projet) :
+**Résultats** (28 nov., `python -m src.analysis.run_llm_vocabulary`, run `llm-vocab_run-03`). Figures, tableaux et `web_data.json` dans `outputs/results/llm-vocab_run-03_date-2026-11-28/`.
 
-| Parlement | Mot | Avant (2019 à 2022) | 2023 | 2024 |
+| Parlement | Année | Mots marqueurs face à la tendance | Discours avec un marqueur (observé, attendu) | Un discours par modèle de texte |
 |---|---|---|---|---|
-| US Congress | testament | 39 à 68 | 88 | **203** |
-| US Congress | crucial | 59 à 74 | 81 | **195** |
-| US Congress | pivotal | 8 à 26 | 25 | **48** |
-| US Congress | navigate | 15 à 31 | 24 | **56** |
-| US Congress | critical | 335 à 403 | 391 | 414 |
-| Assemblée | crucial(e)(s) | 18 à 25 | 34 | **56** |
+| US Congress | 2023 | ×1,28 (z = 2,4) | 5,5 %, 4,6 % | ×1,24 |
+| US Congress | 2024 | **×2,40 (z = 10,2)** | **9,5 %, 4,6 %** | **×2,24 (z = 9,2)** |
+| Assemblée | 2024 | ×1,14 (z = 0,8, non significatif) | 1,4 %, 1,3 % | ×1,15 |
+| Sénat | 2025 | ×1,28 (z = 1,3, non significatif) | 1,7 %, 1,4 % | ×1,28 |
+| Placebo, faux point de rupture en 2017 et 2018 | | ×0,81 à ×1,00 dans les 4 parlements | | |
 
-- **« critical » est un mauvais marqueur** : il monte régulièrement depuis 2012 (261 en 2012) et il est gonflé par des sujets politiques (« critical race theory », « critical minerals », « critical infrastructure »). « testament », « crucial » et « pivotal » font un vrai saut en 2024.
-- **Sénat** : « crucial » monte dès 2021, donc avant ChatGPT. À creuser avant de conclure.
-- Volume : environ 5 000 à 6 000 discours par an pour le Congrès dans nos fichiers (0,6 million de mots), assez pour des courbes annuelles, juste pour des courbes mensuelles.
+- **Congrès américain : signal net en 2024.** Selon la méthode de Kobak et al., c'est une borne basse : au moins 5 % des discours de 2024 ont glissé vers le vocabulaire des LLM. Le signal tient quand chaque modèle de texte copié-collé (mêmes mots, noms masqués) ne compte qu'une fois.
+- **Parlement français : rien de significatif** avec notre liste a priori. Seul « crucial » monte nettement à l'Assemblée (de 23 à 58 par million de mots entre 2022 et 2024).
+- **Découverte sans a priori** (trouvée sur le train, vérifiée sur le test, année 2024). Au Congrès, des mots d'éloge : « promising », « demonstrating », « unwavering », « testament », « bright », « congratulate », « journey », « remarkable ». À l'Assemblée, seulement des sujets : fin de vie (« létale », « palliatifs », « euthanasie ») et crise agricole (« élevage », « exploitations »). Au Sénat, aucun mot.
+- **« critical » reste un mauvais marqueur** : il monte depuis 2012, même une fois retirés « critical race theory », « critical minerals » et « critical infrastructure ».
+- **Piste d'explication, à tester** : le compte rendu du Congrès publie aussi des textes écrits (hommages, « Extensions of Remarks »), faciles à rédiger avec un LLM. Les comptes rendus français transcrivent surtout de l'oral.
+- Volume : environ 5 000 à 6 000 discours par an pour le Congrès dans nos fichiers, assez pour des courbes annuelles et semestrielles.
 
-**Méthode recommandée**
+**Méthode** (codée dans `src/analysis/`)
 
-- **« Excess vocabulary »** (Kobak et al., 2025) : on compare la fréquence observée à la tendance d'avant 2022 prolongée. L'écart est la part attribuable aux LLM.
-- **Contrôles** : des mots placebo (fréquents mais neutres), un faux point de rupture en 2019 (il ne doit rien montrer), et le retrait des expressions thématiques comme « critical race theory ».
-- **Vagues par modèle** : on annote les sorties sur la courbe (ChatGPT nov. 2022, GPT-4 mars 2023, Claude 3 mars 2024, GPT-4o mai 2024). Attribuer un mot à un modèle précis demande des mots signature publiés. Sans ça, on parle de « vocabulaire LLM » en général.
-- **Lien avec les cibles** : comparer la valence et l'arousal des discours avec et sans vocabulaire LLM. Ça relie le leaderboard à la question de société.
-- **Plateforme web** : une courbe interactive par mot et par parlement, avec les dates de sortie des modèles.
+- **« Excess vocabulary »** (Kobak et al., 2025) : on prolonge la tendance 2016 à 2022 (moindres carrés) et on compare l'année observée à cette prolongation. Le z-score compte le bruit de comptage et le bruit d'une année sur l'autre. La formule de Kobak sert de contrôle (colonnes `*_kobak`).
+- **Liste a priori** (`llm_markers.py`) : 28 mots anglais tirés de la littérature, 18 mots français traduits par nous. Elle est fixée avant de regarder nos données, donc pas de mots choisis après coup.
+- **Découverte sans a priori** : tout le vocabulaire en minuscules (les noms propres sont exclus d'office), trouvée sur le train puis vérifiée sur le test.
+- **Contrôles en place** : placebo avec un faux point de rupture (2017 et 2018, rien ne doit sortir), un discours par modèle de texte, et le retrait des expressions thématiques comme « critical race theory ».
+- **Vagues par modèle** : les sorties sont annotées sur la courbe (ChatGPT, GPT-4, Claude 3, GPT-4o, DeepSeek-R1, GPT-5). Attribuer un mot à un modèle précis demande des mots signature publiés. Sans ça, on parle de « vocabulaire LLM » en général.
+- **À faire, lien avec les cibles** : comparer la valence et l'arousal des discours avec et sans vocabulaire LLM. Ça relie le leaderboard à la question de société.
+- **Plateforme web, faite** : `web/index.html`, page statique au style du portfolio de Thibault (FR et EN, thème sombre). Courbes interactives pour le Congrès américain, l'Assemblée, le Sénat et les Communes, chacune avec un `<details>` qui donne les commandes et l'explication complète. Mise à jour après un nouveau run : `python -m src.web.build_site`. Chiffres d'une courbe dans le terminal : `python -m src.web.show <courbe>`.
 
 **Références**
 

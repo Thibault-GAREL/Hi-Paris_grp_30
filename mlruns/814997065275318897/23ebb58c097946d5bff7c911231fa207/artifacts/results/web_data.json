@@ -1,0 +1,8615 @@
+{
+ "generated": "2026-11-28",
+ "baseline": [
+  2016,
+  2022
+ ],
+ "sources": {
+  "us_congress": "US Congress",
+  "assemblee": "Assemblée nationale",
+  "senat": "Sénat",
+  "uk_commons": "UK Commons"
+ },
+ "colors": {
+  "us_congress": "#257de0",
+  "assemblee": "#f47230",
+  "senat": "#00b894",
+  "uk_commons": "#f2a600"
+ },
+ "releases": {
+  "ChatGPT": "2022-11-30",
+  "GPT-4": "2023-03-14",
+  "Claude 3": "2024-03-04",
+  "GPT-4o": "2024-05-13",
+  "DeepSeek-R1": "2025-01-20",
+  "GPT-5": "2025-08-07"
+ },
+ "marker_index": [
+  {
+   "source": "us_congress",
+   "period": "2012-H1",
+   "x": 2012.25,
+   "year": 2012,
+   "n_speeches": 4778,
+   "per_million": 368.2416967600834,
+   "index": 75.1656451840702
+  },
+  {
+   "source": "us_congress",
+   "period": "2012-H2",
+   "x": 2012.75,
+   "year": 2012,
+   "n_speeches": 2986,
+   "per_million": 335.9236781403265,
+   "index": 68.56887805531265
+  },
+  {
+   "source": "us_congress",
+   "period": "2013-H1",
+   "x": 2013.25,
+   "year": 2013,
+   "n_speeches": 4248,
+   "per_million": 426.6952889760853,
+   "index": 87.0972162443266
+  },
+  {
+   "source": "us_congress",
+   "period": "2013-H2",
+   "x": 2013.75,
+   "year": 2013,
+   "n_speeches": 4063,
+   "per_million": 397.4193308481068,
+   "index": 81.12139574264936
+  },
+  {
+   "source": "us_congress",
+   "period": "2014-H1",
+   "x": 2014.25,
+   "year": 2014,
+   "n_speeches": 4180,
+   "per_million": 494.93157686588046,
+   "index": 101.02563513151217
+  },
+  {
+   "source": "us_congress",
+   "period": "2014-H2",
+   "x": 2014.75,
+   "year": 2014,
+   "n_speeches": 2845,
+   "per_million": 555.6868055994596,
+   "index": 113.42701717554652
+  },
+  {
+   "source": "us_congress",
+   "period": "2015-H1",
+   "x": 2015.25,
+   "year": 2015,
+   "n_speeches": 4825,
+   "per_million": 463.4703911314314,
+   "index": 94.60376508042332
+  },
+  {
+   "source": "us_congress",
+   "period": "2015-H2",
+   "x": 2015.75,
+   "year": 2015,
+   "n_speeches": 3769,
+   "per_million": 453.40849838662143,
+   "index": 92.54992743359836
+  },
+  {
+   "source": "us_congress",
+   "period": "2016-H1",
+   "x": 2016.25,
+   "year": 2016,
+   "n_speeches": 3997,
+   "per_million": 537.8773683688428,
+   "index": 109.79174759151384
+  },
+  {
+   "source": "us_congress",
+   "period": "2016-H2",
+   "x": 2016.75,
+   "year": 2016,
+   "n_speeches": 2559,
+   "per_million": 493.8237498143844,
+   "index": 100.7995050223727
+  },
+  {
+   "source": "us_congress",
+   "period": "2017-H1",
+   "x": 2017.25,
+   "year": 2017,
+   "n_speeches": 3754,
+   "per_million": 501.88788846935813,
+   "index": 102.44556029038819
+  },
+  {
+   "source": "us_congress",
+   "period": "2017-H2",
+   "x": 2017.75,
+   "year": 2017,
+   "n_speeches": 3793,
+   "per_million": 480.9727192273654,
+   "index": 98.1763474227518
+  },
+  {
+   "source": "us_congress",
+   "period": "2018-H1",
+   "x": 2018.25,
+   "year": 2018,
+   "n_speeches": 3738,
+   "per_million": 471.3087846329888,
+   "index": 96.20374115574279
+  },
+  {
+   "source": "us_congress",
+   "period": "2018-H2",
+   "x": 2018.75,
+   "year": 2018,
+   "n_speeches": 2592,
+   "per_million": 515.9580958357302,
+   "index": 105.31757675096858
+  },
+  {
+   "source": "us_congress",
+   "period": "2019-H1",
+   "x": 2019.25,
+   "year": 2019,
+   "n_speeches": 3112,
+   "per_million": 392.39214192084484,
+   "index": 80.09524389047044
+  },
+  {
+   "source": "us_congress",
+   "period": "2019-H2",
+   "x": 2019.75,
+   "year": 2019,
+   "n_speeches": 3293,
+   "per_million": 449.94072637137623,
+   "index": 91.84208439689034
+  },
+  {
+   "source": "us_congress",
+   "period": "2020-H1",
+   "x": 2020.25,
+   "year": 2020,
+   "n_speeches": 2487,
+   "per_million": 520.6571681570637,
+   "index": 106.27675330785307
+  },
+  {
+   "source": "us_congress",
+   "period": "2020-H2",
+   "x": 2020.75,
+   "year": 2020,
+   "n_speeches": 2446,
+   "per_million": 452.29262953052785,
+   "index": 92.32215582802776
+  },
+  {
+   "source": "us_congress",
+   "period": "2021-H1",
+   "x": 2021.25,
+   "year": 2021,
+   "n_speeches": 3052,
+   "per_million": 531.7586681300335,
+   "index": 108.54279600568171
+  },
+  {
+   "source": "us_congress",
+   "period": "2021-H2",
+   "x": 2021.75,
+   "year": 2021,
+   "n_speeches": 2596,
+   "per_million": 480.5364534225481,
+   "index": 98.08729666891442
+  },
+  {
+   "source": "us_congress",
+   "period": "2022-H1",
+   "x": 2022.25,
+   "year": 2022,
+   "n_speeches": 2800,
+   "per_million": 474.9872367375162,
+   "index": 96.95458829811744
+  },
+  {
+   "source": "us_congress",
+   "period": "2022-H2",
+   "x": 2022.75,
+   "year": 2022,
+   "n_speeches": 2331,
+   "per_million": 554.3032408262814,
+   "index": 113.14460337030694
+  },
+  {
+   "source": "us_congress",
+   "period": "2023-H1",
+   "x": 2023.25,
+   "year": 2023,
+   "n_speeches": 2732,
+   "per_million": 512.3488046692654,
+   "index": 104.58084676745113
+  },
+  {
+   "source": "us_congress",
+   "period": "2023-H2",
+   "x": 2023.75,
+   "year": 2023,
+   "n_speeches": 3164,
+   "per_million": 734.9423286431523,
+   "index": 150.01672757753178
+  },
+  {
+   "source": "us_congress",
+   "period": "2024-H1",
+   "x": 2024.25,
+   "year": 2024,
+   "n_speeches": 3064,
+   "per_million": 1273.645909604805,
+   "index": 259.97712202013327
+  },
+  {
+   "source": "us_congress",
+   "period": "2024-H2",
+   "x": 2024.75,
+   "year": 2024,
+   "n_speeches": 2316,
+   "per_million": 1048.9378560917633,
+   "index": 214.1096225789477
+  },
+  {
+   "source": "assemblee",
+   "period": "2012-H1",
+   "x": 2012.25,
+   "year": 2012,
+   "n_speeches": 2578,
+   "per_million": 228.35544706484507,
+   "index": 100.59008896237806
+  },
+  {
+   "source": "assemblee",
+   "period": "2012-H2",
+   "x": 2012.75,
+   "year": 2012,
+   "n_speeches": 7813,
+   "per_million": 194.48205781465373,
+   "index": 85.66893301041848
+  },
+  {
+   "source": "assemblee",
+   "period": "2013-H1",
+   "x": 2013.25,
+   "year": 2013,
+   "n_speeches": 12705,
+   "per_million": 236.30187564613794,
+   "index": 104.0904738588174
+  },
+  {
+   "source": "assemblee",
+   "period": "2013-H2",
+   "x": 2013.75,
+   "year": 2013,
+   "n_speeches": 11920,
+   "per_million": 183.56527381214184,
+   "index": 80.86011286572577
+  },
+  {
+   "source": "assemblee",
+   "period": "2014-H1",
+   "x": 2014.25,
+   "year": 2014,
+   "n_speeches": 8275,
+   "per_million": 264.6655872462324,
+   "index": 116.58462851914638
+  },
+  {
+   "source": "assemblee",
+   "period": "2014-H2",
+   "x": 2014.75,
+   "year": 2014,
+   "n_speeches": 9611,
+   "per_million": 227.29855665416525,
+   "index": 100.12453098335786
+  },
+  {
+   "source": "assemblee",
+   "period": "2015-H1",
+   "x": 2015.25,
+   "year": 2015,
+   "n_speeches": 10922,
+   "per_million": 185.49649295693,
+   "index": 81.71081079335141
+  },
+  {
+   "source": "assemblee",
+   "period": "2015-H2",
+   "x": 2015.75,
+   "year": 2015,
+   "n_speeches": 7452,
+   "per_million": 201.18511444750544,
+   "index": 88.62161520690204
+  },
+  {
+   "source": "assemblee",
+   "period": "2016-H1",
+   "x": 2016.25,
+   "year": 2016,
+   "n_speeches": 8631,
+   "per_million": 239.73167647220544,
+   "index": 105.60129383115378
+  },
+  {
+   "source": "assemblee",
+   "period": "2016-H2",
+   "x": 2016.75,
+   "year": 2016,
+   "n_speeches": 7099,
+   "per_million": 239.4331193589254,
+   "index": 105.46978005746803
+  },
+  {
+   "source": "assemblee",
+   "period": "2017-H1",
+   "x": 2017.25,
+   "year": 2017,
+   "n_speeches": 1568,
+   "per_million": 204.47683999085868,
+   "index": 90.07161331074236
+  },
+  {
+   "source": "assemblee",
+   "period": "2017-H2",
+   "x": 2017.75,
+   "year": 2017,
+   "n_speeches": 10679,
+   "per_million": 212.9440617978353,
+   "index": 93.80140651592089
+  },
+  {
+   "source": "assemblee",
+   "period": "2018-H1",
+   "x": 2018.25,
+   "year": 2018,
+   "n_speeches": 13708,
+   "per_million": 214.52056113908958,
+   "index": 94.49585112420242
+  },
+  {
+   "source": "assemblee",
+   "period": "2018-H2",
+   "x": 2018.75,
+   "year": 2018,
+   "n_speeches": 13937,
+   "per_million": 181.57678373769272,
+   "index": 79.98418721533896
+  },
+  {
+   "source": "assemblee",
+   "period": "2019-H1",
+   "x": 2019.25,
+   "year": 2019,
+   "n_speeches": 12071,
+   "per_million": 216.3697325990653,
+   "index": 95.31040722109651
+  },
+  {
+   "source": "assemblee",
+   "period": "2019-H2",
+   "x": 2019.75,
+   "year": 2019,
+   "n_speeches": 7615,
+   "per_million": 191.6051070528804,
+   "index": 84.40164231607834
+  },
+  {
+   "source": "assemblee",
+   "period": "2020-H1",
+   "x": 2020.25,
+   "year": 2020,
+   "n_speeches": 9300,
+   "per_million": 157.60731625443142,
+   "index": 69.42568774658132
+  },
+  {
+   "source": "assemblee",
+   "period": "2020-H2",
+   "x": 2020.75,
+   "year": 2020,
+   "n_speeches": 12497,
+   "per_million": 241.77072881786202,
+   "index": 106.49949205451517
+  },
+  {
+   "source": "assemblee",
+   "period": "2021-H1",
+   "x": 2021.25,
+   "year": 2021,
+   "n_speeches": 12268,
+   "per_million": 276.3831350124225,
+   "index": 121.74618339936463
+  },
+  {
+   "source": "assemblee",
+   "period": "2021-H2",
+   "x": 2021.75,
+   "year": 2021,
+   "n_speeches": 8916,
+   "per_million": 217.29950021114954,
+   "index": 95.71996787759066
+  },
+  {
+   "source": "assemblee",
+   "period": "2022-H1",
+   "x": 2022.25,
+   "year": 2022,
+   "n_speeches": 2772,
+   "per_million": 290.0040864212177,
+   "index": 127.74618353763097
+  },
+  {
+   "source": "assemblee",
+   "period": "2022-H2",
+   "x": 2022.75,
+   "year": 2022,
+   "n_speeches": 11530,
+   "per_million": 294.49927327973444,
+   "index": 129.7263037923158
+  },
+  {
+   "source": "assemblee",
+   "period": "2023-H1",
+   "x": 2023.25,
+   "year": 2023,
+   "n_speeches": 14546,
+   "per_million": 220.405230759983,
+   "index": 97.08803558175899
+  },
+  {
+   "source": "assemblee",
+   "period": "2023-H2",
+   "x": 2023.75,
+   "year": 2023,
+   "n_speeches": 11751,
+   "per_million": 302.6344586091809,
+   "index": 133.3098356350315
+  },
+  {
+   "source": "assemblee",
+   "period": "2024-H1",
+   "x": 2024.25,
+   "year": 2024,
+   "n_speeches": 10828,
+   "per_million": 313.8774002530158,
+   "index": 138.26232752733586
+  },
+  {
+   "source": "senat",
+   "period": "2012-H1",
+   "x": 2012.25,
+   "year": 2012,
+   "n_speeches": 1812,
+   "per_million": 128.18869375721061,
+   "index": 61.92879740794829
+  },
+  {
+   "source": "senat",
+   "period": "2012-H2",
+   "x": 2012.75,
+   "year": 2012,
+   "n_speeches": 4642,
+   "per_million": 159.88084669530497,
+   "index": 77.23948403092169
+  },
+  {
+   "source": "senat",
+   "period": "2013-H1",
+   "x": 2013.25,
+   "year": 2013,
+   "n_speeches": 7032,
+   "per_million": 208.92637956700008,
+   "index": 100.93370213980405
+  },
+  {
+   "source": "senat",
+   "period": "2013-H2",
+   "x": 2013.75,
+   "year": 2013,
+   "n_speeches": 6884,
+   "per_million": 138.3887594436207,
+   "index": 66.85651593699309
+  },
+  {
+   "source": "senat",
+   "period": "2014-H1",
+   "x": 2014.25,
+   "year": 2014,
+   "n_speeches": 5146,
+   "per_million": 191.97616423944802,
+   "index": 92.74494211523266
+  },
+  {
+   "source": "senat",
+   "period": "2014-H2",
+   "x": 2014.75,
+   "year": 2014,
+   "n_speeches": 4528,
+   "per_million": 153.18817718489814,
+   "index": 74.00621156296644
+  },
+  {
+   "source": "senat",
+   "period": "2015-H1",
+   "x": 2015.25,
+   "year": 2015,
+   "n_speeches": 7936,
+   "per_million": 170.2726632914841,
+   "index": 82.25983868017197
+  },
+  {
+   "source": "senat",
+   "period": "2015-H2",
+   "x": 2015.75,
+   "year": 2015,
+   "n_speeches": 6062,
+   "per_million": 167.12377007350463,
+   "index": 80.73858774578882
+  },
+  {
+   "source": "senat",
+   "period": "2016-H1",
+   "x": 2016.25,
+   "year": 2016,
+   "n_speeches": 6368,
+   "per_million": 263.65120000843683,
+   "index": 127.3716212648942
+  },
+  {
+   "source": "senat",
+   "period": "2016-H2",
+   "x": 2016.75,
+   "year": 2016,
+   "n_speeches": 4589,
+   "per_million": 161.79110457098392,
+   "index": 78.16234212013757
+  },
+  {
+   "source": "senat",
+   "period": "2017-H1",
+   "x": 2017.25,
+   "year": 2017,
+   "n_speeches": 1077,
+   "per_million": 263.8317684488244,
+   "index": 127.45885506091221
+  },
+  {
+   "source": "senat",
+   "period": "2017-H2",
+   "x": 2017.75,
+   "year": 2017,
+   "n_speeches": 4291,
+   "per_million": 161.387626180147,
+   "index": 77.96741906731398
+  },
+  {
+   "source": "senat",
+   "period": "2018-H1",
+   "x": 2018.25,
+   "year": 2018,
+   "n_speeches": 5031,
+   "per_million": 212.60257280844826,
+   "index": 102.70969516859101
+  },
+  {
+   "source": "senat",
+   "period": "2018-H2",
+   "x": 2018.75,
+   "year": 2018,
+   "n_speeches": 6699,
+   "per_million": 188.03495945966273,
+   "index": 90.84092027682593
+  },
+  {
+   "source": "senat",
+   "period": "2019-H1",
+   "x": 2019.25,
+   "year": 2019,
+   "n_speeches": 5879,
+   "per_million": 167.99569931009768,
+   "index": 81.15982246988476
+  },
+  {
+   "source": "senat",
+   "period": "2019-H2",
+   "x": 2019.75,
+   "year": 2019,
+   "n_speeches": 5939,
+   "per_million": 213.97575512043983,
+   "index": 103.37308853590754
+  },
+  {
+   "source": "senat",
+   "period": "2020-H1",
+   "x": 2020.25,
+   "year": 2020,
+   "n_speeches": 3269,
+   "per_million": 200.8996383806509,
+   "index": 97.05593090892675
+  },
+  {
+   "source": "senat",
+   "period": "2020-H2",
+   "x": 2020.75,
+   "year": 2020,
+   "n_speeches": 5679,
+   "per_million": 147.7504300095062,
+   "index": 71.37920029301543
+  },
+  {
+   "source": "senat",
+   "period": "2021-H1",
+   "x": 2021.25,
+   "year": 2021,
+   "n_speeches": 6220,
+   "per_million": 259.3275281255959,
+   "index": 125.28282706438512
+  },
+  {
+   "source": "senat",
+   "period": "2021-H2",
+   "x": 2021.75,
+   "year": 2021,
+   "n_speeches": 5751,
+   "per_million": 181.2658790371858,
+   "index": 87.57073319686668
+  },
+  {
+   "source": "senat",
+   "period": "2022-H1",
+   "x": 2022.25,
+   "year": 2022,
+   "n_speeches": 1788,
+   "per_million": 199.49172976676815,
+   "index": 96.37576103775864
+  },
+  {
+   "source": "senat",
+   "period": "2022-H2",
+   "x": 2022.75,
+   "year": 2022,
+   "n_speeches": 6337,
+   "per_million": 275.90556146781756,
+   "index": 133.2917835345801
+  },
+  {
+   "source": "senat",
+   "period": "2023-H1",
+   "x": 2023.25,
+   "year": 2023,
+   "n_speeches": 6295,
+   "per_million": 224.7161989384097,
+   "index": 108.56186727901797
+  },
+  {
+   "source": "senat",
+   "period": "2023-H2",
+   "x": 2023.75,
+   "year": 2023,
+   "n_speeches": 6480,
+   "per_million": 300.20398475887464,
+   "index": 145.0305109466441
+  },
+  {
+   "source": "senat",
+   "period": "2024-H1",
+   "x": 2024.25,
+   "year": 2024,
+   "n_speeches": 3473,
+   "per_million": 268.39949145359515,
+   "index": 129.66555195661377
+  },
+  {
+   "source": "senat",
+   "period": "2024-H2",
+   "x": 2024.75,
+   "year": 2024,
+   "n_speeches": 3952,
+   "per_million": 159.3104373490743,
+   "index": 76.96391554038676
+  },
+  {
+   "source": "senat",
+   "period": "2025-H1",
+   "x": 2025.25,
+   "year": 2025,
+   "n_speeches": 6551,
+   "per_million": 337.17278030080996,
+   "index": 162.89037816604616
+  },
+  {
+   "source": "senat",
+   "period": "2025-H2",
+   "x": 2025.75,
+   "year": 2025,
+   "n_speeches": 6755,
+   "per_million": 276.0212163334933,
+   "index": 133.34765715756316
+  },
+  {
+   "source": "senat",
+   "period": "2026-H1",
+   "x": 2026.25,
+   "year": 2026,
+   "n_speeches": 4541,
+   "per_million": 243.86132897251898,
+   "index": 117.8110049719004
+  },
+  {
+   "source": "uk_commons",
+   "period": "2012-H1",
+   "x": 2012.25,
+   "year": 2012,
+   "n_speeches": 6344,
+   "per_million": 310.1544569195459,
+   "index": 82.85439171290882
+  },
+  {
+   "source": "uk_commons",
+   "period": "2012-H2",
+   "x": 2012.75,
+   "year": 2012,
+   "n_speeches": 5152,
+   "per_million": 370.7548568886253,
+   "index": 99.0431298238027
+  },
+  {
+   "source": "uk_commons",
+   "period": "2013-H1",
+   "x": 2013.25,
+   "year": 2013,
+   "n_speeches": 6544,
+   "per_million": 314.904189095616,
+   "index": 84.12323103302086
+  },
+  {
+   "source": "uk_commons",
+   "period": "2013-H2",
+   "x": 2013.75,
+   "year": 2013,
+   "n_speeches": 5912,
+   "per_million": 359.1968047101633,
+   "index": 95.9555218231189
+  },
+  {
+   "source": "uk_commons",
+   "period": "2014-H1",
+   "x": 2014.25,
+   "year": 2014,
+   "n_speeches": 6179,
+   "per_million": 362.8939070113013,
+   "index": 96.9431625144814
+  },
+  {
+   "source": "uk_commons",
+   "period": "2014-H2",
+   "x": 2014.75,
+   "year": 2014,
+   "n_speeches": 5027,
+   "per_million": 329.88684429340947,
+   "index": 88.12568450406495
+  },
+  {
+   "source": "uk_commons",
+   "period": "2015-H1",
+   "x": 2015.25,
+   "year": 2015,
+   "n_speeches": 5005,
+   "per_million": 335.61080031837673,
+   "index": 89.65477713536356
+  },
+  {
+   "source": "uk_commons",
+   "period": "2015-H2",
+   "x": 2015.75,
+   "year": 2015,
+   "n_speeches": 5665,
+   "per_million": 391.52043817831424,
+   "index": 104.59042913850654
+  },
+  {
+   "source": "uk_commons",
+   "period": "2016-H1",
+   "x": 2016.25,
+   "year": 2016,
+   "n_speeches": 7053,
+   "per_million": 354.34527654610565,
+   "index": 94.65948881136272
+  },
+  {
+   "source": "uk_commons",
+   "period": "2016-H2",
+   "x": 2016.75,
+   "year": 2016,
+   "n_speeches": 5276,
+   "per_million": 405.2680464765777,
+   "index": 108.26295325559644
+  },
+  {
+   "source": "uk_commons",
+   "period": "2017-H1",
+   "x": 2017.25,
+   "year": 2017,
+   "n_speeches": 4975,
+   "per_million": 404.0071705224756,
+   "index": 107.92612395048135
+  },
+  {
+   "source": "uk_commons",
+   "period": "2017-H2",
+   "x": 2017.75,
+   "year": 2017,
+   "n_speeches": 6394,
+   "per_million": 367.14968855578144,
+   "index": 98.08004829272575
+  },
+  {
+   "source": "uk_commons",
+   "period": "2018-H1",
+   "x": 2018.25,
+   "year": 2018,
+   "n_speeches": 8133,
+   "per_million": 405.67260802097013,
+   "index": 108.37102747450011
+  },
+  {
+   "source": "uk_commons",
+   "period": "2018-H2",
+   "x": 2018.75,
+   "year": 2018,
+   "n_speeches": 6110,
+   "per_million": 353.80763956755146,
+   "index": 94.51586493678455
+  },
+  {
+   "source": "uk_commons",
+   "period": "2019-H1",
+   "x": 2019.25,
+   "year": 2019,
+   "n_speeches": 8573,
+   "per_million": 315.8616474624497,
+   "index": 84.37900562791899
+  },
+  {
+   "source": "uk_commons",
+   "period": "2019-H2",
+   "x": 2019.75,
+   "year": 2019,
+   "n_speeches": 3784,
+   "per_million": 388.58211353609727,
+   "index": 103.80548765063011
+  }
+ ],
+ "word_rates": [
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "delve",
+   "per_million": 1.130029053046954
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "delve",
+   "per_million": 2.7288405702185257
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "delve",
+   "per_million": 2.283136298670758
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "delve",
+   "per_million": 1.3455111058486677
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "delve",
+   "per_million": 1.1817551190677371
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "delve",
+   "per_million": 1.9002989170196471
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "delve",
+   "per_million": 3.343654078923611
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "delve",
+   "per_million": 1.723864490460134
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "delve",
+   "per_million": 1.6090441151625055
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "delve",
+   "per_million": 2.075668494984666
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "delve",
+   "per_million": 1.0350413240248617
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "delve",
+   "per_million": 2.7415186551206085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "delve",
+   "per_million": 2.4432255463663126
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "delve",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "showcase",
+   "per_million": 16.16722381407195
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "showcase",
+   "per_million": 9.040232424375631
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "showcase",
+   "per_million": 13.644202851092627
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "showcase",
+   "per_million": 12.557249642689168
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "showcase",
+   "per_million": 14.800622164335344
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "showcase",
+   "per_million": 20.089837024151528
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "showcase",
+   "per_million": 8.41140755092056
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "showcase",
+   "per_million": 16.60097752089302
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "showcase",
+   "per_million": 19.00298917019647
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "showcase",
+   "per_million": 8.359135197309026
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "showcase",
+   "per_million": 20.686373885521608
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "showcase",
+   "per_million": 29.38052629336749
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "showcase",
+   "per_million": 43.444191109387646
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "showcase",
+   "per_million": 6.227005484953998
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "showcase",
+   "per_million": 7.35948895708682
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "showcase",
+   "per_million": 4.140165296099447
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "showcase",
+   "per_million": 6.424416207945503
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "showcase",
+   "per_million": 4.569197758534347
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "showcase",
+   "per_million": 5.174553203203669
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "showcase",
+   "per_million": 2.4432255463663126
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "showcase",
+   "per_million": 7.135899640707453
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "underscore",
+   "per_million": 18.65448901623687
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "underscore",
+   "per_million": 10.170261477422585
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "underscore",
+   "per_million": 16.373043421311152
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "underscore",
+   "per_million": 13.698817792024549
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "underscore",
+   "per_million": 10.764088846789342
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "underscore",
+   "per_million": 9.454040952541897
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "underscore",
+   "per_million": 9.813308809407319
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "underscore",
+   "per_million": 16.60097752089302
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "underscore",
+   "per_million": 7.601195668078589
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "underscore",
+   "per_million": 13.374616315694444
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "underscore",
+   "per_million": 10.343186942760804
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "underscore",
+   "per_million": 11.752210517346997
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "underscore",
+   "per_million": 25.744705842600087
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "underscore",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "underscore",
+   "per_million": 0.9199361196358525
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "underscore",
+   "per_million": 5.1752066201243085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "underscore",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "underscore",
+   "per_million": 5.483037310241217
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "underscore",
+   "per_million": 1.034910640640734
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "underscore",
+   "per_million": 3.2576340618217503
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "underscore",
+   "per_million": 0.8919874550884316
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "intricate",
+   "per_million": 1.141568149335379
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "intricate",
+   "per_million": 1.1817551190677371
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "intricate",
+   "per_million": 1.4019012584867598
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "intricate",
+   "per_million": 1.3834147934077519
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "intricate",
+   "per_million": 1.9002989170196471
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "intricate",
+   "per_million": 3.343654078923611
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "intricate",
+   "per_million": 2.9380526293367493
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "intricate",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "intricate",
+   "per_million": 1.037834247492333
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "intricate",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "intricate",
+   "per_million": 1.0707360346575838
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "intricate",
+   "per_million": 0.9138395517068695
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "intricate",
+   "per_million": 1.034910640640734
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "intricate",
+   "per_million": 0.8144085154554376
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "intricate",
+   "per_million": 0.8919874550884316
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "meticulous",
+   "per_million": 1.2436326010824579
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "meticulous",
+   "per_million": 4.036533317546003
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "meticulous",
+   "per_million": 1.4019012584867598
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "meticulous",
+   "per_million": 1.3834147934077519
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "meticulous",
+   "per_million": 3.8005978340392943
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "meticulous",
+   "per_million": 2.9380526293367493
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "meticulous",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "meticulous",
+   "per_million": 3.113502742476999
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "meticulous",
+   "per_million": 0.9199361196358525
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "meticulous",
+   "per_million": 1.0707360346575838
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "meticulous",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "meticulous",
+   "per_million": 2.069821281281468
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "meticulous",
+   "per_million": 2.4432255463663126
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "meticulous",
+   "per_million": 1.7839749101768632
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "commendable",
+   "per_million": 16.16722381407195
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "commendable",
+   "per_million": 13.560348636563447
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "commendable",
+   "per_million": 21.830724561748205
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "commendable",
+   "per_million": 4.566272597341516
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "commendable",
+   "per_million": 14.800622164335344
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "commendable",
+   "per_million": 12.999306309745108
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "commendable",
+   "per_million": 11.215210067894079
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "commendable",
+   "per_million": 12.450733140669767
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "commendable",
+   "per_million": 7.601195668078589
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "commendable",
+   "per_million": 11.702789276232638
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "commendable",
+   "per_million": 6.895457961840536
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "commendable",
+   "per_million": 10.283184202678623
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "commendable",
+   "per_million": 38.61705876390013
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "commendable",
+   "per_million": 4.151336989969332
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "commendable",
+   "per_million": 5.519616717815115
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "commendable",
+   "per_million": 3.105123972074585
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "commendable",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "commendable",
+   "per_million": 3.655358206827478
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "commendable",
+   "per_million": 4.139642562562936
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "commendable",
+   "per_million": 4.886451092732625
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "commendable",
+   "per_million": 4.459937275442158
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "pivotal",
+   "per_million": 8.705428207577205
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "pivotal",
+   "per_million": 5.6501452652347695
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "pivotal",
+   "per_million": 6.822101425546314
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "pivotal",
+   "per_million": 9.132545194683033
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "pivotal",
+   "per_million": 8.073066635092006
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "pivotal",
+   "per_million": 10.635796071609635
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "pivotal",
+   "per_million": 12.617111326380838
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "pivotal",
+   "per_million": 8.30048876044651
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "pivotal",
+   "per_million": 20.90328808721612
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "pivotal",
+   "per_million": 10.030962236770833
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "pivotal",
+   "per_million": 25.85796735690201
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "pivotal",
+   "per_million": 24.97344734936237
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "pivotal",
+   "per_million": 48.27132345487516
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "pivotal",
+   "per_million": 5.189171237461665
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "pivotal",
+   "per_million": 0.9199361196358525
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "pivotal",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "pivotal",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "pivotal",
+   "per_million": 6.396876861948087
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "pivotal",
+   "per_million": 3.104731921922202
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "pivotal",
+   "per_million": 3.2576340618217503
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "pivotal",
+   "per_million": 2.675962365265295
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "crucial",
+   "per_million": 28.60354982489653
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "crucial",
+   "per_million": 47.46122022797206
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "crucial",
+   "per_million": 50.48355054904272
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "crucial",
+   "per_million": 45.662725973415164
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "crucial",
+   "per_million": 40.36533317546003
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "crucial",
+   "per_million": 60.26951107245459
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "crucial",
+   "per_million": 60.28175411493067
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "crucial",
+   "per_million": 62.25366570334884
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "crucial",
+   "per_million": 58.90926642760906
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "crucial",
+   "per_million": 75.23221677578124
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "crucial",
+   "per_million": 65.50685063748509
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "crucial",
+   "per_million": 82.26547362142898
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "crucial",
+   "per_million": 199.52147028015068
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "crucial",
+   "per_million": 33.435870001337435
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "crucial",
+   "per_million": 18.972010248334993
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "crucial",
+   "per_million": 18.98118490046741
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "crucial",
+   "per_million": 14.601475198271187
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "crucial",
+   "per_million": 21.666511602416964
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "crucial",
+   "per_million": 22.297147717010972
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "crucial",
+   "per_million": 22.56739826289272
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "crucial",
+   "per_million": 27.718847727499966
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "crucial",
+   "per_million": 23.471321522332527
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "crucial",
+   "per_million": 20.61142061640171
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "crucial",
+   "per_million": 23.320479633676417
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "crucial",
+   "per_million": 39.73271568437266
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "crucial",
+   "per_million": 57.416597607258986
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "crucial",
+   "per_million": 12.36521911168266
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "crucial",
+   "per_million": 4.293725150065694
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "crucial",
+   "per_million": 3.9842066050177096
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "crucial",
+   "per_million": 14.18346440143846
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "crucial",
+   "per_million": 14.087086367926522
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "crucial",
+   "per_million": 18.47984772605474
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "crucial",
+   "per_million": 12.604971400720444
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "crucial",
+   "per_million": 19.783539812254205
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "crucial",
+   "per_million": 17.768459208059774
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "crucial",
+   "per_million": 27.197415157663414
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "crucial",
+   "per_million": 30.250595936739956
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "crucial",
+   "per_million": 29.605220816331784
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "crucial",
+   "per_million": 39.92033675021845
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "crucial",
+   "per_million": 38.08546887020726
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "crucial",
+   "per_million": 28.689568114413998
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "crucial",
+   "per_million": 103.78342474923329
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "crucial",
+   "per_million": 104.87271763848717
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "crucial",
+   "per_million": 109.71438034663535
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "crucial",
+   "per_million": 126.3468520895949
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "crucial",
+   "per_million": 127.93753723896174
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "crucial",
+   "per_million": 133.50347264265469
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "crucial",
+   "per_million": 105.05869849375145
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "crucial",
+   "per_million": 94.55067023937374
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "notably",
+   "per_million": 14.923591212989493
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "notably",
+   "per_million": 44.0711330688312
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "notably",
+   "per_million": 45.02586940860567
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "notably",
+   "per_million": 21.6897948373722
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "notably",
+   "per_million": 25.564711011124686
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "notably",
+   "per_million": 23.63510238135474
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "notably",
+   "per_million": 23.832321394274917
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "notably",
+   "per_million": 27.668295868155035
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "notably",
+   "per_million": 32.305081589334
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "notably",
+   "per_million": 20.061924473541666
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "notably",
+   "per_million": 25.85796735690201
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "notably",
+   "per_million": 27.91149997869912
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "notably",
+   "per_million": 32.18088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "notably",
+   "per_million": 8.302673979938664
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "notably",
+   "per_million": 10.119297315994377
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "notably",
+   "per_million": 7.245289268174032
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "notably",
+   "per_million": 13.919568450548592
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "notably",
+   "per_million": 12.793753723896174
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "notably",
+   "per_million": 7.244374484485137
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "notably",
+   "per_million": 5.700859608188063
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "notably",
+   "per_million": 4.459937275442158
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "comprehensive",
+   "per_million": 75.86158866602993
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "comprehensive",
+   "per_million": 117.5230215168832
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "comprehensive",
+   "per_million": 145.9929705066911
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "comprehensive",
+   "per_million": 108.44897418686101
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "comprehensive",
+   "per_million": 133.2055994790181
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "comprehensive",
+   "per_million": 102.81269535889312
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "comprehensive",
+   "per_million": 81.31027299223207
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "comprehensive",
+   "per_million": 80.2380580176496
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "comprehensive",
+   "per_million": 77.91225559780553
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "comprehensive",
+   "per_million": 76.90404381524306
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "comprehensive",
+   "per_million": 70.67844410886549
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "comprehensive",
+   "per_million": 44.07078944005124
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "comprehensive",
+   "per_million": 69.18889695198773
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "comprehensive",
+   "per_million": 48.77820963213965
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "comprehensive",
+   "per_million": 51.51642269960774
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "comprehensive",
+   "per_million": 56.92727282136739
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "comprehensive",
+   "per_million": 68.52710621808536
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "comprehensive",
+   "per_million": 70.36564548142894
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "comprehensive",
+   "per_million": 74.51356612613284
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "comprehensive",
+   "per_million": 70.85354084462307
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "comprehensive",
+   "per_million": 66.89905913163237
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "realm",
+   "per_million": 3.730897803247373
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "realm",
+   "per_million": 1.130029053046954
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "realm",
+   "per_million": 9.55094199576484
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "realm",
+   "per_million": 3.4247044480061373
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "realm",
+   "per_million": 9.418577740940673
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "realm",
+   "per_million": 2.3635102381354742
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "realm",
+   "per_million": 2.8038025169735197
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "realm",
+   "per_million": 2.7668295868155037
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "realm",
+   "per_million": 1.9002989170196471
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "realm",
+   "per_million": 3.343654078923611
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "realm",
+   "per_million": 1.723864490460134
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "realm",
+   "per_million": 2.9380526293367493
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "realm",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "realm",
+   "per_million": 6.227005484953998
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "realm",
+   "per_million": 5.519616717815115
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "realm",
+   "per_million": 4.140165296099447
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "realm",
+   "per_million": 9.636624311918256
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "realm",
+   "per_million": 4.569197758534347
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "realm",
+   "per_million": 7.244374484485137
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "realm",
+   "per_million": 7.329676639098938
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "realm",
+   "per_million": 2.675962365265295
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "tapestry",
+   "per_million": 2.9380526293367493
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "tapestry",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "tapestry",
+   "per_million": 1.037834247492333
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "tapestry",
+   "per_million": 1.0707360346575838
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "tapestry",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "tapestry",
+   "per_million": 1.6288170309108752
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "tapestry",
+   "per_million": 1.7839749101768632
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "testament",
+   "per_million": 32.3344476281439
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "testament",
+   "per_million": 31.64081348531471
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "testament",
+   "per_million": 39.56818826816862
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "testament",
+   "per_million": 50.22899857075667
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "testament",
+   "per_million": 60.54799976319004
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "testament",
+   "per_million": 50.81547011991269
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "testament",
+   "per_million": 57.47795159795715
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "testament",
+   "per_million": 38.73561421541705
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "testament",
+   "per_million": 68.4107610127073
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "testament",
+   "per_million": 41.795675986545135
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "testament",
+   "per_million": 41.372747771043215
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "testament",
+   "per_million": 89.61060519477086
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "testament",
+   "per_million": 204.3486026256382
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "testament",
+   "per_million": 5.189171237461665
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "testament",
+   "per_million": 6.439552837450967
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "testament",
+   "per_million": 3.105123972074585
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "testament",
+   "per_million": 7.495152242603088
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "testament",
+   "per_million": 6.396876861948087
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "testament",
+   "per_million": 3.104731921922202
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "testament",
+   "per_million": 10.587310700920689
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "testament",
+   "per_million": 7.135899640707453
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "navigate",
+   "per_million": 4.9745304043298315
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "navigate",
+   "per_million": 6.780174318281723
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "navigate",
+   "per_million": 10.915362280874103
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "navigate",
+   "per_million": 7.990977045347653
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "navigate",
+   "per_million": 12.109599952638009
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "navigate",
+   "per_million": 17.726326786016056
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "navigate",
+   "per_million": 28.038025169735196
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "navigate",
+   "per_million": 15.217562727485271
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "navigate",
+   "per_million": 19.00298917019647
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "navigate",
+   "per_million": 30.0928867103125
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "navigate",
+   "per_million": 31.029560828282413
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "navigate",
+   "per_million": 23.504421034693994
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "navigate",
+   "per_million": 56.31654403068769
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "navigate",
+   "per_million": 1.037834247492333
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "navigate",
+   "per_million": 3.67974447854341
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "navigate",
+   "per_million": 2.0700826480497234
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "navigate",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "navigate",
+   "per_million": 6.396876861948087
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "navigate",
+   "per_million": 6.209463843844404
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "navigate",
+   "per_million": 13.030536247287001
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "navigate",
+   "per_million": 5.35192473053059
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "landscape",
+   "per_million": 14.923591212989493
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "landscape",
+   "per_million": 7.910203371328677
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "landscape",
+   "per_million": 10.915362280874103
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "landscape",
+   "per_million": 18.265090389366065
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "landscape",
+   "per_million": 9.418577740940673
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "landscape",
+   "per_million": 22.453347262287004
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "landscape",
+   "per_million": 28.038025169735196
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "landscape",
+   "per_million": 9.683903553854263
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "landscape",
+   "per_million": 11.401793502117883
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "landscape",
+   "per_million": 18.39009743407986
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "landscape",
+   "per_million": 17.23864490460134
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "landscape",
+   "per_million": 11.752210517346997
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "landscape",
+   "per_million": 45.05323522455015
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "landscape",
+   "per_million": 11.416176722415663
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "landscape",
+   "per_million": 15.638914033809492
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "landscape",
+   "per_million": 22.770909128546958
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "landscape",
+   "per_million": 17.13177655452134
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "landscape",
+   "per_million": 25.587507447792348
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "landscape",
+   "per_million": 10.349106406407339
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "landscape",
+   "per_million": 12.216127731831564
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "landscape",
+   "per_million": 15.163786736503337
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "seamless",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "seamless",
+   "per_million": 5.6501452652347695
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "seamless",
+   "per_million": 2.7288405702185257
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "seamless",
+   "per_million": 10.27411334401841
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "seamless",
+   "per_million": 1.3455111058486677
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "seamless",
+   "per_million": 3.545265357203211
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "seamless",
+   "per_million": 7.009506292433799
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "seamless",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "seamless",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "seamless",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "seamless",
+   "per_million": 12.067051433220938
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "seamless",
+   "per_million": 4.407078944005124
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "seamless",
+   "per_million": 4.827132345487517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "seamless",
+   "per_million": 3.113502742476999
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "seamless",
+   "per_million": 2.7598083589075575
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "seamless",
+   "per_million": 7.245289268174032
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "seamless",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "seamless",
+   "per_million": 2.7415186551206085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "seamless",
+   "per_million": 14.488748968970274
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "seamless",
+   "per_million": 8.144085154554377
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "seamless",
+   "per_million": 8.919874550884316
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "multifaceted",
+   "per_million": 2.7288405702185257
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "multifaceted",
+   "per_million": 2.283136298670758
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "multifaceted",
+   "per_million": 2.6910222116973355
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "multifaceted",
+   "per_million": 3.545265357203211
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "multifaceted",
+   "per_million": 5.607605033947039
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "multifaceted",
+   "per_million": 1.3834147934077519
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "multifaceted",
+   "per_million": 1.9002989170196471
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "multifaceted",
+   "per_million": 1.6718270394618056
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "multifaceted",
+   "per_million": 1.723864490460134
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "multifaceted",
+   "per_million": 4.407078944005124
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "multifaceted",
+   "per_million": 0.9199361196358525
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "multifaceted",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "multifaceted",
+   "per_million": 1.034910640640734
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "multifaceted",
+   "per_million": 4.072042577277188
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "multifaceted",
+   "per_million": 2.675962365265295
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "nuanced",
+   "per_million": 3.3900871591408617
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "nuanced",
+   "per_million": 2.6910222116973355
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "nuanced",
+   "per_million": 1.9002989170196471
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "nuanced",
+   "per_million": 1.6090441151625055
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "nuanced",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "nuanced",
+   "per_million": 2.7598083589075575
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "nuanced",
+   "per_million": 2.0700826480497234
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "nuanced",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "nuanced",
+   "per_million": 2.7415186551206085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "nuanced",
+   "per_million": 3.104731921922202
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "nuanced",
+   "per_million": 1.6288170309108752
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "nuanced",
+   "per_million": 1.7839749101768632
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "unwavering",
+   "per_million": 34.82171283030882
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "unwavering",
+   "per_million": 24.860639167032982
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "unwavering",
+   "per_million": 32.746086842622304
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "unwavering",
+   "per_million": 25.114499285378336
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "unwavering",
+   "per_million": 41.710844281308695
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "unwavering",
+   "per_million": 33.08914333389664
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "unwavering",
+   "per_million": 28.038025169735196
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "unwavering",
+   "per_million": 22.13463669452403
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "unwavering",
+   "per_million": 26.60418483827506
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "unwavering",
+   "per_million": 30.0928867103125
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "unwavering",
+   "per_million": 49.99207022334388
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "unwavering",
+   "per_million": 114.58405254413323
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "unwavering",
+   "per_million": 199.52147028015068
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "unwavering",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "unwavering",
+   "per_million": 0.9199361196358525
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "unwavering",
+   "per_million": 2.0700826480497234
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "unwavering",
+   "per_million": 1.0707360346575838
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "unwavering",
+   "per_million": 0.9138395517068695
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "unwavering",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "unwavering",
+   "per_million": 2.4432255463663126
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "unwavering",
+   "per_million": 2.675962365265295
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "vibrant",
+   "per_million": 18.65448901623687
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "vibrant",
+   "per_million": 16.95043579570431
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "vibrant",
+   "per_million": 30.01724627240378
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "vibrant",
+   "per_million": 30.82234003205523
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "vibrant",
+   "per_million": 29.60124432867069
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "vibrant",
+   "per_million": 21.27159214321927
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "vibrant",
+   "per_million": 23.832321394274917
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "vibrant",
+   "per_million": 27.668295868155035
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "vibrant",
+   "per_million": 24.703885921255413
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "vibrant",
+   "per_million": 31.764713749774305
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "vibrant",
+   "per_million": 39.64888328058308
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "vibrant",
+   "per_million": 26.442473664030743
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "vibrant",
+   "per_million": 45.05323522455015
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "vibrant",
+   "per_million": 7.264839732446331
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "vibrant",
+   "per_million": 12.879105674901934
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "vibrant",
+   "per_million": 8.280330592198894
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "vibrant",
+   "per_million": 5.35368017328792
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "vibrant",
+   "per_million": 4.569197758534347
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "vibrant",
+   "per_million": 7.244374484485137
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "vibrant",
+   "per_million": 15.473761793653315
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "vibrant",
+   "per_million": 4.459937275442158
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "paramount",
+   "per_million": 2.4872652021649158
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "paramount",
+   "per_million": 1.130029053046954
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "paramount",
+   "per_million": 4.093260855327788
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "paramount",
+   "per_million": 5.7078407466768954
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "paramount",
+   "per_million": 8.073066635092006
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "paramount",
+   "per_million": 10.635796071609635
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "paramount",
+   "per_million": 9.813308809407319
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "paramount",
+   "per_million": 5.5336591736310075
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "paramount",
+   "per_million": 9.501494585098236
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "paramount",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "paramount",
+   "per_million": 6.895457961840536
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "paramount",
+   "per_million": 4.407078944005124
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "paramount",
+   "per_million": 6.436176460650022
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "paramount",
+   "per_million": 8.302673979938664
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "paramount",
+   "per_million": 5.519616717815115
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "paramount",
+   "per_million": 11.385454564273479
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "paramount",
+   "per_million": 7.495152242603088
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "paramount",
+   "per_million": 3.655358206827478
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "paramount",
+   "per_million": 10.349106406407339
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "paramount",
+   "per_million": 11.401719216376126
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "paramount",
+   "per_million": 8.919874550884316
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "bolster",
+   "per_million": 11.19269340974212
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "bolster",
+   "per_million": 10.170261477422585
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "bolster",
+   "per_million": 19.10188399152968
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "bolster",
+   "per_million": 11.415681493353791
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "bolster",
+   "per_million": 17.491644376032678
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "bolster",
+   "per_million": 14.181061428812844
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "bolster",
+   "per_million": 14.019012584867598
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "bolster",
+   "per_million": 11.067318347262015
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "bolster",
+   "per_million": 19.00298917019647
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "bolster",
+   "per_million": 23.405578552465276
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "bolster",
+   "per_million": 29.305696337822276
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "bolster",
+   "per_million": 24.97344734936237
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "bolster",
+   "per_million": 41.83514699422514
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "bolster",
+   "per_million": 4.151336989969332
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "bolster",
+   "per_million": 6.439552837450967
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "bolster",
+   "per_million": 5.1752066201243085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "bolster",
+   "per_million": 2.1414720693151676
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "bolster",
+   "per_million": 7.310716413654956
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "bolster",
+   "per_million": 2.069821281281468
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "bolster",
+   "per_million": 4.072042577277188
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "bolster",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "embark",
+   "per_million": 8.705428207577205
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "embark",
+   "per_million": 14.6903776896104
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "embark",
+   "per_million": 16.373043421311152
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "embark",
+   "per_million": 15.981954090695305
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "embark",
+   "per_million": 21.528177693578684
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "embark",
+   "per_million": 15.36281654788058
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "embark",
+   "per_million": 19.626617618814638
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "embark",
+   "per_million": 9.683903553854263
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "embark",
+   "per_million": 15.202391336157177
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "embark",
+   "per_million": 10.030962236770833
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "embark",
+   "per_million": 10.343186942760804
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "embark",
+   "per_million": 22.03539472002562
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "embark",
+   "per_million": 24.13566172743758
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "embark",
+   "per_million": 22.832353444831327
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "embark",
+   "per_million": 14.71897791417364
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "embark",
+   "per_million": 9.315371916223755
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "embark",
+   "per_million": 11.778096381233423
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "embark",
+   "per_million": 10.966074620482434
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "embark",
+   "per_million": 14.488748968970274
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "embark",
+   "per_million": 7.329676639098938
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "embark",
+   "per_million": 13.379811826326476
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "resonate",
+   "per_million": 2.4872652021649158
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "resonate",
+   "per_million": 6.780174318281723
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "resonate",
+   "per_million": 4.093260855327788
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "resonate",
+   "per_million": 5.7078407466768954
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "resonate",
+   "per_million": 6.727555529243339
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "resonate",
+   "per_million": 2.3635102381354742
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "resonate",
+   "per_million": 5.607605033947039
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "resonate",
+   "per_million": 2.7668295868155037
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "resonate",
+   "per_million": 5.7008967510589414
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "resonate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "resonate",
+   "per_million": 1.723864490460134
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "resonate",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "resonate",
+   "per_million": 6.436176460650022
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "resonate",
+   "per_million": 3.113502742476999
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "resonate",
+   "per_million": 1.839872239271705
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "resonate",
+   "per_million": 4.140165296099447
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "resonate",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "resonate",
+   "per_million": 4.569197758534347
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "resonate",
+   "per_million": 8.279285125125872
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "resonate",
+   "per_million": 4.886451092732625
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "resonate",
+   "per_million": 2.675962365265295
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "transformative",
+   "per_million": 3.730897803247373
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "transformative",
+   "per_million": 1.130029053046954
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "transformative",
+   "per_million": 5.457681140437051
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "transformative",
+   "per_million": 1.141568149335379
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "transformative",
+   "per_million": 5.382044423394671
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "transformative",
+   "per_million": 3.545265357203211
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "transformative",
+   "per_million": 5.607605033947039
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "transformative",
+   "per_million": 2.7668295868155037
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "transformative",
+   "per_million": 3.8005978340392943
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "transformative",
+   "per_million": 36.78019486815972
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "transformative",
+   "per_million": 8.61932245230067
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "transformative",
+   "per_million": 11.752210517346997
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "transformative",
+   "per_million": 19.308529381950066
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "transformative",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "transformative",
+   "per_million": 6.439552837450967
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "transformative",
+   "per_million": 5.1752066201243085
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "transformative",
+   "per_million": 2.1414720693151676
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "transformative",
+   "per_million": 7.310716413654956
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "transformative",
+   "per_million": 8.279285125125872
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "transformative",
+   "per_million": 4.886451092732625
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "transformative",
+   "per_million": 11.595836916149612
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "holistic",
+   "per_million": 1.2436326010824579
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "holistic",
+   "per_million": 3.3900871591408617
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "holistic",
+   "per_million": 1.3644202851092628
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "holistic",
+   "per_million": 3.4247044480061373
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "holistic",
+   "per_million": 2.6910222116973355
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "holistic",
+   "per_million": 7.090530714406422
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "holistic",
+   "per_million": 2.8038025169735197
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "holistic",
+   "per_million": 12.450733140669767
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "holistic",
+   "per_million": 13.30209241913753
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "holistic",
+   "per_million": 6.687308157847222
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "holistic",
+   "per_million": 3.447728980920268
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "holistic",
+   "per_million": 4.407078944005124
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "holistic",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "holistic",
+   "per_million": 3.113502742476999
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "holistic",
+   "per_million": 7.35948895708682
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "holistic",
+   "per_million": 8.280330592198894
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "holistic",
+   "per_million": 3.2122081039727517
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "holistic",
+   "per_million": 6.396876861948087
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "holistic",
+   "per_million": 10.349106406407339
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "holistic",
+   "per_million": 5.700859608188063
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "holistic",
+   "per_million": 7.135899640707453
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "adept",
+   "per_million": 1.2436326010824579
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "adept",
+   "per_million": 1.130029053046954
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "adept",
+   "per_million": 1.1817551190677371
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "adept",
+   "per_million": 1.6718270394618056
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "adept",
+   "per_million": 1.4690263146683746
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "adept",
+   "per_million": 3.218088230325011
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "adept",
+   "per_million": 1.037834247492333
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "adept",
+   "per_million": 2.1414720693151676
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "adept",
+   "per_million": 0.0
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "adept",
+   "per_million": 0.8919874550884316
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "robust",
+   "per_million": 34.82171283030882
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "robust",
+   "per_million": 27.120697273126893
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "robust",
+   "per_million": 27.288405702185255
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "robust",
+   "per_million": 47.94586227208592
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "robust",
+   "per_million": 36.32879985791403
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "robust",
+   "per_million": 40.179674048303056
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "robust",
+   "per_million": 40.655136496116036
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "robust",
+   "per_million": 33.20195504178604
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "robust",
+   "per_million": 32.305081589334
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "robust",
+   "per_million": 50.154811183854164
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "robust",
+   "per_million": 29.305696337822276
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "robust",
+   "per_million": 39.663710496046114
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "robust",
+   "per_million": 45.05323522455015
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "robust",
+   "per_million": 76.79973431443264
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "robust",
+   "per_million": 59.79584777633041
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "robust",
+   "per_million": 65.20760341356629
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "robust",
+   "per_million": 61.03195397548229
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "robust",
+   "per_million": 46.605817137050344
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "robust",
+   "per_million": 44.50115754755156
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "robust",
+   "per_million": 67.59590678280132
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "robust",
+   "per_million": 57.08719712565962
+  },
+  {
+   "source": "us_congress",
+   "year": 2012,
+   "word": "critical",
+   "per_million": 279.817335243553
+  },
+  {
+   "source": "us_congress",
+   "year": 2013,
+   "word": "critical",
+   "per_million": 272.3370017843159
+  },
+  {
+   "source": "us_congress",
+   "year": 2014,
+   "word": "critical",
+   "per_million": 301.53688300914706
+  },
+  {
+   "source": "us_congress",
+   "year": 2015,
+   "word": "critical",
+   "per_million": 326.4884907099184
+  },
+  {
+   "source": "us_congress",
+   "year": 2016,
+   "word": "critical",
+   "per_million": 321.5771542978316
+  },
+  {
+   "source": "us_congress",
+   "year": 2017,
+   "word": "critical",
+   "per_million": 335.61845381523733
+  },
+  {
+   "source": "us_congress",
+   "year": 2018,
+   "word": "critical",
+   "per_million": 318.2315856764945
+  },
+  {
+   "source": "us_congress",
+   "year": 2019,
+   "word": "critical",
+   "per_million": 347.2371131453457
+  },
+  {
+   "source": "us_congress",
+   "year": 2020,
+   "word": "critical",
+   "per_million": 406.6639682422045
+  },
+  {
+   "source": "us_congress",
+   "year": 2021,
+   "word": "critical",
+   "per_million": 389.5357001946006
+  },
+  {
+   "source": "us_congress",
+   "year": 2022,
+   "word": "critical",
+   "per_million": 348.2206270729471
+  },
+  {
+   "source": "us_congress",
+   "year": 2023,
+   "word": "critical",
+   "per_million": 379.0087891844407
+  },
+  {
+   "source": "us_congress",
+   "year": 2024,
+   "word": "critical",
+   "per_million": 389.38867586932633
+  },
+  {
+   "source": "uk_commons",
+   "year": 2012,
+   "word": "critical",
+   "per_million": 98.59425351177163
+  },
+  {
+   "source": "uk_commons",
+   "year": 2013,
+   "word": "critical",
+   "per_million": 59.79584777633041
+  },
+  {
+   "source": "uk_commons",
+   "year": 2014,
+   "word": "critical",
+   "per_million": 77.62809930186464
+  },
+  {
+   "source": "uk_commons",
+   "year": 2015,
+   "word": "critical",
+   "per_million": 71.73931432205812
+  },
+  {
+   "source": "uk_commons",
+   "year": 2016,
+   "word": "critical",
+   "per_million": 87.72859696385947
+  },
+  {
+   "source": "uk_commons",
+   "year": 2017,
+   "word": "critical",
+   "per_million": 91.07213637638458
+  },
+  {
+   "source": "uk_commons",
+   "year": 2018,
+   "word": "critical",
+   "per_million": 100.98665591647426
+  },
+  {
+   "source": "uk_commons",
+   "year": 2019,
+   "word": "critical",
+   "per_million": 99.0106075148159
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "primordial",
+   "per_million": 9.287741667038176
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "primordial",
+   "per_million": 11.210733328561586
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "primordial",
+   "per_million": 21.353833013025838
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "primordial",
+   "per_million": 10.108713598803128
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "primordial",
+   "per_million": 14.01950750744627
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "primordial",
+   "per_million": 19.111840900295118
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "primordial",
+   "per_million": 18.199514728139288
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "primordial",
+   "per_million": 20.789135795624976
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "primordial",
+   "per_million": 25.209937931394194
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "primordial",
+   "per_million": 19.752611424051636
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "primordial",
+   "per_million": 32.92303007107259
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "primordial",
+   "per_million": 27.267549979471433
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "primordial",
+   "per_million": 30.622185390538124
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "primordial",
+   "per_million": 3.091304777920665
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "primordial",
+   "per_million": 8.587450300131389
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "primordial",
+   "per_million": 23.90523963010626
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "primordial",
+   "per_million": 12.894058546762237
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "primordial",
+   "per_million": 14.087086367926522
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "primordial",
+   "per_million": 15.399873105045614
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "primordial",
+   "per_million": 12.604971400720444
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "primordial",
+   "per_million": 8.478659919537517
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "primordial",
+   "per_million": 14.214767366447818
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "primordial",
+   "per_million": 17.67831985248122
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "primordial",
+   "per_million": 16.13365116626131
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "primordial",
+   "per_million": 28.318037302578226
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "primordial",
+   "per_million": 15.524575402862732
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "primordial",
+   "per_million": 22.851281322124358
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "primordial",
+   "per_million": 7.1723920286034994
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "incontournable",
+   "per_million": 9.287741667038176
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "incontournable",
+   "per_million": 4.311820510985225
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "incontournable",
+   "per_million": 5.931620281396066
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "incontournable",
+   "per_million": 15.7246655981382
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "incontournable",
+   "per_million": 8.921504777465808
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "incontournable",
+   "per_million": 7.963267041789632
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "incontournable",
+   "per_million": 8.735767069506858
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "incontournable",
+   "per_million": 5.939753084464279
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "incontournable",
+   "per_million": 5.215849227185006
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "incontournable",
+   "per_million": 11.164519500550927
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "incontournable",
+   "per_million": 6.8589645981401235
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "incontournable",
+   "per_million": 9.348874278675918
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "incontournable",
+   "per_million": 9.569432934543165
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "incontournable",
+   "per_million": 21.639133445444653
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "incontournable",
+   "per_million": 5.724966866754259
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "incontournable",
+   "per_million": 11.95261981505313
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "incontournable",
+   "per_million": 5.157623418704896
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "incontournable",
+   "per_million": 1.5652318186585024
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "incontournable",
+   "per_million": 6.159949242018246
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "incontournable",
+   "per_million": 11.204419022862616
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "incontournable",
+   "per_million": 4.239329959768758
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "incontournable",
+   "per_million": 3.5536918416119545
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "incontournable",
+   "per_million": 4.079612273649512
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "incontournable",
+   "per_million": 10.083531978913317
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "incontournable",
+   "per_million": 3.861550541260667
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "incontournable",
+   "per_million": 13.306778916739484
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "incontournable",
+   "per_million": 5.078062516027635
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "incontournable",
+   "per_million": 7.1723920286034994
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "indéfectible",
+   "per_million": 1.8575483334076353
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "indéfectible",
+   "per_million": 0.8623641021970451
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "indéfectible",
+   "per_million": 2.549001364990231
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "indéfectible",
+   "per_million": 0.7279805891255715
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "indéfectible",
+   "per_million": 0.989958847410713
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "indéfectible",
+   "per_million": 1.7386164090616687
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "indéfectible",
+   "per_million": 2.7435858392560495
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "indéfectible",
+   "per_million": 0.7790728565563265
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "indéfectible",
+   "per_million": 1.9138865869086328
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "indéfectible",
+   "per_million": 4.293725150065694
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "indéfectible",
+   "per_million": 1.5652318186585024
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "indéfectible",
+   "per_million": 2.2177964861232473
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "indéfectible",
+   "per_million": 1.2695156290069087
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "indéfectible",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "indéniable",
+   "per_million": 11.145290000445812
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "indéniable",
+   "per_million": 12.073097430758631
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "indéniable",
+   "per_million": 13.049564619071345
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "indéniable",
+   "per_million": 10.108713598803128
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "indéniable",
+   "per_million": 11.470506142456038
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "indéniable",
+   "per_million": 12.741227266863412
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "indéniable",
+   "per_million": 8.735767069506858
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "indéniable",
+   "per_million": 9.89958847410713
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "indéniable",
+   "per_million": 6.085157431715841
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "indéniable",
+   "per_million": 12.882137885251067
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "indéniable",
+   "per_million": 6.8589645981401235
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "indéniable",
+   "per_million": 20.25589427046449
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "indéniable",
+   "per_million": 13.39720610836043
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "indéniable",
+   "per_million": 12.36521911168266
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "indéniable",
+   "per_million": 5.724966866754259
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "indéniable",
+   "per_million": 5.976309907526565
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "indéniable",
+   "per_million": 7.736435128057343
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "indéniable",
+   "per_million": 15.652318186585022
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "indéniable",
+   "per_million": 3.079974621009123
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "indéniable",
+   "per_million": 4.201657133573481
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "indéniable",
+   "per_million": 11.30487989271669
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "indéniable",
+   "per_million": 5.330537762417932
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "indéniable",
+   "per_million": 10.878966063065366
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "indéniable",
+   "per_million": 12.100238374695982
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "indéniable",
+   "per_million": 14.159018651289113
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "indéniable",
+   "per_million": 11.088982430616237
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "indéniable",
+   "per_million": 11.425640661062179
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "indéniable",
+   "per_million": 21.517176085810497
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "minutieux",
+   "per_million": 1.8575483334076353
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "minutieux",
+   "per_million": 0.8623641021970451
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "minutieux",
+   "per_million": 3.5589721688376397
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "minutieux",
+   "per_million": 3.369571199601043
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "minutieux",
+   "per_million": 0.7790728565563265
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "minutieux",
+   "per_million": 5.741659760725899
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "minutieux",
+   "per_million": 1.5652318186585024
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "minutieux",
+   "per_million": 3.079974621009123
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "minutieux",
+   "per_million": 1.400552377857827
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "minutieux",
+   "per_million": 1.4131099865895862
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "minutieux",
+   "per_million": 2.0167063957826636
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "minutieux",
+   "per_million": 2.5743670275071118
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "minutieux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "méticuleux",
+   "per_million": 0.989958847410713
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "méticuleux",
+   "per_million": 1.9138865869086328
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "méticuleux",
+   "per_million": 1.4312417166885647
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "méticuleux",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "méticuleux",
+   "per_million": 2.5390312580138175
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "méticuleux",
+   "per_million": 7.1723920286034994
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "témoigne de",
+   "per_million": 11.145290000445812
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "témoigne de",
+   "per_million": 15.52255383954681
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "témoigne de",
+   "per_million": 8.304268393954493
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "témoigne de",
+   "per_million": 14.601475198271187
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "témoigne de",
+   "per_million": 19.117510237426732
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "témoigne de",
+   "per_million": 12.741227266863412
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "témoigne de",
+   "per_million": 13.83163119338586
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "témoigne de",
+   "per_million": 11.879506168928557
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "témoigne de",
+   "per_million": 15.64754768155502
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "témoigne de",
+   "per_million": 24.046657385801993
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "témoigne de",
+   "per_million": 23.320479633676417
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "témoigne de",
+   "per_million": 22.593112840133468
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "témoigne de",
+   "per_million": 26.79441221672086
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "témoigne de",
+   "per_million": 12.36521911168266
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "témoigne de",
+   "per_million": 12.881175450197082
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "témoigne de",
+   "per_million": 7.968413210035419
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "témoigne de",
+   "per_million": 12.894058546762237
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "témoigne de",
+   "per_million": 12.521854549268019
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "témoigne de",
+   "per_million": 12.319898484036491
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "témoigne de",
+   "per_million": 11.204419022862616
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "témoigne de",
+   "per_million": 8.478659919537517
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "témoigne de",
+   "per_million": 8.884229604029887
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "témoigne de",
+   "per_million": 6.7993537894158536
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "témoigne de",
+   "per_million": 8.066825583130655
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "témoigne de",
+   "per_million": 14.159018651289113
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "témoigne de",
+   "per_million": 4.435592972246495
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "témoigne de",
+   "per_million": 20.31225006411054
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "témoigne de",
+   "per_million": 10.758588042905249
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "naviguer",
+   "per_million": 3.7150966668152705
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "naviguer",
+   "per_million": 2.587092306591135
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "naviguer",
+   "per_million": 1.1863240562792132
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "naviguer",
+   "per_million": 1.1231903998670143
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "naviguer",
+   "per_million": 2.549001364990231
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "naviguer",
+   "per_million": 1.5926534083579265
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "naviguer",
+   "per_million": 1.455961178251143
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "naviguer",
+   "per_million": 0.989958847410713
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "naviguer",
+   "per_million": 6.954465636246675
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "naviguer",
+   "per_million": 5.152855154100427
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "naviguer",
+   "per_million": 2.7435858392560495
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "naviguer",
+   "per_million": 5.453509995894286
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "naviguer",
+   "per_million": 1.9138865869086328
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "naviguer",
+   "per_million": 1.9921033025088548
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "naviguer",
+   "per_million": 2.578811709352448
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "naviguer",
+   "per_million": 3.1304636373170047
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "naviguer",
+   "per_million": 2.801104755715654
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "naviguer",
+   "per_million": 2.8262199731791724
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "naviguer",
+   "per_million": 1.7768459208059773
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "naviguer",
+   "per_million": 2.5743670275071118
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "naviguer",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "naviguer",
+   "per_million": 1.2695156290069087
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "naviguer",
+   "per_million": 3.5861960143017497
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "paysage",
+   "per_million": 13.002838333853447
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "paysage",
+   "per_million": 28.458015372502487
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "paysage",
+   "per_million": 42.707666026051676
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "paysage",
+   "per_million": 29.202950396542374
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "paysage",
+   "per_million": 36.960519792358355
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "paysage",
+   "per_million": 15.926534083579265
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "paysage",
+   "per_million": 21.111437084641572
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "paysage",
+   "per_million": 20.789135795624976
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "paysage",
+   "per_million": 15.64754768155502
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "paysage",
+   "per_million": 22.329039001101854
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "paysage",
+   "per_million": 65.84606014214518
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "paysage",
+   "per_million": 17.91867570079551
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "paysage",
+   "per_million": 26.79441221672086
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "paysage",
+   "per_million": 3.091304777920665
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "paysage",
+   "per_million": 44.3684932173455
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "paysage",
+   "per_million": 21.913136327597403
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "paysage",
+   "per_million": 24.49871123884825
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "paysage",
+   "per_million": 81.39205457024212
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "paysage",
+   "per_million": 27.719771589082107
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "paysage",
+   "per_million": 36.414361824303505
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "paysage",
+   "per_million": 21.196649798843794
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "paysage",
+   "per_million": 21.322151049671728
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "paysage",
+   "per_million": 23.117802884013905
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "paysage",
+   "per_million": 78.65154943552388
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "paysage",
+   "per_million": 37.32832189885312
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "paysage",
+   "per_million": 17.74237188898598
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "paysage",
+   "per_million": 58.3977189343178
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "paysage",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "robuste",
+   "per_million": 3.7150966668152705
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "robuste",
+   "per_million": 0.8623641021970451
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "robuste",
+   "per_million": 3.5589721688376397
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "robuste",
+   "per_million": 3.369571199601043
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "robuste",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "robuste",
+   "per_million": 3.185306816715853
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "robuste",
+   "per_million": 1.455961178251143
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "robuste",
+   "per_million": 3.959835389642852
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "robuste",
+   "per_million": 3.4772328181233374
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "robuste",
+   "per_million": 2.5764275770502136
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "robuste",
+   "per_million": 6.8589645981401235
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "robuste",
+   "per_million": 4.674437139337959
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "robuste",
+   "per_million": 5.741659760725899
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "robuste",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "robuste",
+   "per_million": 5.724966866754259
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "robuste",
+   "per_million": 1.9921033025088548
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "robuste",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "robuste",
+   "per_million": 1.5652318186585024
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "robuste",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "robuste",
+   "per_million": 5.602209511431308
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "robuste",
+   "per_million": 4.239329959768758
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "robuste",
+   "per_million": 5.330537762417932
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "robuste",
+   "per_million": 8.159224547299024
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "robuste",
+   "per_million": 6.050119187347991
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "robuste",
+   "per_million": 5.1487340550142235
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "robuste",
+   "per_million": 2.2177964861232473
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "robuste",
+   "per_million": 2.5390312580138175
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "robuste",
+   "per_million": 17.93098007150875
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "holistique",
+   "per_million": 1.455961178251143
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "holistique",
+   "per_million": 0.8588091923500712
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "holistique",
+   "per_million": 2.7435858392560495
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "holistique",
+   "per_million": 1.7768459208059773
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "holistique",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "transformateur",
+   "per_million": 1.8575483334076353
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "transformateur",
+   "per_million": 0.8623641021970451
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "transformateur",
+   "per_million": 2.3726481125584264
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "transformateur",
+   "per_million": 3.369571199601043
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "transformateur",
+   "per_million": 24.215512967407193
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "transformateur",
+   "per_million": 6.370613633431706
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "transformateur",
+   "per_million": 6.551825302130144
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "transformateur",
+   "per_million": 6.929711931874992
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "transformateur",
+   "per_million": 0.8693082045308343
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "transformateur",
+   "per_million": 6.87047353880057
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "transformateur",
+   "per_million": 4.115378758884074
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "transformateur",
+   "per_million": 3.116291426225306
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "transformateur",
+   "per_million": 7.655546347634531
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "transformateur",
+   "per_million": 3.091304777920665
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "transformateur",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "transformateur",
+   "per_million": 5.976309907526565
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "transformateur",
+   "per_million": 2.578811709352448
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "transformateur",
+   "per_million": 6.260927274634009
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "transformateur",
+   "per_million": 3.079974621009123
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "transformateur",
+   "per_million": 7.002761889289136
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "transformateur",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "transformateur",
+   "per_million": 1.7768459208059773
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "transformateur",
+   "per_million": 8.159224547299024
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "transformateur",
+   "per_million": 4.033412791565327
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "transformateur",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "transformateur",
+   "per_million": 2.2177964861232473
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "transformateur",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "transformateur",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "nuancé",
+   "per_million": 6.036548715379316
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "nuancé",
+   "per_million": 2.3726481125584264
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "nuancé",
+   "per_million": 7.8623327990691
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "nuancé",
+   "per_million": 6.372503412475577
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "nuancé",
+   "per_million": 3.185306816715853
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "nuancé",
+   "per_million": 2.911922356502286
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "nuancé",
+   "per_million": 0.989958847410713
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "nuancé",
+   "per_million": 2.607924613592503
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "nuancé",
+   "per_million": 3.435236769400285
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "nuancé",
+   "per_million": 4.115378758884074
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "nuancé",
+   "per_million": 3.8953642827816326
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "nuancé",
+   "per_million": 7.655546347634531
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "nuancé",
+   "per_million": 4.293725150065694
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "nuancé",
+   "per_million": 3.9842066050177096
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "nuancé",
+   "per_million": 1.289405854676224
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "nuancé",
+   "per_million": 3.079974621009123
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "nuancé",
+   "per_million": 2.8262199731791724
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "nuancé",
+   "per_million": 1.7768459208059773
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "nuancé",
+   "per_million": 4.079612273649512
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "nuancé",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "nuancé",
+   "per_million": 7.1723920286034994
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "pilier",
+   "per_million": 22.290580000891623
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "pilier",
+   "per_million": 42.25584100765521
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "pilier",
+   "per_million": 21.353833013025838
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "pilier",
+   "per_million": 17.97104639787223
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "pilier",
+   "per_million": 16.5685088724365
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "pilier",
+   "per_million": 22.297147717010972
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "pilier",
+   "per_million": 20.383456495516004
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "pilier",
+   "per_million": 16.829300405982124
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "pilier",
+   "per_million": 22.602013317801692
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "pilier",
+   "per_million": 24.046657385801993
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "pilier",
+   "per_million": 27.435858392560494
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "pilier",
+   "per_million": 28.04662283602776
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "pilier",
+   "per_million": 32.53607197744677
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "pilier",
+   "per_million": 15.456523889603325
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "pilier",
+   "per_million": 4.293725150065694
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "pilier",
+   "per_million": 25.897342932615114
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "pilier",
+   "per_million": 10.315246837409791
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "pilier",
+   "per_million": 7.826159093292511
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "pilier",
+   "per_million": 18.47984772605474
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "pilier",
+   "per_million": 8.403314267146962
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "pilier",
+   "per_million": 11.30487989271669
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "pilier",
+   "per_million": 14.214767366447818
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "pilier",
+   "per_million": 17.67831985248122
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "pilier",
+   "per_million": 8.066825583130655
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "pilier",
+   "per_million": 18.020569192549782
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "pilier",
+   "per_million": 22.177964861232475
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "pilier",
+   "per_million": 16.50370317708981
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "pilier",
+   "per_million": 39.44815615731925
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "levier",
+   "per_million": 29.720773334522164
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "levier",
+   "per_million": 25.008558963714304
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "levier",
+   "per_million": 51.01193442000617
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "levier",
+   "per_million": 30.326140796409387
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "levier",
+   "per_million": 34.41151842736812
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "levier",
+   "per_million": 36.63102839223232
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "levier",
+   "per_million": 33.487107099776296
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "levier",
+   "per_million": 43.55818928607138
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "levier",
+   "per_million": 46.07333484013422
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "levier",
+   "per_million": 52.38736073335435
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "levier",
+   "per_million": 49.38454510660888
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "levier",
+   "per_million": 36.61642425814735
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "levier",
+   "per_million": 59.33048419416762
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "levier",
+   "per_million": 27.82174300128598
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "levier",
+   "per_million": 10.018692016819953
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "levier",
+   "per_million": 21.913136327597403
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "levier",
+   "per_million": 25.788117093524473
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "levier",
+   "per_million": 14.087086367926522
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "levier",
+   "per_million": 33.87972083110036
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "levier",
+   "per_million": 30.812152312872197
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "levier",
+   "per_million": 49.45884953063552
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "levier",
+   "per_million": 39.0906102577315
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "levier",
+   "per_million": 48.955347283794154
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "levier",
+   "per_million": 46.384247103001265
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "levier",
+   "per_million": 74.65664379770624
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "levier",
+   "per_million": 42.1381332363417
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "levier",
+   "per_million": 88.86609403048361
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "levier",
+   "per_million": 71.723920286035
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "mosaïque",
+   "per_million": 1.2745006824951155
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "mosaïque",
+   "per_million": 0.7279805891255715
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "mosaïque",
+   "per_million": 1.7176183847001425
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "mosaïque",
+   "per_million": 2.7435858392560495
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "mosaïque",
+   "per_million": 1.558145713112653
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "mosaïque",
+   "per_million": 1.3598707578831708
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "mosaïque",
+   "per_million": 0.0
+  },
+  {
+   "source": "assemblee",
+   "year": 2012,
+   "word": "approfondi",
+   "per_million": 50.15380500200615
+  },
+  {
+   "source": "assemblee",
+   "year": 2013,
+   "word": "approfondi",
+   "per_million": 41.39347690545816
+  },
+  {
+   "source": "assemblee",
+   "year": 2014,
+   "word": "approfondi",
+   "per_million": 48.63928630744774
+  },
+  {
+   "source": "assemblee",
+   "year": 2015,
+   "word": "approfondi",
+   "per_million": 30.326140796409387
+  },
+  {
+   "source": "assemblee",
+   "year": 2016,
+   "word": "approfondi",
+   "per_million": 39.50952115734858
+  },
+  {
+   "source": "assemblee",
+   "year": 2017,
+   "word": "approfondi",
+   "per_million": 47.779602250737796
+  },
+  {
+   "source": "assemblee",
+   "year": 2018,
+   "word": "approfondi",
+   "per_million": 35.671048867153004
+  },
+  {
+   "source": "assemblee",
+   "year": 2019,
+   "word": "approfondi",
+   "per_million": 34.64855965937496
+  },
+  {
+   "source": "assemblee",
+   "year": 2020,
+   "word": "approfondi",
+   "per_million": 30.4257871585792
+  },
+  {
+   "source": "assemblee",
+   "year": 2021,
+   "word": "approfondi",
+   "per_million": 43.799268809853636
+  },
+  {
+   "source": "assemblee",
+   "year": 2022,
+   "word": "approfondi",
+   "per_million": 31.55123715144457
+  },
+  {
+   "source": "assemblee",
+   "year": 2023,
+   "word": "approfondi",
+   "per_million": 35.83735140159102
+  },
+  {
+   "source": "assemblee",
+   "year": 2024,
+   "word": "approfondi",
+   "per_million": 24.880525629812226
+  },
+  {
+   "source": "senat",
+   "year": 2012,
+   "word": "approfondi",
+   "per_million": 40.186962112968644
+  },
+  {
+   "source": "senat",
+   "year": 2013,
+   "word": "approfondi",
+   "per_million": 61.543393817608276
+  },
+  {
+   "source": "senat",
+   "year": 2014,
+   "word": "approfondi",
+   "per_million": 35.857859445159384
+  },
+  {
+   "source": "senat",
+   "year": 2015,
+   "word": "approfondi",
+   "per_million": 48.9974224776965
+  },
+  {
+   "source": "senat",
+   "year": 2016,
+   "word": "approfondi",
+   "per_million": 46.956954559755076
+  },
+  {
+   "source": "senat",
+   "year": 2017,
+   "word": "approfondi",
+   "per_million": 36.95969545210948
+  },
+  {
+   "source": "senat",
+   "year": 2018,
+   "word": "approfondi",
+   "per_million": 54.621542736455254
+  },
+  {
+   "source": "senat",
+   "year": 2019,
+   "word": "approfondi",
+   "per_million": 45.21951957086676
+  },
+  {
+   "source": "senat",
+   "year": 2020,
+   "word": "approfondi",
+   "per_million": 30.206380653701615
+  },
+  {
+   "source": "senat",
+   "year": 2021,
+   "word": "approfondi",
+   "per_million": 44.87573501014463
+  },
+  {
+   "source": "senat",
+   "year": 2022,
+   "word": "approfondi",
+   "per_million": 36.300715124087944
+  },
+  {
+   "source": "senat",
+   "year": 2023,
+   "word": "approfondi",
+   "per_million": 32.179587843838895
+  },
+  {
+   "source": "senat",
+   "year": 2024,
+   "word": "approfondi",
+   "per_million": 37.702540264095205
+  },
+  {
+   "source": "senat",
+   "year": 2025,
+   "word": "approfondi",
+   "per_million": 36.81595324120035
+  },
+  {
+   "source": "senat",
+   "year": 2026,
+   "word": "approfondi",
+   "per_million": 21.517176085810497
+  }
+ ],
+ "marker_excess": [
+  {
+   "test": "real",
+   "source": "us_congress",
+   "year": 2023,
+   "rate_per_million": 625.8052100487276,
+   "rate_expected_per_million": 490.645158100026,
+   "rate_ratio": 1.2754741379128154,
+   "rate_ratio_kobak": 1.2134119984353513,
+   "rate_z": 2.421210598524701,
+   "share_observed": 0.055461329715061056,
+   "share_expected": 0.046091894598539906,
+   "share_gap": 0.00936943511652115,
+   "share_z": 1.6734009682940103
+  },
+  {
+   "test": "real",
+   "source": "us_congress",
+   "year": 2024,
+   "rate_per_million": 1177.820292298954,
+   "rate_expected_per_million": 490.7983163708561,
+   "rate_ratio": 2.3998050788115814,
+   "rate_ratio_kobak": 2.2672521189344286,
+   "rate_z": 10.23695373480588,
+   "share_observed": 0.09516728624535316,
+   "share_expected": 0.04578831587623722,
+   "share_gap": 0.04937897036911594,
+   "share_z": 7.558209228281321
+  },
+  {
+   "test": "placebo",
+   "source": "us_congress",
+   "year": 2017,
+   "rate_per_million": 491.6101295321786,
+   "rate_expected_per_million": 566.4766321124421,
+   "rate_ratio": 0.8678383214130483,
+   "rate_ratio_kobak": 0.8439438655362081,
+   "rate_z": -1.0807368417882517,
+   "share_observed": 0.049291109049953624,
+   "share_expected": 0.052854304256214846,
+   "share_gap": -0.0035631952062612215,
+   "share_z": -0.5605155983132449
+  },
+  {
+   "test": "placebo",
+   "source": "us_congress",
+   "year": 2018,
+   "rate_per_million": 489.2635392118791,
+   "rate_expected_per_million": 604.1283860902802,
+   "rate_ratio": 0.8098668271130769,
+   "rate_ratio_kobak": 0.759351502778012,
+   "rate_z": -1.4460430681365881,
+   "share_observed": 0.04834123222748815,
+   "share_expected": 0.05651826676737137,
+   "share_gap": -0.008177034539883221,
+   "share_z": -1.1245729249951932
+  },
+  {
+   "test": "real",
+   "source": "assemblee",
+   "year": 2023,
+   "rate_per_million": 257.8731155201441,
+   "rate_expected_per_million": 265.2951924862826,
+   "rate_ratio": 0.9720233265571813,
+   "rate_ratio_kobak": 0.7686318262857955,
+   "rate_z": -0.17209850921232803,
+   "share_observed": 0.011788416929687797,
+   "share_expected": 0.012966129820317196,
+   "share_gap": -0.0011777128906293993,
+   "share_z": -0.6109497215752573
+  },
+  {
+   "test": "real",
+   "source": "assemblee",
+   "year": 2024,
+   "rate_per_million": 313.8774002530158,
+   "rate_expected_per_million": 274.20606297912445,
+   "rate_ratio": 1.1446770973729765,
+   "rate_ratio_kobak": 0.8316200140678325,
+   "rate_z": 0.7823096979616525,
+   "share_observed": 0.013575914296268933,
+   "share_expected": 0.0134874142065049,
+   "share_gap": 8.850008976403305e-05,
+   "share_z": 0.03909251707806942
+  },
+  {
+   "test": "placebo",
+   "source": "assemblee",
+   "year": 2017,
+   "rate_per_million": 211.82290331160422,
+   "rate_expected_per_million": 234.47720511419675,
+   "rate_ratio": 0.903383777576335,
+   "rate_ratio_kobak": 0.7376818351360382,
+   "rate_z": -0.5644129317953362,
+   "share_observed": 0.010288233853188536,
+   "share_expected": 0.010011883538310895,
+   "share_gap": 0.0002763503148776412,
+   "share_z": 0.16354450156304404
+  },
+  {
+   "test": "placebo",
+   "source": "assemblee",
+   "year": 2018,
+   "rate_per_million": 198.01072024215546,
+   "rate_expected_per_million": 239.9825124416253,
+   "rate_ratio": 0.825104788792978,
+   "rate_ratio_kobak": 0.5916290790600542,
+   "rate_z": -0.9780260910203956,
+   "share_observed": 0.009007053716766142,
+   "share_expected": 0.010130091332674951,
+   "share_gap": -0.0011230376159088087,
+   "share_z": -0.6462936174125915
+  },
+  {
+   "test": "real",
+   "source": "senat",
+   "year": 2023,
+   "rate_per_million": 262.5854368057254,
+   "rate_expected_per_million": 228.59751852597267,
+   "rate_ratio": 1.14868017159115,
+   "rate_ratio_kobak": 0.8954074815781161,
+   "rate_z": 0.7651334264959451,
+   "share_observed": 0.014090019569471625,
+   "share_expected": 0.01344390104963089,
+   "share_gap": 0.000646118519840734,
+   "share_z": 0.2906266553108618
+  },
+  {
+   "test": "real",
+   "source": "senat",
+   "year": 2024,
+   "rate_per_million": 210.69066618170848,
+   "rate_expected_per_million": 234.25366793449442,
+   "rate_ratio": 0.8994124533436336,
+   "rate_ratio_kobak": 0.6416108643605701,
+   "rate_z": -0.4799955942350162,
+   "share_observed": 0.011447811447811448,
+   "share_expected": 0.013920029392534117,
+   "share_gap": -0.0024722179447226687,
+   "share_z": -1.0005711744178432
+  },
+  {
+   "test": "real",
+   "source": "senat",
+   "year": 2025,
+   "rate_per_million": 305.953266590665,
+   "rate_expected_per_million": 239.9098173430144,
+   "rate_ratio": 1.2752844797227454,
+   "rate_ratio_kobak": 0.8416934562517187,
+   "rate_z": 1.2698804380075435,
+   "share_observed": 0.01660904854952653,
+   "share_expected": 0.014396157735437343,
+   "share_gap": 0.002212890814089187,
+   "share_z": 0.8556646957671544
+  },
+  {
+   "test": "real",
+   "source": "senat",
+   "year": 2026,
+   "rate_per_million": 243.86132897251898,
+   "rate_expected_per_million": 245.5659667515344,
+   "rate_ratio": 0.9930583305106763,
+   "rate_ratio_kobak": 0.6117687021692166,
+   "rate_z": -0.02826774298384963,
+   "share_observed": 0.014314027747192249,
+   "share_expected": 0.014872286078340569,
+   "share_gap": -0.0005582583311483195,
+   "share_z": -0.17996902421078464
+  },
+  {
+   "test": "placebo",
+   "source": "senat",
+   "year": 2017,
+   "rate_per_million": 181.71850263953823,
+   "rate_expected_per_million": 219.02141712537917,
+   "rate_ratio": 0.8296837132393915,
+   "rate_ratio_kobak": 0.6593232583317843,
+   "rate_z": -1.0788157222283985,
+   "share_observed": 0.010618479880774963,
+   "share_expected": 0.011602417104310536,
+   "share_gap": -0.0009839372235355727,
+   "share_z": -0.5891172105309289
+  },
+  {
+   "test": "placebo",
+   "source": "senat",
+   "year": 2018,
+   "rate_per_million": 198.87843765581147,
+   "rate_expected_per_million": 232.75240587598486,
+   "rate_ratio": 0.8544635098714205,
+   "rate_ratio_kobak": 0.6045591105507607,
+   "rate_z": -1.0104796856006422,
+   "share_observed": 0.011082693947144074,
+   "share_expected": 0.012557803387752253,
+   "share_gap": -0.001475109440608179,
+   "share_z": -1.0341782683744003
+  },
+  {
+   "test": "placebo",
+   "source": "uk_commons",
+   "year": 2017,
+   "rate_per_million": 382.91693703707153,
+   "rate_expected_per_million": 384.08959494409464,
+   "rate_ratio": 0.9969469157132628,
+   "rate_ratio_kobak": 0.9918711436393184,
+   "rate_z": -0.05415806327058647,
+   "share_observed": 0.029642008971765325,
+   "share_expected": 0.03138615396364708,
+   "share_gap": -0.0017441449918817534,
+   "share_z": -1.0112256594421989
+  },
+  {
+   "test": "placebo",
+   "source": "uk_commons",
+   "year": 2018,
+   "rate_per_million": 383.5864107795111,
+   "rate_expected_per_million": 394.6824104225123,
+   "rate_ratio": 0.9718862575326759,
+   "rate_ratio_kobak": 0.9673769057267657,
+   "rate_z": -0.5487066564352518,
+   "share_observed": 0.030471108614758127,
+   "share_expected": 0.03246456924572394,
+   "share_gap": -0.0019934606309658133,
+   "share_z": -1.2208855073528238
+  },
+  {
+   "test": "real_dedup",
+   "source": "us_congress",
+   "year": 2023,
+   "rate_per_million": 635.1775367021155,
+   "rate_expected_per_million": 512.9928671255743,
+   "rate_ratio": 1.2381800555262532,
+   "rate_ratio_kobak": 1.1743160374770483,
+   "rate_z": 2.091817934985771,
+   "share_observed": 0.07404000919751667,
+   "share_expected": 0.0617496503278596,
+   "share_gap": 0.012290358869657077,
+   "share_z": 1.6201262643054546
+  },
+  {
+   "test": "real_dedup",
+   "source": "us_congress",
+   "year": 2024,
+   "rate_per_million": 1152.5990688345623,
+   "rate_expected_per_million": 514.0752895529963,
+   "rate_ratio": 2.242082224642195,
+   "rate_ratio_kobak": 2.113943868207538,
+   "rate_z": 9.178831136870752,
+   "share_observed": 0.11879259980525804,
+   "share_expected": 0.06175659253894138,
+   "share_gap": 0.05703600726631666,
+   "share_z": 6.58156945573757
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "us_congress",
+   "year": 2017,
+   "rate_per_million": 508.90272459635037,
+   "rate_expected_per_million": 584.6775050609848,
+   "rate_ratio": 0.8703990151686599,
+   "rate_ratio_kobak": 0.8403218978401994,
+   "rate_z": -1.1249743499000038,
+   "share_observed": 0.06399169837426497,
+   "share_expected": 0.06840106151017444,
+   "share_gap": -0.004409363135909478,
+   "share_z": -0.6085521902546297
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "us_congress",
+   "year": 2018,
+   "rate_per_million": 507.9575130868593,
+   "rate_expected_per_million": 624.9834974282331,
+   "rate_ratio": 0.8127534809752126,
+   "rate_ratio_kobak": 0.7550005462565664,
+   "rate_z": -1.5160134022695124,
+   "share_observed": 0.06264166494951576,
+   "share_expected": 0.07373409882955073,
+   "share_gap": -0.011092433880034974,
+   "share_z": -1.3423240634413862
+  },
+  {
+   "test": "real_dedup",
+   "source": "assemblee",
+   "year": 2023,
+   "rate_per_million": 270.6680840624744,
+   "rate_expected_per_million": 278.3365951821021,
+   "rate_ratio": 0.9724487859219141,
+   "rate_ratio_kobak": 0.7741689865378572,
+   "rate_z": -0.171082921511728,
+   "share_observed": 0.016137428422696512,
+   "share_expected": 0.018061499001070347,
+   "share_gap": -0.0019240705783738349,
+   "share_z": -0.7496302938720981
+  },
+  {
+   "test": "real_dedup",
+   "source": "assemblee",
+   "year": 2024,
+   "rate_per_million": 329.50385559694445,
+   "rate_expected_per_million": 287.7289740428682,
+   "rate_ratio": 1.1451883033088364,
+   "rate_ratio_kobak": 0.840363642807001,
+   "rate_z": 0.7914730479470776,
+   "share_observed": 0.018797953964194373,
+   "share_expected": 0.018664178954633126,
+   "share_gap": 0.0001337750095612468,
+   "share_z": 0.04409567328346809
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "assemblee",
+   "year": 2017,
+   "rate_per_million": 221.25586827124306,
+   "rate_expected_per_million": 247.3155322614568,
+   "rate_ratio": 0.8946298934323945,
+   "rate_ratio_kobak": 0.7400730539255046,
+   "rate_z": -0.6274679952563438,
+   "share_observed": 0.015012510425354461,
+   "share_expected": 0.01523118374736332,
+   "share_gap": -0.0002186733220088579,
+   "share_z": -0.10742466150078314
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "assemblee",
+   "year": 2018,
+   "rate_per_million": 208.42320945689664,
+   "rate_expected_per_million": 253.73202394174572,
+   "rate_ratio": 0.82143044547167,
+   "rate_ratio_kobak": 0.6004494872464337,
+   "rate_z": -1.0213449760852442,
+   "share_observed": 0.013513513513513514,
+   "share_expected": 0.015749239001968673,
+   "share_gap": -0.002235725488455159,
+   "share_z": -1.132795231103726
+  },
+  {
+   "test": "real_dedup",
+   "source": "senat",
+   "year": 2023,
+   "rate_per_million": 278.0913121002438,
+   "rate_expected_per_million": 241.9415766379638,
+   "rate_ratio": 1.1494151437905757,
+   "rate_ratio_kobak": 0.8975517281215328,
+   "rate_z": 0.7623400982636919,
+   "share_observed": 0.024337479718766902,
+   "share_expected": 0.024071172659794193,
+   "share_gap": 0.000266307058972709,
+   "share_z": 0.06909538234423007
+  },
+  {
+   "test": "real_dedup",
+   "source": "senat",
+   "year": 2024,
+   "rate_per_million": 223.23631561385287,
+   "rate_expected_per_million": 248.12311632412508,
+   "rate_ratio": 0.8996997898504451,
+   "rate_ratio_kobak": 0.6440742336237212,
+   "rate_z": -0.4749661203724223,
+   "share_observed": 0.020118343195266272,
+   "share_expected": 0.025228717040568505,
+   "share_gap": -0.005110373845302232,
+   "share_z": -1.1880705309173145
+  },
+  {
+   "test": "real_dedup",
+   "source": "senat",
+   "year": 2025,
+   "rate_per_million": 324.73919804240205,
+   "rate_expected_per_million": 254.30465601028808,
+   "rate_ratio": 1.2769691406250323,
+   "rate_ratio_kobak": 0.8470704736336172,
+   "rate_z": 1.2679400223059307,
+   "share_observed": 0.029182622474580748,
+   "share_expected": 0.026386261421342816,
+   "share_gap": 0.002796361053237932,
+   "share_z": 0.6216439313151855
+  },
+  {
+   "test": "real_dedup",
+   "source": "senat",
+   "year": 2026,
+   "rate_per_million": 257.71339995982703,
+   "rate_expected_per_million": 260.4861956964494,
+   "rate_ratio": 0.989355306413805,
+   "rate_ratio_kobak": 0.6134069054607127,
+   "rate_z": -0.04312370899232593,
+   "share_observed": 0.024667931688804556,
+   "share_expected": 0.02754380580211757,
+   "share_gap": -0.0028758741133130157,
+   "share_z": -0.535806391777076
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "senat",
+   "year": 2017,
+   "rate_per_million": 190.86130206227253,
+   "rate_expected_per_million": 231.50532657342447,
+   "rate_ratio": 0.824435899109815,
+   "rate_ratio_kobak": 0.6562312701786921,
+   "rate_z": -1.1141101335315295,
+   "share_observed": 0.01683402244536326,
+   "share_expected": 0.019195100368042617,
+   "share_gap": -0.002361077922679356,
+   "share_z": -0.8639604010701943
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "senat",
+   "year": 2018,
+   "rate_per_million": 209.66248768971136,
+   "rate_expected_per_million": 246.3071614445429,
+   "rate_ratio": 0.8512236772170253,
+   "rate_ratio_kobak": 0.6037762329776232,
+   "rate_z": -1.0332123100189181,
+   "share_observed": 0.018136160714285716,
+   "share_expected": 0.02097282681374768,
+   "share_gap": -0.0028366660994619645,
+   "share_z": -1.1677608619799271
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "uk_commons",
+   "year": 2017,
+   "rate_per_million": 383.90424390577954,
+   "rate_expected_per_million": 384.8648661151435,
+   "rate_ratio": 0.9975040012899578,
+   "rate_ratio_kobak": 0.9926705961702913,
+   "rate_z": -0.04424993937865074,
+   "share_observed": 0.03069775915467298,
+   "share_expected": 0.03238812391955426,
+   "share_gap": -0.0016903647648812761,
+   "share_z": -0.9448497915658502
+  },
+  {
+   "test": "placebo_dedup",
+   "source": "uk_commons",
+   "year": 2018,
+   "rate_per_million": 384.3583296815212,
+   "rate_expected_per_million": 395.4590514882138,
+   "rate_ratio": 0.9719295290753424,
+   "rate_ratio_kobak": 0.9678161136135993,
+   "rate_z": -0.5477389348924996,
+   "share_observed": 0.031365180313651805,
+   "share_expected": 0.03349541651382948,
+   "share_gap": -0.0021302362001776737,
+   "share_z": -1.2623380005020606
+  }
+ ],
+ "excess_words": {
+  "us_congress": [
+   {
+    "word": "congratulate",
+    "count": 174.0,
+    "observed": 0.046202867764206054,
+    "expected": 0.012807621449361761,
+    "expected_kobak": 0.028443411082445913,
+    "ratio": 3.6074510748838904,
+    "ratio_kobak": 1.624378582100532,
+    "gap": 0.03339524631484429,
+    "z": 4.574302862061854,
+    "ratio_test": 4.181756942445172,
+    "z_test": 4.476874559037433,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "success",
+    "count": 164.0,
+    "observed": 0.04354753053637812,
+    "expected": 0.013776648636858013,
+    "expected_kobak": 0.022271714922048998,
+    "ratio": 3.1609669146871586,
+    "ratio_kobak": 1.9552841210833778,
+    "gap": 0.02977088189952011,
+    "z": 4.2966117485472415,
+    "ratio_test": 1.858445973490372,
+    "z_test": 2.7884476569928807,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "dedicated",
+    "count": 228.0,
+    "observed": 0.0605416887944769,
+    "expected": 0.03491445333154214,
+    "expected_kobak": 0.050037551474817976,
+    "ratio": 1.734000765229877,
+    "ratio_kobak": 1.2099250864612203,
+    "gap": 0.025627235462934758,
+    "z": 4.457472688764115,
+    "ratio_test": 1.5757318159068405,
+    "z_test": 1.3647242322865887,
+    "replicated": false,
+    "literature": false
+   },
+   {
+    "word": "impact",
+    "count": 180.0,
+    "observed": 0.04779607010090282,
+    "expected": 0.02342555171853966,
+    "expected_kobak": 0.03466729336969977,
+    "ratio": 2.0403391422826394,
+    "ratio_kobak": 1.3787078671298285,
+    "gap": 0.024370518382363156,
+    "z": 5.527865943631816,
+    "ratio_test": 1.4671602327655562,
+    "z_test": 1.725763379734813,
+    "replicated": false,
+    "literature": false
+   },
+   {
+    "word": "opposition",
+    "count": 104.0,
+    "observed": 0.027615507169410514,
+    "expected": 0.003978603349247933,
+    "expected_kobak": 0.009187082405345211,
+    "ratio": 6.941005359237586,
+    "ratio_kobak": 3.005906113712805,
+    "gap": 0.02363690382016258,
+    "z": 4.937335254699253,
+    "ratio_test": 2.924906942309184,
+    "z_test": 2.8506306158743775,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "unwavering",
+    "count": 77.0,
+    "observed": 0.020446096654275093,
+    "expected": 0.004101809325486816,
+    "expected_kobak": 0.009114613411369786,
+    "ratio": 4.984653120571002,
+    "ratio_kobak": 2.243221487459923,
+    "gap": 0.016344287328788277,
+    "z": 5.488391305960764,
+    "ratio_test": 5.768248908647926,
+    "z_test": 4.090122227959748,
+    "replicated": true,
+    "literature": true
+   },
+   {
+    "word": "testament",
+    "count": 75.0,
+    "observed": 0.019915029208709505,
+    "expected": 0.004777784600254742,
+    "expected_kobak": 0.006432345088193851,
+    "ratio": 4.1682559753002835,
+    "ratio_kobak": 3.096075993382606,
+    "gap": 0.015137244608454763,
+    "z": 5.718508334746589,
+    "ratio_test": 9.060505467910085,
+    "z_test": 5.344250424731676,
+    "replicated": true,
+    "literature": true
+   },
+   {
+    "word": "skills",
+    "count": 69.0,
+    "observed": 0.018321826872012746,
+    "expected": 0.004294016428049607,
+    "expected_kobak": 0.010254890847187191,
+    "ratio": 4.266827381546543,
+    "ratio_kobak": 1.7866427975718757,
+    "gap": 0.014027810443963139,
+    "z": 4.4673125663602,
+    "ratio_test": 3.5386543235682053,
+    "z_test": 4.095559663529104,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "remarkable",
+    "count": 82.0,
+    "observed": 0.02177376526818906,
+    "expected": 0.008007453903407513,
+    "expected_kobak": 0.014205824337975665,
+    "ratio": 2.7191870887852874,
+    "ratio_kobak": 1.5327350775401627,
+    "gap": 0.013766311364781549,
+    "z": 4.00661396369508,
+    "ratio_test": 1.970232365347351,
+    "z_test": 2.179482952479621,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "crucial",
+    "count": 78.0,
+    "observed": 0.020711630377057887,
+    "expected": 0.007195695524058077,
+    "expected_kobak": 0.006124721603563474,
+    "ratio": 2.878336125786681,
+    "ratio_kobak": 3.381644377926906,
+    "gap": 0.01351593485299981,
+    "z": 5.0657554059770105,
+    "ratio_test": 2.412478863322536,
+    "z_test": 3.358149286545046,
+    "replicated": true,
+    "literature": true
+   },
+   {
+    "word": "agencies",
+    "count": 77.0,
+    "observed": 0.020446096654275093,
+    "expected": 0.007211462302645355,
+    "expected_kobak": 0.010857461024498886,
+    "ratio": 2.835222011321466,
+    "ratio_kobak": 1.8831379277475933,
+    "gap": 0.013234634351629738,
+    "z": 4.884256994762587,
+    "ratio_test": 1.901679497627051,
+    "z_test": 1.660312694709636,
+    "replicated": false,
+    "literature": false
+   },
+   {
+    "word": "journey",
+    "count": 68.0,
+    "observed": 0.018056293149229952,
+    "expected": 0.0053198534294467414,
+    "expected_kobak": 0.006761589545759556,
+    "ratio": 3.3941335769297285,
+    "ratio_kobak": 2.6704213598049185,
+    "gap": 0.012736439719783211,
+    "z": 5.676414151841783,
+    "ratio_test": 3.295071173736503,
+    "z_test": 3.3803511435034896,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "claim",
+    "count": 52.0,
+    "observed": 0.013807753584705257,
+    "expected": 0.002733508753269387,
+    "expected_kobak": 0.005567928730512249,
+    "ratio": 5.051292983126769,
+    "ratio_kobak": 2.479872543813064,
+    "gap": 0.01107424483143587,
+    "z": 4.070755251112025,
+    "ratio_test": 2.5071364264776315,
+    "z_test": 2.629388449068096,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "earning",
+    "count": 57.0,
+    "observed": 0.015135422198619224,
+    "expected": 0.004077251275960814,
+    "expected_kobak": 0.011443480945654876,
+    "ratio": 3.7121632134513285,
+    "ratio_kobak": 1.3226239699700981,
+    "gap": 0.01105817092265841,
+    "z": 4.253379088424842,
+    "ratio_test": 2.296123012794704,
+    "z_test": 2.2591884653269227,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "promising",
+    "count": 34.0,
+    "observed": 0.009028146574614976,
+    "expected": 0.0,
+    "expected_kobak": 0.00027839643652561246,
+    "ratio": 68.0,
+    "ratio_kobak": 32.429102496016995,
+    "gap": 0.009028146574614976,
+    "z": 5.630026978124004,
+    "ratio_test": 23.62585733380914,
+    "z_test": 3.694175100843132,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "bright",
+    "count": 43.0,
+    "observed": 0.011417950079660117,
+    "expected": 0.0029027968089374804,
+    "expected_kobak": 0.005468768046821872,
+    "ratio": 3.933430698457831,
+    "ratio_kobak": 2.08784683897785,
+    "gap": 0.008515153270722636,
+    "z": 4.5948077103905405,
+    "ratio_test": 46.0,
+    "z_test": 4.270004799917505,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "demonstrating",
+    "count": 34.0,
+    "observed": 0.009028146574614976,
+    "expected": 0.0011871098406073463,
+    "expected_kobak": 0.0034933013014276323,
+    "ratio": 7.605148458710457,
+    "ratio_kobak": 2.5844168010716335,
+    "gap": 0.00784103673400763,
+    "z": 4.705630475622069,
+    "ratio_test": 21.243407119095426,
+    "z_test": 4.331577383390012,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "profound",
+    "count": 34.0,
+    "observed": 0.009028146574614976,
+    "expected": 0.0020356290572604574,
+    "expected_kobak": 0.0025055679287305124,
+    "ratio": 4.435064700228353,
+    "ratio_kobak": 3.6032336106685547,
+    "gap": 0.006992517517354519,
+    "z": 4.085142386043479,
+    "ratio_test": 2.9551882369257463,
+    "z_test": 1.481880151657229,
+    "replicated": false,
+    "literature": false
+   }
+  ],
+  "assemblee": [
+   {
+    "word": "agriculture",
+    "count": 186.0,
+    "observed": 0.02453825857519789,
+    "expected": 0.003393171003110651,
+    "expected_kobak": 0.003895714713814804,
+    "ratio": 7.231659869986723,
+    "ratio_kobak": 6.298782220418104,
+    "gap": 0.02114508757208724,
+    "z": 9.491509955281737,
+    "ratio_test": 5.778467069636157,
+    "z_test": 5.537361736974594,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "mourir",
+    "count": 148.0,
+    "observed": 0.019525065963060684,
+    "expected": 0.0008832593579179149,
+    "expected_kobak": 0.0004994506043352313,
+    "ratio": 22.10569951852719,
+    "ratio_kobak": 39.0930870712401,
+    "gap": 0.01864180660514277,
+    "z": 11.466686334706615,
+    "ratio_test": 21.777315814166894,
+    "z_test": 7.87580336609515,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "agricole",
+    "count": 175.0,
+    "observed": 0.02308707124010554,
+    "expected": 0.004586431203708441,
+    "expected_kobak": 0.009842885146791694,
+    "ratio": 5.033776854962542,
+    "ratio_kobak": 2.3455593452323082,
+    "gap": 0.0185006400363971,
+    "z": 8.057486304062733,
+    "ratio_test": 3.6603736514796017,
+    "z_test": 5.180592460065613,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "agriculteurs",
+    "count": 174.0,
+    "observed": 0.02295514511873351,
+    "expected": 0.005700289551225035,
+    "expected_kobak": 0.01360372899945605,
+    "ratio": 4.027013875777639,
+    "ratio_kobak": 1.6874156431410372,
+    "gap": 0.017254855567508474,
+    "z": 6.49357498366084,
+    "ratio_test": 4.096694869996666,
+    "z_test": 5.940669306437519,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "soins",
+    "count": 156.0,
+    "observed": 0.02058047493403694,
+    "expected": 0.007238648530184966,
+    "expected_kobak": 0.00783459456988573,
+    "ratio": 2.843137755372004,
+    "ratio_kobak": 2.626871722647049,
+    "gap": 0.013341826403851974,
+    "z": 6.332749913448448,
+    "ratio_test": 3.6298310930666284,
+    "z_test": 4.06984069445667,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "palliatifs",
+    "count": 105.0,
+    "observed": 0.013852242744063324,
+    "expected": 0.0005360241000838539,
+    "expected_kobak": 9.989012086704625e-05,
+    "ratio": 25.84257450718414,
+    "ratio_kobak": 138.67480211081792,
+    "gap": 0.01331621864397947,
+    "z": 9.22854216947439,
+    "ratio_test": 36.18511077486845,
+    "z_test": 6.859573629269666,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "patient",
+    "count": 80.0,
+    "observed": 0.010554089709762533,
+    "expected": 0.0008735656823060968,
+    "expected_kobak": 0.00079912096693637,
+    "ratio": 12.081621249018328,
+    "ratio_kobak": 13.20712401055409,
+    "gap": 0.009680524027456436,
+    "z": 7.7949346483100115,
+    "ratio_test": 11.402298986374964,
+    "z_test": 5.264967801948746,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "accompagnement",
+    "count": 142.0,
+    "observed": 0.018733509234828496,
+    "expected": 0.009384252943347438,
+    "expected_kobak": 0.0070921985815602835,
+    "ratio": 1.9962707045432755,
+    "ratio_kobak": 2.641424802110818,
+    "gap": 0.009349256291481058,
+    "z": 4.442148982770552,
+    "ratio_test": 2.123511634089655,
+    "z_test": 3.298621385896726,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "alimentaire",
+    "count": 94.0,
+    "observed": 0.012401055408970976,
+    "expected": 0.004159311640943297,
+    "expected_kobak": 0.006562051417727371,
+    "ratio": 2.981516289113292,
+    "ratio_kobak": 1.8898138127155701,
+    "gap": 0.008241743768027679,
+    "z": 4.851061196351239,
+    "ratio_test": 2.425396096880954,
+    "z_test": 2.7290090873899513,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "suicide",
+    "count": 64.0,
+    "observed": 0.008443271767810026,
+    "expected": 0.0005349888083899523,
+    "expected_kobak": 0.00029967036260113877,
+    "ratio": 15.782146533532233,
+    "ratio_kobak": 28.175197889182055,
+    "gap": 0.007908282959420074,
+    "z": 7.285988216326868,
+    "ratio_test": 12.714138424282716,
+    "z_test": 4.105277965068936,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "euthanasie",
+    "count": 63.0,
+    "observed": 0.008311345646437995,
+    "expected": 0.00045537307345697164,
+    "expected_kobak": 0.0,
+    "ratio": 18.25172837590569,
+    "ratio_kobak": 126.0,
+    "gap": 0.007855972572981023,
+    "z": 6.878693731915233,
+    "ratio_test": 14.394260967453155,
+    "z_test": 4.22274546537266,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "assisté",
+    "count": 59.0,
+    "observed": 0.007783641160949868,
+    "expected": 0.001035854206057743,
+    "expected_kobak": 0.00079912096693637,
+    "ratio": 7.514224603646562,
+    "ratio_kobak": 9.740253957783642,
+    "gap": 0.006747786954892125,
+    "z": 6.156470354236568,
+    "ratio_test": 37.571910846852326,
+    "z_test": 4.29410484913358,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "mort",
+    "count": 62.0,
+    "observed": 0.008179419525065963,
+    "expected": 0.0027294742362932722,
+    "expected_kobak": 0.0025971431425432026,
+    "ratio": 2.99670149522053,
+    "ratio_kobak": 3.149391110209052,
+    "gap": 0.005449945288772691,
+    "z": 4.187948611045408,
+    "ratio_test": 2.9928401569204977,
+    "z_test": 2.8424375859313407,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "létale",
+    "count": 41.0,
+    "observed": 0.005408970976253298,
+    "expected": 2.106623223414438e-05,
+    "expected_kobak": 0.0,
+    "ratio": 82.0,
+    "ratio_kobak": 82.0,
+    "gap": 0.005387904744019153,
+    "z": 6.3695874144857365,
+    "ratio_test": 26.0,
+    "z_test": 3.449229241414512,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "exploitations",
+    "count": 50.0,
+    "observed": 0.006596306068601583,
+    "expected": 0.0012264649150640627,
+    "expected_kobak": 0.00159824193387274,
+    "ratio": 5.378308003418943,
+    "ratio_kobak": 4.127226253298153,
+    "gap": 0.005369841153537521,
+    "z": 4.805360708963576,
+    "ratio_test": 2.6519553014647395,
+    "z_test": 2.401019327398551,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "normes",
+    "count": 47.0,
+    "observed": 0.006200527704485488,
+    "expected": 0.0009515771042980514,
+    "expected_kobak": 0.0018979122964738787,
+    "ratio": 6.516053903019685,
+    "ratio_kobak": 3.2670254131370644,
+    "gap": 0.005248950600187437,
+    "z": 4.5527423993879825,
+    "ratio_test": 13.212627362021847,
+    "z_test": 3.8583402926511843,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "directives",
+    "count": 42.0,
+    "observed": 0.00554089709762533,
+    "expected": 0.0006080292575144828,
+    "expected_kobak": 0.0001997802417340925,
+    "ratio": 9.11287907472668,
+    "ratio_kobak": 27.73496042216359,
+    "gap": 0.004932867840110848,
+    "z": 4.959421417273513,
+    "ratio_test": 15.792918715223973,
+    "z_test": 4.445058756007199,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "substance",
+    "count": 42.0,
+    "observed": 0.00554089709762533,
+    "expected": 0.0007960308845412906,
+    "expected_kobak": 0.0016180663742066614,
+    "ratio": 6.960655930854051,
+    "ratio_kobak": 3.4243941941763882,
+    "gap": 0.0047448662130840395,
+    "z": 5.26602725754421,
+    "ratio_test": 6.0628870950686835,
+    "z_test": 3.0201806258283677,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "sûreté",
+    "count": 45.0,
+    "observed": 0.005936675461741424,
+    "expected": 0.0012924477509127785,
+    "expected_kobak": 0.001737780935407629,
+    "ratio": 4.593358189952906,
+    "ratio_kobak": 3.416239262832554,
+    "gap": 0.004644227710828646,
+    "z": 4.177627853697121,
+    "ratio_test": 7.062794044820325,
+    "z_test": 3.481349657280225,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "anticipées",
+    "count": 36.0,
+    "observed": 0.00474934036939314,
+    "expected": 0.00027632576954721155,
+    "expected_kobak": 9.989012086704625e-05,
+    "ratio": 17.18746817271305,
+    "ratio_kobak": 47.54564643799472,
+    "gap": 0.004473014599845928,
+    "z": 5.560697491039726,
+    "ratio_test": 50.0,
+    "z_test": 4.938478221474748,
+    "replicated": true,
+    "literature": false
+   },
+   {
+    "word": "élevage",
+    "count": 34.0,
+    "observed": 0.004485488126649077,
+    "expected": 0.00028988106502958466,
+    "expected_kobak": 0.0005993407252022775,
+    "ratio": 15.473546456686632,
+    "ratio_kobak": 7.4840369393139845,
+    "gap": 0.004195607061619492,
+    "z": 4.532782135049467,
+    "ratio_test": 34.0,
+    "z_test": 3.677524654495059,
+    "replicated": true,
+    "literature": false
+   }
+  ],
+  "senat": []
+ }
+}
