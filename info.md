@@ -1,136 +1,185 @@
-# Hi!ckathon #7 · Group 30 · AI & Democracy
+# Hi!ckathon #7 · Groupe 30 · IA & Démocratie
 
-Team: Daniel Bal, Noah Belz, Rayane Djoma, Thibault Garel, Joao Pedro Pereira de Almeida Tavares de Lima. Room 13.15.
+Équipe : Daniel Bal, Noah Belz, Rayane Djoma, Thibault Garel, Joao Pedro Pereira de Almeida Tavares de Lima. Salle 13.15.
 
-Sources of this file: `Info/Reglement_Hickathon2026.pdf`, `Info/Opening_Hi!ckathon7.pdf` (slides 34 to 41 and 58 to 74), `Info/Features_dictionary_EN_FR.xlsx`.
+Sources de ce fichier : `Info/Reglement_Hickathon2026.pdf`, `Info/Opening_Hi!ckathon7.pdf` (slides 34 à 41 et 58 à 74), `Info/Features_dictionary_EN_FR.xlsx`, et nos échanges avec les organisateurs.
 
-## First advice: what is valence, arousal and lexicon?
+## Premier conseil des coachs : valence, arousal et lexique
 
-- **Valence**: how positive or negative a text feels (pleasant vs unpleasant). On the NRC scale, 0 is very negative and 1 is very positive.
-- **Arousal**: how intense or activating it is (calm vs agitated). Anger is low valence plus high arousal. Hope is high valence plus high arousal.
-- **Dominance**: the third NRC axis (in control vs submissive). It exists only as features (`nrc_D_*`), it is not a target.
-- **Lexicon**: a dictionary that gives a score to each word. Here it is the **NRC VAD lexicon** (about 20k English words, each rated by humans on V, A and D between 0 and 1). The `nrc_*` and `ctx_*` features are built by looking up every word of the English version of the speech. It is cheap and explainable, but blind to context (negation, irony, sarcasm). That is why the `ctx_negation_scope_*` and `ctx_intensifier_scope_*` features exist.
-- **Targets**: `valence_chunks_weighted_mean` and `arousal_chunks_weighted_mean`. The speech is cut into chunks, each chunk gets a score, and the target is the weighted mean of those scores. How the chunks were scored (human, lexicon or model) and what the weights are is not documented yet (see "Still missing").
+- **Valence** : à quel point un texte est positif ou négatif (agréable ou désagréable). Sur l'échelle NRC, 0 est très négatif et 1 très positif.
+- **Arousal** : à quel point il est intense ou activant (calme ou agité). La colère, c'est une valence basse avec un arousal haut. L'espoir, une valence haute avec un arousal haut.
+- **Dominance** : le troisième axe NRC (maîtrise ou soumission). Il existe seulement en variables (`nrc_D_*`), ce n'est pas une cible.
+- **Lexique** : un dictionnaire qui donne un score à chaque mot. Ici, c'est le **lexique NRC VAD** (environ 20 000 mots anglais notés par des humains sur V, A et D, entre 0 et 1). Les variables `nrc_*` et `ctx_*` viennent de la recherche de chaque mot de la version anglaise du discours dans ce lexique. C'est peu coûteux et explicable, mais aveugle au contexte (négation, ironie, sarcasme). D'où les variables `ctx_negation_scope_*` et `ctx_intensifier_scope_*`.
+- **Cibles** : `valence_chunks_weighted_mean` et `arousal_chunks_weighted_mean`. Le discours est découpé en morceaux (chunks), chaque morceau reçoit un score, et la cible est la moyenne pondérée de ces scores. Voir « Vérité terrain » plus bas.
 
-## Key dates
+## Dates clés
 
-| When | What |
+| Quand | Quoi |
 |---|---|
-| Sun 29 Nov, **4 PM** | All deliverables submitted on HFactory. Leaderboard frozen (best score prize). The rules say 6 PM, the slides say 4 PM: we aim for 4 PM. |
-| Sun 29 Nov, 4 to 5 PM | **Live code assessment**: we run preprocessing plus inference on 10,000 rows in front of the coaches. Not showing up or failing to run = disqualified. |
-| Sun 29 Nov, evening | The 12 finalist teams are announced. |
-| Mon 30 Nov, 6:30 PM | Closing ceremony. 3 minute live pitch for finalists. Awards at 8 PM. |
+| Dim. 29 nov., **16 h** | Tous les rendus déposés sur HFactory. Leaderboard figé (prix du meilleur score). Le règlement dit 18 h, les slides disent 16 h : on vise 16 h. |
+| Dim. 29 nov., 16 h à 17 h | **Évaluation du code en direct** : on lance le prétraitement puis l'inférence sur 10 000 lignes devant les coachs. Absent ou code qui ne tourne pas = disqualifié. |
+| Dim. 29 nov., soir | Annonce des 12 équipes finalistes. |
+| Lun. 30 nov., 18 h 30 | Cérémonie de clôture. Pitch de 3 minutes en direct pour les finalistes. Prix à 20 h. |
 
-## The 3 deliverables (due Sunday 29 Nov, 4 PM, on HFactory)
+## Les 3 rendus (dimanche 29 nov., 16 h, sur HFactory)
 
-### 1. Data science model and predictions
+### 1. Modèle data science et prédictions
 
-**What we submit**
+**Ce qu'on dépose**
 
-- The code, in `.py` or `.ipynb`, Python only, in the **Submissions** section.
-- Predictions for `x_test_final.csv` (372,812 rows), in the exact format of `y_test_zero.csv`: `id, valence_chunks_weighted_mean, arousal_chunks_weighted_mean`, in the **Leaderboard** section.
-- **10 leaderboard submissions max** for the whole weekend. Every submission must be planned.
+- Le code, en `.py` ou `.ipynb`, en Python uniquement, dans la section **Submissions**.
+- Les prédictions sur `x_test_final.csv` (372 812 lignes), au format exact de `y_test_zero.csv` : `id, valence_chunks_weighted_mean, arousal_chunks_weighted_mean`, dans la section **Leaderboard**.
+- **10 soumissions au leaderboard au maximum** pour tout le week-end. Chaque soumission se prépare.
 
-**How it is judged**
+**Comment c'est noté**
 
-- Leaderboard score, which gives the "Best score" prize.
-- Code quality: it must run live on 10,000 rows (`sample_x_test.csv` is exactly that, 10,000 rows taken from the train set). Clear structure with functions or classes, docstrings, comments, markdown cells.
+- Le score au leaderboard, qui donne le prix du meilleur score.
+- La qualité du code : il doit tourner en direct sur 10 000 lignes (`sample_x_test.csv` contient exactement ça, 10 000 lignes tirées du train). Structure claire avec fonctions ou classes, docstrings, commentaires, cellules markdown.
 
-**Constraints**
+**Contraintes**
 
-- **No pretrained model.** No BERT, CamemBERT, sentence-transformers or LLM embeddings. Everything we train starts from scratch. The `glove_mean_*` columns are features given by the organizers, we can use them.
-- **No AutoML**: AutoGluon, H2O AutoML, auto-sklearn, FLAML, TPOT are forbidden.
-- Open source licence (LGPL v3 preferred) and this sentence at the top of every code file:
+- **Aucun modèle pré-entraîné.** Pas de BERT, CamemBERT, sentence-transformers ni d'embeddings de LLM. Tout ce qu'on entraîne part de zéro. Les colonnes `glove_mean_*` sont des variables fournies par les organisateurs, on peut s'en servir.
+- **Pas d'AutoML** : AutoGluon, H2O AutoML, auto-sklearn, FLAML et TPOT sont interdits.
+- Licence open source (LGPL v3 de préférence) et cette phrase en tête de chaque fichier de code :
 
 ```text
 The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center
 ```
 
-**First leads**
+**Premières pistes**
 
-- Baseline: gradient boosting (XGBoost) on the 214 given features plus parliament and year, one model per target, 5-fold CV stratified by parliament.
-- Rebuild the missing TF-IDF families (word and character n-grams) from `clean_text`, train a Ridge on them, then stack with the boosting.
-- Train and test share the same sittings (same date and parliament). Aggregates per sitting, computed out-of-fold, can bring context to very short speeches.
-- SHAP values on the boosting give explainability almost for free (track 3, scientific excellence prize).
+- Base : gradient boosting (XGBoost) sur les 214 variables fournies, plus le parlement et l'année. Un modèle par cible, validation croisée à 5 plis stratifiée par parlement.
+- Recalculer les familles TF-IDF manquantes (n-grammes de mots et de caractères) à partir de `clean_text`, entraîner une Ridge dessus, puis empiler avec le boosting.
+- Train et test partagent les mêmes séances (même date, même parlement). Des agrégats par séance, calculés hors pli, peuvent donner du contexte aux discours très courts.
+- Les valeurs SHAP du boosting donnent l'explicabilité presque gratuitement (piste 3, prix de l'excellence scientifique).
 
-### 2. Scientific paper (2 pages) and White Book (1 page)
+### 2. Papier scientifique (2 pages) et White Book (1 page)
 
-Two separate PDFs. **Going over the page limit = disqualification.** Visualizations are welcome.
+Deux PDF séparés. **Dépasser le nombre de pages = disqualification.** Les visualisations sont bienvenues.
 
-**Scientific paper, 2 pages, sections I, III and IV**
+**Papier scientifique, 2 pages, sections I, III et IV**
 
-- **I. Overview**: problem statement (what is the issue, why it is critical), our project and solution, our team.
-- **III. Scientific approach**: technical foundation (preprocessing, model). How we made it frugal, robust and fair.
-- **IV. Results and future potential**
-  - Answer the challenge with concrete conclusions (evolution of emotionality, differences between parliaments, drivers, interruptions, events).
-  - Quantitative evidence, meaningful comparisons, and **at least one visualization** that answers the research question.
-  - Interpretation: what explains the patterns, and do they hold once context and method are controlled for?
-  - Limits of our conclusions, and which extra analysis or data would help.
+- **I. Vue d'ensemble** : le problème (quel enjeu, pourquoi c'est critique), notre projet et notre solution, notre équipe.
+- **III. Démarche scientifique** : socle technique (prétraitement, modèle). Comment on l'a rendu sobre, robuste et équitable.
+- **IV. Résultats et potentiel**
+  - Répondre au défi par des conclusions concrètes (évolution de l'émotionnalité, différences entre parlements, facteurs explicatifs, interruptions, événements).
+  - Preuves chiffrées, comparaisons utiles, et **au moins une visualisation** qui répond à la question de recherche.
+  - Interprétation : qu'est-ce qui explique les tendances, et tiennent-elles une fois le contexte et la méthode contrôlés ?
+  - Limites de nos conclusions, et quelles analyses ou données en plus aideraient.
 
-**White Book, 1 page, section II (societal impact and use case)**
+**White Book, 1 page, section II (impact sociétal et cas d'usage)**
 
-- Problem and challenge: which issue we address and why it matters.
-- Key findings: patterns, differences or relationships, backed by measurable evidence.
-- Societal value: what it teaches us about parliamentary discourse, political emotionality or democracy.
-- Real-world use case: who could use it (researchers, media, institutions, citizens), for what, and how.
-- Key takeaway: the single most important evidence-based conclusion or recommendation.
+- Problème et défi : quel enjeu on traite et pourquoi il compte.
+- Résultats clés : tendances, différences ou relations, appuyées par des mesures.
+- Valeur sociétale : ce que ça nous apprend sur le discours parlementaire, l'émotion en politique ou la démocratie.
+- Cas d'usage réel : qui pourrait s'en servir (chercheurs, médias, institutions, citoyens), pour quoi et comment.
+- Message clé : la conclusion ou la recommandation la plus importante, fondée sur les preuves.
 
-The rules also ask this file to cover the methodology, its **limits (especially biases)**, the team organisation and the valorisation approach.
+Le règlement demande aussi que ce dossier couvre la méthodologie, ses **limites (surtout les biais)**, l'organisation de l'équipe et la démarche de valorisation.
 
-### 3. Web platform
+### 3. Plateforme web
 
-- A simple presentation page is enough (a github.io page, a web app, a Figma clickable mockup, or an `.html` file).
-- Goal: make our key findings **easy to explore for a broad audience** (the organizers' example: an interactive map of themes by year).
-- The link goes in the same HFactory submission form. It must stay online at least until the jury has finished (Mon 30 Nov, evening).
-- It is the main input for the Innovation prize, and we can show it during the pitch.
+- Une simple page de présentation suffit (page github.io, application web, maquette cliquable Figma, ou fichier `.html`).
+- Objectif : rendre nos résultats clés **faciles à explorer pour le grand public** (exemple des organisateurs : une carte interactive des thèmes par année).
+- Le lien se dépose dans le même formulaire HFactory. Il doit rester en ligne au moins jusqu'à la fin des délibérations (lun. 30 nov. au soir).
+- C'est la base du prix de l'innovation, et on peut la montrer pendant le pitch.
 
-### After the deadline, finalists only: the pitch
+### Après la date limite, finalistes seulement : le pitch
 
-- 3 minutes max, live, on Monday 30 Nov at 6:30 PM.
-- The rules also describe a recorded video (2:30 to 3:00, one take with no editing, speakers visible on screen). The slides do not list it in Sunday's deadlines. To confirm with the organizers.
+- 3 minutes au maximum, en direct, lundi 30 nov. à 18 h 30.
+- Le règlement décrit aussi une vidéo enregistrée (2 min 30 à 3 min, une seule prise sans montage, orateurs visibles à l'écran). Les slides ne la citent pas dans les rendus de dimanche. À confirmer avec les organisateurs.
 
-## Rules that disqualify the whole team
+## Règles qui disqualifient toute l'équipe
 
-- **AI tools**: code assistants, LLMs and APIs are allowed **only in their free version**. Any paid tool, subscription, personal credits or **personal GPU** is forbidden during the contest. Only the organizers' tools (HFactory compute) are exempt.
-- **No scraping**, no pretrained model, no AutoML.
-- **Dataset**: used only for the contest, never shared, deleted at the end. No re-identification, no crossing with other personal data, and never try to rebuild the test labels from public sources.
-- **Never attribute intentions, opinions or behaviours to a named person** from model results. On the platform and in the White Book we aggregate by parliament, theme and year. We never rank individual MPs.
-- Plagiarism (all parties involved) and a dirty room at the end are also penalized.
+- **Outils d'IA** (précision des organisateurs, 27 nov.) : un abonnement ou une API d'IA payante ne doit **jamais répondre à notre place ni analyser directement les données** (par exemple faire noter les discours un par un par un LLM). On peut s'en servir pour **nous aider à écrire le code** de notre propre modèle. Le but est de construire une IA à nous.
+- **GPU** : les GPU personnels sont interdits. Le GPU gratuit de **Kaggle** (offre gratuite) est autorisé, comme les ressources HFactory.
+- **Pas de scraping**, pas de modèle pré-entraîné, pas d'AutoML.
+- **Jeu de données** : utilisé seulement pour le concours, jamais partagé, supprimé à la fin. Sur Kaggle, uniquement en dataset **privé**, supprimé après le concours. Pas de ré-identification, pas de croisement avec d'autres données personnelles, et jamais de tentative pour reconstituer les cibles du test à partir de sources publiques.
+- **Ne jamais attribuer d'intentions, d'opinions ou de comportements à une personne nommée** à partir des résultats d'un modèle. Sur la plateforme et dans le White Book, on agrège par parlement, thème et année. On ne classe jamais les parlementaires.
+- Le plagiat (toutes les parties concernées) et une salle sale à la fin sont aussi sanctionnés.
 
-## Challenge tracks (free choice, nothing to declare)
+## Vérité terrain (les cibles) : ce qu'on sait
 
-1. **Where is emotionality rising?** On which topics does it grow beyond what the topic alone explains? (10 themes and the Vox Populi dataset)
-2. **Comparing parliaments**: notable differences in emotionality, with contextual and lexical factors.
-3. **Robust and explainable emotionality**: what really drives the evolution of public speech?
-4. **Emotion and theatricality**: do the most charged speeches trigger more interruptions and exclamations?
-5. **Legislatures and generative AI**: has generative AI had an impact, and how do we detect an AI-written speech?
+- **Pas de `y_train`** : ni dans `Info/`, ni sur le Google Drive des organisateurs (vérifié le 27 nov.).
+- **Réponse des organisateurs (27 nov.)** : avec les données de base, on peut retrouver valence, arousal et lexique. Les variables `nrc_V_mean` et `nrc_A_mean` sont déjà la valence et l'arousal du lexique NRC, calculés sur tout le discours.
+- **Recherche web** : le nom `valence_chunks_weighted_mean` n'apparaît nulle part en ligne. L'étude dont vient le sujet (« La fièvre parlementaire », Algan, Subtil et Renault, Cepremap 2025) classe les émotions avec GPT-4o-mini. Les cibles pourraient donc venir d'un modèle et pas du lexique. **C'est une hypothèse, pas une info des organisateurs.**
+- **Plan**
+  1. Obtenir l'accès HFactory (obligatoire pour déposer quoi que ce soit).
+  2. Demander la métrique du leaderboard et l'échelle des cibles.
+  3. Première soumission « sonde » : `nrc_V_mean` et `nrc_A_mean` tels quels (1 soumission sur 10). Si le score est presque parfait, les cibles viennent du lexique. Sinon, elles viennent d'un modèle et il faut un `y_train`.
+  4. S'il n'y a vraiment pas de `y_train` : pseudo-cibles tirées du lexique, puis un modèle à nous, entraîné de zéro sur le texte, qui corrige les défauts du lexique (négation, contexte, langue d'origine).
 
-**Six prizes** (one max per team): best pitch, scientific excellence, best score, innovation, public's prize, **international prize** (best comparisons between parliaments).
+## Notre sujet : comparer les parlements face à l'IA générative (pistes 2 et 5)
 
-## What we have
+**Question** : le vocabulaire typique des LLM progresse-t-il dans les parlements depuis ChatGPT (30 nov. 2022), où le plus vite, et ces discours sont-ils moins émotionnels ?
 
-| File | Rows | Content |
+**Données utilisables** : US Congress (jusqu'à 2024), Assemblée (jusqu'à 2024), Sénat (jusqu'à juin 2026). Les Communes s'arrêtent en 2019 et l'Italie en septembre 2022, donc avant ChatGPT : elles servent seulement de période de référence.
+
+**Premiers chiffres** (script de vérification du 27 nov., train et test réunis, occurrences par million de mots, à refaire proprement dans le code du projet) :
+
+| Parlement | Mot | Avant (2019 à 2022) | 2023 | 2024 |
+|---|---|---|---|---|
+| US Congress | testament | 39 à 68 | 88 | **203** |
+| US Congress | crucial | 59 à 74 | 81 | **195** |
+| US Congress | pivotal | 8 à 26 | 25 | **48** |
+| US Congress | navigate | 15 à 31 | 24 | **56** |
+| US Congress | critical | 335 à 403 | 391 | 414 |
+| Assemblée | crucial(e)(s) | 18 à 25 | 34 | **56** |
+
+- **« critical » est un mauvais marqueur** : il monte régulièrement depuis 2012 (261 en 2012) et il est gonflé par des sujets politiques (« critical race theory », « critical minerals », « critical infrastructure »). « testament », « crucial » et « pivotal » font un vrai saut en 2024.
+- **Sénat** : « crucial » monte dès 2021, donc avant ChatGPT. À creuser avant de conclure.
+- Volume : environ 5 000 à 6 000 discours par an pour le Congrès dans nos fichiers (0,6 million de mots), assez pour des courbes annuelles, juste pour des courbes mensuelles.
+
+**Méthode recommandée**
+
+- **« Excess vocabulary »** (Kobak et al., 2025) : on compare la fréquence observée à la tendance d'avant 2022 prolongée. L'écart est la part attribuable aux LLM.
+- **Contrôles** : des mots placebo (fréquents mais neutres), un faux point de rupture en 2019 (il ne doit rien montrer), et le retrait des expressions thématiques comme « critical race theory ».
+- **Vagues par modèle** : on annote les sorties sur la courbe (ChatGPT nov. 2022, GPT-4 mars 2023, Claude 3 mars 2024, GPT-4o mai 2024). Attribuer un mot à un modèle précis demande des mots signature publiés. Sans ça, on parle de « vocabulaire LLM » en général.
+- **Lien avec les cibles** : comparer la valence et l'arousal des discours avec et sans vocabulaire LLM. Ça relie le leaderboard à la question de société.
+- **Plateforme web** : une courbe interactive par mot et par parlement, avec les dates de sortie des modèles.
+
+**Références**
+
+- [La fièvre parlementaire (Cepremap, 2025)](https://cepremap.fr/depot/2025/01/2025-01-Fievre-Parlementaire.pdf) et [la critique de sa méthode par Next](https://next.ink/165896/emotions-a-lassemblee-nationale-est-ce-vraiment-la-faute-des-reseaux-sociaux/)
+- [Yakura et al. 2024, le vocabulaire de ChatGPT gagne la langue parlée](https://arxiv.org/pdf/2409.01754v3)
+- [Juzek et Ward, COLING 2025, pourquoi ChatGPT dit « delve »](https://aclanthology.org/2025.coling-main.426)
+- [Hausse des expressions typiques de ChatGPT chez les députés britanniques](https://www.yahoo.com/news/articles/chatgpt-triggers-surge-mps-using-132959577.html)
+
+## Ce qu'on a
+
+| Fichier | Lignes | Contenu |
 |---|---|---|
-| `x_train_final.csv` | 869,896 | ids 0 to 869,895, 217,474 speeches per parliament |
-| `x_test_final.csv` | 372,812 | ids 869,896 to 1,242,707, 93,203 per parliament |
-| `y_test_zero.csv` | 372,812 | submission template (all zeros) |
-| `sample_x_test.csv` / `.xlsx` | 10,000 | rows taken from the train set, for the code assessment |
-| `x_Italia.csv` | 438,394 | Italian parliament 2006 to 2022, no id, no source, no target |
-| `Features_dictionary_EN_FR.xlsx` | 342 | definition of every feature |
-| `dictionnaire_thematiques_parlement.xlsx` | 10 themes | about 50 terms per theme, in FR, EN and IT |
+| `x_train_final.csv` | 869 896 | ids 0 à 869 895, 217 474 discours par parlement |
+| `x_test_final.csv` | 372 812 | ids 869 896 à 1 242 707, 93 203 par parlement |
+| `y_test_zero.csv` | 372 812 | modèle de soumission (que des zéros) |
+| `sample_x_test.csv` / `.xlsx` | 10 000 | lignes tirées du train, pour l'évaluation du code |
+| `x_Italia.csv` | 438 394 | parlement italien de 2006 à 2022, sans id, sans source, sans cible |
+| `Features_dictionary_EN_FR.xlsx` | 342 | définition de chaque variable |
+| `dictionnaire_thematiques_parlement.xlsx` | 10 thèmes | environ 50 termes par thème, en FR, EN et IT |
 
-- **Parliaments**: `assemblee` (2007 to 2024), `senat` (1996 to 2026), `uk_commons` (1988 to 2019), `us_congress` (1994 to 2024).
-- **Random split**: train and test cover the same dates and the same sittings, balanced by parliament.
-- **Very short speeches**: median of 12 words at the Senate, 15 at the Assemblée, 34 in Congress, 68 in the Commons.
-- **214 features present**: A surface (29), B NRC lexicon (32), D GloVe (50), F native-language markers (37), G English markers (38), H lexicon in context (28).
-- **E (word TF-IDF SVD) and I (char TF-IDF SVD)** are in the dictionary but not in the CSVs. We can rebuild them from `clean_text`.
-- B, D, G and H were computed on an English translation that we do not have. We only get `clean_text` in the original language.
+- **Parlements** : `assemblee` (2007 à 2024), `senat` (1996 à 2026), `uk_commons` (1988 à 2019), `us_congress` (1994 à 2024).
+- **Découpage aléatoire** : train et test couvrent les mêmes dates et les mêmes séances, équilibrés par parlement.
+- **Discours très courts** : médiane de 12 mots au Sénat, 15 à l'Assemblée, 34 au Congrès, 68 aux Communes.
+- **214 variables présentes** : A surface (29), B lexique NRC (32), D GloVe (50), F marqueurs dans la langue d'origine (37), G marqueurs en anglais (38), H lexique en contexte (28).
+- **E (SVD du TF-IDF de mots) et I (SVD du TF-IDF de caractères)** sont dans le dictionnaire mais pas dans les CSV. On peut les recalculer à partir de `clean_text`.
+- B, D, G et H ont été calculées sur une traduction anglaise qu'on n'a pas. On a seulement `clean_text` dans la langue d'origine.
 
-## Still missing (ask on Discord or to a blue shirt)
+## Les 5 pistes et les 6 prix
 
-- [ ] **`y_train`**, the targets of the 869,896 train speeches. Not on the Google Drive nor in our files. **Blocking for deliverable 1.**
-- [ ] The **leaderboard metric**, and whether it scores valence only or valence and arousal (the slides say valence, the template has both).
-- [ ] How the targets were computed: who or what scored the chunks, chunk size, weights.
-- [ ] The **Vox Populi dataset** (track 1) and the **German** data announced on slide 34.
-- [ ] The HFactory resources: student guide, HFactory guide, notebook to load the data.
-- [ ] Is the video required, or only the live pitch for finalists?
+1. **Où l'émotionnalité monte-t-elle ?** Sur quels thèmes, au-delà de ce que le thème explique seul ? (10 thèmes et le jeu Vox Populi)
+2. **Comparer les parlements** : différences d'émotionnalité, facteurs de contexte et de vocabulaire.
+3. **Émotionnalité robuste et explicable** : qu'est-ce qui pilote vraiment l'évolution du discours ?
+4. **Émotion et théâtralité** : les discours les plus chargés déclenchent-ils plus d'interruptions et d'exclamations ?
+5. **Parlements et IA générative** : l'IA générative a-t-elle eu un effet, et comment détecter un discours écrit par une IA ?
+
+**Six prix** (un seul par équipe) : meilleur pitch, excellence scientifique, meilleur score, innovation, prix du public, **prix international** (meilleures comparaisons entre parlements).
+
+## Encore manquant (à demander sur Discord ou à un t-shirt bleu)
+
+- [ ] **Accès HFactory** ([hfactory.io](https://hfactory.io/)) : invitation pas reçue. **Bloquant pour tous les rendus.**
+- [ ] **`y_train`**, ou confirmation qu'il n'y en a pas. **Bloquant pour le rendu 1.**
+- [ ] La **métrique du leaderboard**, et si elle note la valence seule ou valence et arousal (les slides disent valence, le modèle de fichier a les deux).
+- [ ] L'**échelle des cibles** et leur calcul : qui ou quoi note les morceaux, taille des morceaux, poids.
+- [ ] Le **jeu Vox Populi** (piste 1) et les données **allemandes** annoncées slide 34.
+- [ ] Les ressources HFactory : guide étudiant, guide HFactory, notebook de chargement des données.
+- [ ] La vidéo est-elle obligatoire, ou seulement le pitch en direct des finalistes ?
