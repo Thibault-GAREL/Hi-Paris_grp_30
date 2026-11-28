@@ -804,6 +804,47 @@ table.data .strong {
   display: block;
 }
 
+/* --- Team ----------------------------------------------------------------------- */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.member {
+  margin: 0;
+  text-align: center;
+}
+
+.member img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 3px solid var(--card);
+  box-shadow: var(--shadow);
+  transition: transform 200ms var(--ease-out), box-shadow 150ms ease;
+}
+
+.member:hover img {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.member figcaption {
+  margin-top: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member img {
+    transition: none;
+  }
+}
+
 /* --- Footer --------------------------------------------------------------------- */
 
 footer {

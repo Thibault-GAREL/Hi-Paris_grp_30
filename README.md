@@ -4,7 +4,7 @@
 ![pandas](https://img.shields.io/badge/pandas-2.3.3-blue.svg)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7.2-orange.svg)
 ![MLflow](https://img.shields.io/badge/MLflow-3.10-0194E2.svg)
-[![Website](https://img.shields.io/badge/website-thibault--garel.github.io-FF4B4B.svg)](https://thibault-garel.github.io/)
+[![Website](https://img.shields.io/badge/website-hickathon7--group30.github.io-FF4B4B.svg)](https://hickathon7-group30.github.io/)
 
 ![License](https://img.shields.io/badge/license-LGPL--3.0-green.svg)
 ![Contributions](https://img.shields.io/badge/contributions-welcome-orange.svg)
@@ -18,7 +18,7 @@
 ## 📝 Project Description
 Since ChatGPT came out in November 2022, a few words have become the signature of AI-written text: "delve", "testament", "crucial", "unwavering". We built this project during the **Hi!ckathon #7** (AI and democracy) to check whether parliaments now talk like ChatGPT, by counting these words in **573,644 speeches** from the US Congress, the French National Assembly, the French Senate and the UK House of Commons.
 The US Congress uses **2.4 times** more LLM-style words in 2024 than its pre-ChatGPT trend predicts (z = 10.2), which means at least 5% of its 2024 speeches drifted towards that style. The French Parliament shows nothing significant, and every placebo test stays flat.
-Everything is explorable on the **[interactive website](https://thibault-garel.github.io/)**, where each chart comes with the command that rebuilds it.
+Everything is explorable on the **[interactive website](https://hickathon7-group30.github.io/)**, where each chart comes with the command that rebuilds it.
 
 ---
 
@@ -38,7 +38,7 @@ The Hi!ckathon #7 asked teams to turn parliamentary speeches into democratic ins
   <img src="assets/site_home.png" alt="Home page of the website" width="80%">
 </p>
 
-The [website](https://thibault-garel.github.io/), in English and French, with a light and a dark theme.
+The [website](https://hickathon7-group30.github.io/), in English and French, with a light and a dark theme.
 
 <p align="center">
   <img src="assets/site_global_trend.png" alt="Every marker word ticked, the global trend" width="80%">
@@ -183,11 +183,11 @@ mlflow ui                             # every run, its parameters and metrics
 <details>
 <summary>🌐 <b>Publish the website on GitHub Pages</b></summary>
 
-The site lives in `web/` and is pushed alone to the `Thibault-GAREL.github.io` repository:
+The site lives in `web/` and is published alone to the `hickathon7-group30.github.io` repository of the team organization:
 
 ```bash
-git remote add site https://github.com/Thibault-GAREL/Thibault-GAREL.github.io.git   # once
-git subtree push --prefix web site main
+python -m src.web.deploy --dry-run   # see what would change
+python -m src.web.deploy             # copy web/, commit and push the site repository
 ```
 
 </details>
@@ -204,6 +204,20 @@ The method builds on:
 - [Why does ChatGPT "delve" so much?](https://aclanthology.org/2025.coling-main.426), Juzek and Ward (paper)
 - [La fièvre parlementaire](https://cepremap.fr/depot/2025/01/2025-01-Fievre-Parlementaire.pdf), Algan, Subtil and Renault (report)
 
-Team, group 30: Daniel Bal, Noah Belz, Rayane Djoma, Thibault Garel, Joao Pedro Pereira de Almeida Tavares de Lima.
+---
+
+## 👥 The team
+
+<table align="center">
+  <tr>
+    <td align="center" width="20%"><img src="assets/team/daniel-bal.png" alt="Daniel Bal" width="120"><br><b>Daniel Bal</b></td>
+    <td align="center" width="20%"><img src="assets/team/noah-belz.png" alt="Noah Belz" width="120"><br><b>Noah Belz</b></td>
+    <td align="center" width="20%"><img src="assets/team/rayane-djoma.png" alt="Rayane Djoma" width="120"><br><b>Rayane Djoma</b></td>
+    <td align="center" width="20%"><img src="assets/team/thibault-garel.png" alt="Thibault Garel" width="120"><br><b>Thibault Garel</b></td>
+    <td align="center" width="20%"><img src="assets/team/joao-pedro.png" alt="Joao Pedro Pereira de Almeida Tavares de Lima" width="120"><br><b>Joao Pedro Pereira de Almeida Tavares de Lima</b></td>
+  </tr>
+</table>
+
+Group 30 of the Hi!ckathon #7, 27 to 30 November 2026 at ENSTA.
 
 Code created by me 😎, Thibault GAREL - [Github](https://github.com/Thibault-GAREL)
