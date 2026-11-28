@@ -1,5 +1,7 @@
 # Organizers' files (confidential, art. 7 bis and 13 of the rules): never versioned
 /Info
+# Team notes, they summarize the organizers' documents: kept local only
+/info.md
 
 # .gitignore template for a new AI/ML project of Thibault GAREL.
 # THIS FILE IS THE SINGLE SOURCE. Copy it as .gitignore at the project root, never retype
