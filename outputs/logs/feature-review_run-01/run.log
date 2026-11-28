@@ -1,0 +1,22 @@
+[10:44:17] === feature-review_run-01 ===
+[10:44:17] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[10:44:21] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[10:44:21] git      : bcc1533 (main, modifie)
+[10:44:21] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\feature-review_run-01\run.log
+[10:44:23] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run f60069f15fee419f9364f34aad463a1b)
+[10:44:23] config   : sample_rows=200000
+[10:44:23]            detail complet dans config.json
+[10:44:33] --- per family ---
+[10:44:33]   A surface             :  29 columns, 11 near duplicates, median |rho| valence 0.08, arousal 0.04, length 0.31
+[10:44:33]   B lexicon NRC         :  32 columns,  2 near duplicates, median |rho| valence 0.22, arousal 0.18, length 0.34
+[10:44:33]   D GloVe               :  50 columns,  0 near duplicates, median |rho| valence 0.08, arousal 0.07, length 0.17
+[10:44:33]   F native markers      :  37 columns,  7 near duplicates, median |rho| valence 0.05, arousal 0.03, length 0.26
+[10:44:33]   G English markers     :  38 columns,  5 near duplicates, median |rho| valence 0.06, arousal 0.04, length 0.32
+[10:44:33]   H lexicon in context  :  28 columns,  3 near duplicates, median |rho| valence 0.12, arousal 0.07, length 0.40
+[10:44:33] --- strongest links with the lexicon means (outside family B) ---
+[10:44:33]   rho_valence: ctx_extreme_positive_fraction +0.79, ctx_valence_abs_neutral_q90 +0.47, ctx_valence_abs_adjacent_change +0.35, ctx_lexical_emotional_magnitude_mean +0.34, ctx_positive_high_arousal_fraction +0.30, ctx_extreme_negative_fraction -0.30, ctx_emotional_word_density_first_third +0.30, glove_mean_17 +0.28
+[10:44:33]   rho_arousal: ctx_arousal_mean_positive +0.54, ctx_high_arousal_fraction +0.49, ctx_arousal_mean_negative +0.32, ctx_positive_high_arousal_fraction +0.31, ctx_negative_high_arousal_fraction +0.26, glove_mean_36 -0.26, ctx_arousal_abs_neutral_q90 -0.24, ctx_before_exclamation_arousal_mean +0.24
+[10:44:33] table    : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\results\feature-review_run-01_date-2026-11-28\feature_review.csv
+[10:44:33] --- termine en 00:15 ---
+[10:44:33] final    : review/A/near_duplicates 11.0000  review/B/near_duplicates 2.0000  review/D/near_duplicates 0.0000  review/F/near_duplicates 7.0000  review/G/near_duplicates 5.0000  review/H/near_duplicates 3.0000
+[10:44:33] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30)

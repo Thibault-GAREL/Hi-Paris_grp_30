@@ -25,7 +25,19 @@ class Config(BaseSettings):
     TRAIN_FILE: str = "x_train_final.csv"
     TEST_FILE: str = "x_test_final.csv"
     CORPUS_FILE: str = "corpus_text.parquet"
+    FEATURES_FILE: str = "features.parquet"
+    SAMPLE_FILE: str = "sample_x_test.csv"
+    SUBMISSION_TEMPLATE: str = "y_test_sample.csv"
+    TARGETS: list[str] = ["valence_chunks_weighted_mean", "arousal_chunks_weighted_mean"]
     CSV_CHUNKSIZE: int = 200_000
+
+    # --- Unsupervised valence and arousal (deliverable 1) ----------------------
+    # No label is given: the targets are estimated from the lexicon features only.
+    # A speech with few NRC words gets a noisy mean, so it is shrunk towards its
+    # parliament's average (empirical Bayes). Then several proxies are combined.
+    VAD_REVIEW_SAMPLE: int = 200_000
+    VAD_QUANTILES: int = 1001
+    VAD_MIN_LOADING: float = 0.05
 
     # --- LLM vocabulary study -------------------------------------------------
     # Parliaments studied. UK Commons stops in 2019, so it only serves as a

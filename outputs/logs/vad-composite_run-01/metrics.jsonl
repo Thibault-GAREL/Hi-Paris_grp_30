@@ -1,0 +1,12 @@
+{"t": 31.568, "shrink/V/assemblee/weight_at_20_words": 0.533084720893028}
+{"t": 31.581, "shrink/V/senat/weight_at_20_words": 0.3581081437656001}
+{"t": 31.582, "shrink/V/uk_commons/weight_at_20_words": 0.3861572386751649}
+{"t": 31.582, "shrink/V/us_congress/weight_at_20_words": 0.3248534404901051}
+{"t": 31.582, "shrink/A/assemblee/weight_at_20_words": 0.7329815902493151}
+{"t": 31.599, "shrink/A/senat/weight_at_20_words": 0.5640217550773514}
+{"t": 31.599, "shrink/A/uk_commons/weight_at_20_words": 0.20453522269769475}
+{"t": 31.609, "shrink/A/us_congress/weight_at_20_words": 0.21425308443112678}
+{"t": 31.615, "valence/explained_variance": 0.2230684783145493, "valence/n_proxies": 14}
+{"t": 31.615, "arousal/explained_variance": 0.21857556174373283, "arousal/n_proxies": 12}
+{"t": 35.281, "valence/spearman_with_baseline": 0.9531085251853715}
+{"t": 35.515, "arousal/spearman_with_baseline": 0.7223563215819868}

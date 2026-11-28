@@ -64,6 +64,63 @@ def build_text_corpus(
     return out_path
 
 
+def read_feature_csv(path: Path, chunksize: int | None = None, log: Callable[[str], None] = print) -> pd.DataFrame:
+    """Read one organizers' CSV without the speech text, numbers as float32.
+
+    Used for the full train and test files and for the 10,000-row sample of the
+    live code assessment, so the three go through exactly the same reading.
+    """
+    header = pd.read_csv(path, nrows=0).columns
+    keep = [c for c in header if c != "clean_text"]
+    numeric = {c: "float32" for c in keep if c not in ("id", "date", "source")}
+    reader = pd.read_csv(path, usecols=keep, dtype={"date": str, "source": str, **numeric},
+                         chunksize=chunksize or 10**9)
+    frames = []
+    for i, chunk in enumerate(reader, start=1):
+        frames.append(chunk)
+        if chunksize:
+            log(f"features : {path.name} chunk {i} read ({len(chunk):,} rows)")
+    return pd.concat(frames, ignore_index=True)
+
+
+def build_feature_table(
+    cfg: Config = default_config,
+    force: bool = False,
+    log: Callable[[str], None] = print,
+) -> Path:
+    """Save the 214 numeric features of train and test as one parquet (no text).
+
+    Returns:
+        Path of the parquet table, with `id, date, source, split` and every feature.
+    """
+    out_path = cfg.PROCESSED_DIR / cfg.FEATURES_FILE
+    if out_path.exists() and not force:
+        log(f"features : {out_path.name} already built, reused")
+        return out_path
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    parts = []
+    for split, file_name in (("train", cfg.TRAIN_FILE), ("test", cfg.TEST_FILE)):
+        part = read_feature_csv(cfg.RAW_DIR / file_name, cfg.CSV_CHUNKSIZE, log)
+        part["split"] = split
+        parts.append(part)
+    table = pd.concat(parts, ignore_index=True)
+    table["source"] = table["source"].astype("category")
+    table["split"] = table["split"].astype("category")
+    table.to_parquet(out_path, index=False)
+    log(f"features : {len(table):,} rows x {table.shape[1]} columns saved to {out_path}")
+    return out_path
+
+
+def load_feature_table(cfg: Config = default_config, split: str | None = None) -> pd.DataFrame:
+    """Load the feature parquet, optionally one split ("train" or "test")."""
+    table = pd.read_parquet(cfg.PROCESSED_DIR / cfg.FEATURES_FILE)
+    if split is not None:
+        table = table[table["split"] == split].reset_index(drop=True)
+    table["source"] = table["source"].astype(str)
+    return table
+
+
 def load_text_corpus(
     cfg: Config = default_config,
     sources: Iterable[str] | None = None,

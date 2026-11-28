@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/Hackathon%20Hi%21Paris/Hi%21Paris_grp_30/mlruns/814997065275318897/ab0dbe75a5c34bbd9b1f2f8623951c90/artifacts
+end_time: 1795859027811
+entry_point_name: ''
+experiment_id: '814997065275318897'
+lifecycle_stage: active
+run_id: ab0dbe75a5c34bbd9b1f2f8623951c90
+run_name: vad-composite_run-02
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795859011333
+status: 3
+tags: []
+user_id: garel

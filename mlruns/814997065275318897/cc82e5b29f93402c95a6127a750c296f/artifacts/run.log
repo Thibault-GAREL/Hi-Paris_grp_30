@@ -1,0 +1,63 @@
+[10:41:37] === vad-composite_run-01 ===
+[10:41:37] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[10:41:44] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[10:41:44] git      : bcc1533 (main, modifie)
+[10:41:44] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\vad-composite_run-01\run.log
+[10:41:48] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run cc82e5b29f93402c95a6127a750c296f)
+[10:41:48] config   : VAD_REVIEW_SAMPLE=200000, VAD_QUANTILES=1001, VAD_MIN_LOADING=0.05
+[10:41:48]            detail complet dans config.json
+[10:41:48] --- 1. features ---
+[10:41:48] features : features.parquet already built, reused
+[10:41:52] rows     : 869,896 train, 372,812 test
+[10:41:52] --- 2. fit on the train split (no label used) ---
+[10:42:08]   shrink V assemblee   : mu 0.550, true sd 0.036, word sd 0.150, weight at 20 words 0.53
+[10:42:08]   shrink V senat       : mu 0.543, true sd 0.024, word sd 0.144, weight at 20 words 0.36
+[10:42:08]   shrink V uk_commons  : mu 0.570, true sd 0.028, word sd 0.156, weight at 20 words 0.39
+[10:42:08]   shrink V us_congress : mu 0.578, true sd 0.024, word sd 0.155, weight at 20 words 0.32
+[10:42:08]   shrink A assemblee   : mu 0.453, true sd 0.047, word sd 0.127, weight at 20 words 0.73
+[10:42:08]   shrink A senat       : mu 0.453, true sd 0.032, word sd 0.125, weight at 20 words 0.56
+[10:42:08]   shrink A uk_commons  : mu 0.467, true sd 0.015, word sd 0.131, weight at 20 words 0.20
+[10:42:08]   shrink A us_congress : mu 0.469, true sd 0.015, word sd 0.131, weight at 20 words 0.21
+[10:42:08]   valence: first component explains 22%, 14 of 15 proxies kept
+[10:42:08]     v_shrunk                               loading +0.457  weight 0.151
+[10:42:08]     nrc_V_median                           loading +0.443  weight 0.146
+[10:42:08]     nrc_V_fraction_above_060               loading +0.437  weight 0.144
+[10:42:08]     ctx_extreme_positive_fraction          loading +0.397  weight 0.131
+[10:42:08]     ctx_extreme_negative_fraction          loading +0.271  weight 0.090
+[10:42:08]     nrc_V_fraction_below_040               loading +0.269  weight 0.089
+[10:42:08]     en_negative_frame_density              loading +0.135  weight 0.045
+[10:42:08]     native_negative_frame_density          loading +0.127  weight 0.042
+[10:42:08]     en_thanks_density                      loading +0.122  weight 0.040
+[10:42:08]     native_positive_frame_density          loading +0.089  weight 0.030
+[10:42:08]     en_positive_frame_density              loading +0.087  weight 0.029
+[10:42:08]     en_cooperation_density                 loading +0.066  weight 0.022
+[10:42:08]     ctx_negation_scope_positive_fraction   loading +0.064  weight 0.021
+[10:42:08]     en_confrontation_density               loading +0.063  weight 0.021
+[10:42:08]     ctx_negation_scope_negative_fraction   loading -0.152  weight 0.000
+[10:42:08]   arousal: first component explains 22%, 12 of 15 proxies kept
+[10:42:08]     a_shrunk                               loading +0.464  weight 0.151
+[10:42:08]     nrc_A_fraction_above_060               loading +0.460  weight 0.149
+[10:42:08]     ctx_positive_high_arousal_fraction     loading +0.378  weight 0.123
+[10:42:08]     nrc_A_median                           loading +0.354  weight 0.115
+[10:42:08]     ctx_negative_high_arousal_fraction     loading +0.320  weight 0.104
+[10:42:08]     nrc_V_mean_abs_neutral                 loading +0.250  weight 0.081
+[10:42:08]     nrc_A_fraction_below_040               loading +0.234  weight 0.076
+[10:42:08]     en_intensifier_density                 loading +0.149  weight 0.048
+[10:42:08]     en_negative_frame_density              loading +0.135  weight 0.044
+[10:42:08]     en_emphasis_density                    loading +0.128  weight 0.042
+[10:42:08]     ctx_lexical_emotional_magnitude_mean   loading +0.118  weight 0.038
+[10:42:08]     en_confrontation_density               loading +0.092  weight 0.030
+[10:42:08]     exclamation_density                    loading -0.061  weight 0.000
+[10:42:08]     repeated_punctuation_density           loading -0.029  weight 0.000
+[10:42:08]     interruption_cue_present               loading +0.032  weight 0.000
+[10:42:08] --- 3. predict and check ---
+[10:42:12]   valence: Spearman correlation composite vs raw lexicon mean (train) 0.953
+[10:42:12]   arousal: Spearman correlation composite vs raw lexicon mean (train) 0.722
+[10:42:16]   submission.csv: 372,812 rows, columns ['id', 'valence_chunks_weighted_mean', 'arousal_chunks_weighted_mean'], valence 0.487 to 0.625
+[10:42:16]   submission_baseline.csv: 372,812 rows, columns ['id', 'valence_chunks_weighted_mean', 'arousal_chunks_weighted_mean'], valence 0.000 to 1.000
+[10:42:16] model    : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\models\vad-composite_run-01_date-2026-11-28\vad_composite.json
+[10:42:16] files    : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\results\vad-composite_run-01_date-2026-11-28
+[10:42:16] --- termine en 00:39 ---
+[10:42:16] final    : shrink/V/assemblee/weight_at_20_words 0.5331  shrink/V/senat/weight_at_20_words 0.3581  shrink/V/uk_commons/weight_at_20_words 0.3862  shrink/V/us_congress/weight_at_20_words 0.3249  shrink/A/assemblee/weight_at_20_words 0.7330  shrink/A/senat/weight_at_20_words 0.5640  shrink/A/uk_commons/weight_at_20_words 0.2045  shrink/A/us_congress/weight_at_20_words 0.2143  valence/explained_variance 0.2231  valence/n_proxies 14.0000  arousal/explained_variance 0.2186  arousal/n_proxies 12.0000  valence/spearman_with_baseline 0.9531  arousal/spearman_with_baseline 0.7224
+[10:42:16] modeles  : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\models\vad-composite_run-01_date-2026-11-28
+[10:42:16] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30)
