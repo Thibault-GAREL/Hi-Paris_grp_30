@@ -240,8 +240,9 @@
     <!-- US words -->
     <div class="card" id="chart-us-words">
       <h3><span lang="fr">Mot par mot</span><span lang="en">Word by word</span></h3>
-      <p class="card-sub" lang="fr">Choisissez un mot. La Chambre des communes (jusqu'en 2019) sert de point de comparaison d'avant ChatGPT. Cliquez sur une ligne du tableau pour afficher son mot.</p>
-      <p class="card-sub" lang="en">Pick a word. The House of Commons (until 2019) is a pre-ChatGPT point of comparison. Click a table row to show its word.</p>
+      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots : la courbe additionne les mots cochés. « Cocher tous les mots marqueurs » fait émerger la tendance globale. La Chambre des communes (jusqu'en 2019) sert de point de comparaison d'avant ChatGPT. Un clic sur une ligne du tableau affiche ce mot seul.</p>
+      <p class="card-sub" lang="en">Tick one or more words: the chart adds up the ticked words. "Tick every marker word" brings out the global trend. The House of Commons (until 2019) is a pre-ChatGPT point of comparison. A click on a table row shows that word alone.</p>
+      <div class="word-actions"></div>
       <div class="chips"></div>
       <div class="chart-box"></div>
       <div class="word-table"></div>
@@ -253,12 +254,14 @@
 
           <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
           <ol lang="fr">
-            <li>Pour le mot choisi, on compte toutes ses formes dans le texte mis en minuscules, puis on divise par le nombre de mots de l'année : occurrences par million de mots.</li>
+            <li>Pour chaque mot coché, on compte toutes ses formes dans le texte mis en minuscules, puis on divise par le nombre de mots de l'année : occurrences par million de mots.</li>
+            <li>Quand plusieurs mots sont cochés, la courbe additionne leurs occurrences. Avec tous les mots marqueurs cochés (« critical » exclu, c'est un contrôle), on obtient la tendance globale qui sert à l'indice, par an au lieu de par semestre.</li>
             <li>Avant de compter, on efface « critical race theory », « critical minerals », « critical infrastructure », « critical care » et « critical access ». Un débat politique ne doit pas passer pour un style.</li>
             <li>Le tableau compare 2024 à la moyenne de 2016 à 2022. Il est trié par hausse en occurrences par million de mots, pour qu'un mot rare (quelques emplois par an) ne passe pas devant avec un gros ratio. C'est une lecture simple. Le test rigoureux, avec la tendance prolongée et le z-score, porte sur l'ensemble des mots (carte précédente).</li>
           </ol>
           <ol lang="en">
-            <li>For the chosen word, we count all its forms in the lower-cased text, then divide by the number of words of the year: occurrences per million words.</li>
+            <li>For every ticked word, we count all its forms in the lower-cased text, then divide by the number of words of the year: occurrences per million words.</li>
+            <li>When several words are ticked, the chart adds up their occurrences. With every marker word ticked ("critical" left out, it is a control), you get the global trend behind the index, per year instead of per half-year.</li>
             <li>Before counting, we erase "critical race theory", "critical minerals", "critical infrastructure", "critical care" and "critical access". A policy debate must not pass for a style.</li>
             <li>The table compares 2024 with the 2016 to 2022 average. It is sorted by the rise in occurrences per million words, so that a rare word (a few uses a year) does not lead with a large ratio. It is a simple reading. The rigorous test, with the extended trend and the z-score, covers the whole word set (previous card).</li>
           </ol>
@@ -408,8 +411,9 @@
     <!-- French words -->
     <div class="card" id="chart-fr-words">
       <h3><span lang="fr">Mot par mot, Parlement français</span><span lang="en">Word by word, French Parliament</span></h3>
-      <p class="card-sub" lang="fr">Choisissez un mot, ou cliquez sur une ligne du tableau. Assemblée nationale et Sénat sur la même courbe.</p>
-      <p class="card-sub" lang="en">Pick a word, or click a table row. National Assembly and Senate on the same chart.</p>
+      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots, ou tous d'un coup pour voir la tendance globale. Assemblée nationale et Sénat sur la même courbe. Un clic sur une ligne du tableau affiche ce mot seul.</p>
+      <p class="card-sub" lang="en">Tick one or more words, or all of them at once to see the global trend. National Assembly and Senate on the same chart. A click on a table row shows that word alone.</p>
+      <div class="word-actions"></div>
       <div class="chips"></div>
       <div class="chart-box"></div>
       <div class="word-table"></div>
@@ -421,12 +425,12 @@
 
           <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
           <ol lang="fr">
-            <li>Comme pour l'anglais : toutes les formes du mot (« crucial », « cruciale », « cruciaux », « cruciales »), par million de mots et par an.</li>
+            <li>Comme pour l'anglais : toutes les formes du mot (« crucial », « cruciale », « cruciaux », « cruciales »), par million de mots et par an. Plusieurs mots cochés s'additionnent, et les 18 mots cochés donnent la tendance globale de la liste française.</li>
             <li>« témoigne de » n'est compté que suivi de « de », « du », « des » ou « d' », comme « testament to » en anglais.</li>
             <li>Le tableau compare 2024 à la moyenne de 2016 à 2022, pour l'Assemblée et pour le Sénat. Il est trié par hausse à l'Assemblée, en occurrences par million de mots.</li>
           </ol>
           <ol lang="en">
-            <li>As for English: every form of the word ("crucial", "cruciale", "cruciaux", "cruciales"), per million words and per year.</li>
+            <li>As for English: every form of the word ("crucial", "cruciale", "cruciaux", "cruciales"), per million words and per year. Several ticked words add up, and all 18 ticked give the global trend of the French list.</li>
             <li>"témoigne de" is only counted when followed by "de", "du", "des" or "d'", like "testament to" in English.</li>
             <li>The table compares 2024 with the 2016 to 2022 average, for the Assembly and for the Senate. It is sorted by the rise in the Assembly, in occurrences per million words.</li>
           </ol>

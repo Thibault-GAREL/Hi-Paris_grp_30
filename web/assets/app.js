@@ -219,45 +219,79 @@
   }
 
   function wordExplorer(root, cfg) {
-    const state = { word: cfg.defaultWord };
     const primary = cfg.tableSources[0];
     const controls = cfg.controls || [];
     const words = Array.from(new Set(DATA.word_rates.filter((r) => r.source === primary).map((r) => r.word)));
     const total = (w) => wordRows(primary, w).reduce((s, r) => s + r.per_million, 0);
     words.sort((a, b) => (controls.includes(b) - controls.includes(a)) || total(b) - total(a));
+    const markers = words.filter((w) => !controls.includes(w));
 
+    // Several words can be ticked at once. The chart then shows their sum, and
+    // with every marker word ticked it is the global trend behind the index.
+    const selected = new Set([cfg.defaultWord]);
+
+    const actions = root.querySelector('.word-actions');
     const chips = root.querySelector('.chips');
     const box = root.querySelector('.chart-box');
     const tableBox = root.querySelector('.word-table');
 
-    function select(word) {
-      state.word = word;
+    function toggle(word) {
+      if (selected.has(word)) selected.delete(word);
+      else selected.add(word);
+      renderAll();
+    }
+    function setSelection(list) {
+      selected.clear();
+      list.forEach((w) => selected.add(w));
       renderAll();
     }
 
+    /* Occurrences per million words of the ticked words, summed per year. */
+    function combined(source) {
+      const byYear = new Map();
+      for (const w of selected) {
+        for (const r of wordRows(source, w)) byYear.set(r.year, (byYear.get(r.year) || 0) + r.per_million);
+      }
+      return Array.from(byYear, ([year, y]) => ({ x: year + 0.5, y, year })).sort((a, b) => a.x - b.x);
+    }
+
+    function selectionLabel() {
+      const onlyMarkers = selected.size === markers.length && markers.every((w) => selected.has(w));
+      if (onlyMarkers) return t('every marker word, the global trend', 'tous les mots marqueurs, la tendance globale');
+      if (selected.size === 1) return `« ${Array.from(selected)[0]} »`;
+      return t(`${selected.size} words added up`, `${selected.size} mots cumulés`);
+    }
+
     register(() => {
+      const allTicked = markers.every((w) => selected.has(w));
+      actions.replaceChildren(
+        h('button', { class: 'action-btn' + (allTicked ? ' active' : ''), type: 'button', onclick: () => setSelection(markers) },
+          '☑️ ' + t(`Tick every marker word (${markers.length})`, `Cocher tous les mots marqueurs (${markers.length})`)),
+        h('button', { class: 'action-btn', type: 'button', onclick: () => setSelection([]) }, t('Untick all', 'Tout décocher')),
+        h('span', { class: 'selection-label' }, [t('Shown: ', 'Affiché : '), h('strong', {}, selectionLabel())])
+      );
       chips.replaceChildren(
-        ...words.map((w) => chip(w, null, w === state.word, () => select(w), controls.includes(w) ? t('control', 'contrôle') : null))
+        ...words.map((w) => chip(w, null, selected.has(w), () => toggle(w), controls.includes(w) ? t('control', 'contrôle') : null))
       );
       Charts.line(box, {
-        series: cfg.chartSources.map((id) => ({
-          id,
-          label: sourceLabel(id),
-          color: SOURCES[id].color,
-          points: wordRows(id, state.word).map((r) => ({ x: r.year + 0.5, y: r.per_million, year: r.year })),
-        })),
+        series: selected.size
+          ? cfg.chartSources.map((id) => ({ id, label: sourceLabel(id), color: SOURCES[id].color, points: combined(id) }))
+          : [],
         xMin: 2012,
         xMax: 2027,
         xTicks: X_TICKS,
         yFormat: (v) => num(v, 0),
-        yLabel: t(`« ${state.word} » per million words`, `« ${state.word} » par million de mots`),
+        yLabel: selected.size === 1
+          ? t(`${selectionLabel()} per million words`, `${selectionLabel()} par million de mots`)
+          : t('ticked words per million words', 'mots cochés par million de mots'),
         band: { x0: BASELINE[0], x1: BASELINE[1] + 1, label: t('reference period', 'période de référence') },
         releases: releases(['ChatGPT']),
         marginLabelYears: 4,
-        ariaLabel: state.word,
+        ariaLabel: selectionLabel(),
+        emptyText: t('Tick at least one word.', 'Cochez au moins un mot.'),
         tipTitle: (x, rows) => (rows.length ? String(rows[0].p.year) : ''),
         tipValue: (p) => num(p.y, 1),
-        tipFooter: () => t('occurrences per million words', 'occurrences par million de mots'),
+        tipFooter: () => `${selectionLabel()}, ${t('per million words', 'par million de mots')}`,
       });
 
       // Table: one row per word, a group of columns per parliament.
@@ -281,8 +315,9 @@
         .sort((a, b) => sortKey(b.stats[0]) - sortKey(a.stats[0]));
       const missing = t('n/a', 'n/d');
       const body = rows.map(({ w, stats }) => {
-        const tr = h('tr', { class: 'clickable' + (w === state.word ? ' selected' : ''), onclick: () => select(w) },
-          [h('td', { class: w === state.word ? 'strong' : '' }, w + (controls.includes(w) ? ` (${t('control', 'contrôle')})` : ''))]);
+        // A click on a row shows that word alone.
+        const tr = h('tr', { class: 'clickable' + (selected.has(w) ? ' selected' : ''), onclick: () => setSelection([w]) },
+          [h('td', { class: selected.has(w) ? 'strong' : '' }, w + (controls.includes(w) ? ` (${t('control', 'contrôle')})` : ''))]);
         stats.forEach((s, i) => {
           const color = SOURCES[cfg.tableSources[i]].color;
           tr.append(

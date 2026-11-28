@@ -109,9 +109,9 @@ Le règlement demande aussi que ce dossier couvre la méthodologie, ses **limite
   3. Première soumission « sonde » : `nrc_V_mean` et `nrc_A_mean` tels quels (1 soumission sur 10). Si le score est presque parfait, les cibles viennent du lexique. Sinon, elles viennent d'un modèle et il faut un `y_train`.
   4. S'il n'y a vraiment pas de `y_train` : pseudo-cibles tirées du lexique, puis un modèle à nous, entraîné de zéro sur le texte, qui corrige les défauts du lexique (négation, contexte, langue d'origine).
 
-## Notre sujet : comparer les parlements face à l'IA générative (pistes 2 et 5)
+## Notre sujet : l'IA dans la politique des démocraties (pistes 5 et 2)
 
-**Question** : le vocabulaire typique des LLM progresse-t-il dans les parlements depuis ChatGPT (30 nov. 2022), où le plus vite, et ces discours sont-ils moins émotionnels ?
+**Question** : le vocabulaire typique des LLM progresse-t-il dans les parlements depuis ChatGPT (30 nov. 2022), et où le plus vite ? Le sujet s'arrête là (décision du 28 nov.). Les émotions (valence, arousal) se traitent à part, avec le benchmark du rendu 1.
 
 **Données utilisables** : US Congress (jusqu'à 2024), Assemblée (jusqu'à 2024), Sénat (jusqu'à juin 2026). Les Communes s'arrêtent en 2019 et l'Italie en septembre 2022, donc avant ChatGPT : elles servent seulement de période de référence.
 
@@ -139,7 +139,7 @@ Le règlement demande aussi que ce dossier couvre la méthodologie, ses **limite
 - **Découverte sans a priori** : tout le vocabulaire en minuscules (les noms propres sont exclus d'office), trouvée sur le train puis vérifiée sur le test.
 - **Contrôles en place** : placebo avec un faux point de rupture (2017 et 2018, rien ne doit sortir), un discours par modèle de texte, et le retrait des expressions thématiques comme « critical race theory ».
 - **Vagues par modèle** : les sorties sont annotées sur la courbe (ChatGPT, GPT-4, Claude 3, GPT-4o, DeepSeek-R1, GPT-5). Attribuer un mot à un modèle précis demande des mots signature publiés. Sans ça, on parle de « vocabulaire LLM » en général.
-- **À faire, lien avec les cibles** : comparer la valence et l'arousal des discours avec et sans vocabulaire LLM. Ça relie le leaderboard à la question de société.
+- **Hors sujet pour l'instant, émotions** : pas de lien entre vocabulaire LLM et valence ou arousal dans cette étude. Les émotions passent par le benchmark du rendu 1, prévu le 29 nov.
 - **Plateforme web, en ligne** : **https://thibault-garel.github.io/** (lien à déposer sur HFactory). Page statique au style du portfolio de Thibault, anglais par défaut, bascule FR, thème sombre. Courbes interactives pour le Congrès américain, l'Assemblée, le Sénat et les Communes, chacune avec un `<details>` qui donne les commandes et l'explication complète. Sources dans `web/`. Le dépôt `Thibault-GAREL.github.io` ne contient que ce dossier, poussé par `git subtree`.
   - Chiffres d'une courbe dans le terminal : `python -m src.web.show <courbe>`.
   - Mettre le site à jour après un nouveau run (environ 1 min avant d'être en ligne) :
