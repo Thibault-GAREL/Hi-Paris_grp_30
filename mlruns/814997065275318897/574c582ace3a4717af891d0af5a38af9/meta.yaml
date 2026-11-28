@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/Hackathon%20Hi%21Paris/Hi%21Paris_grp_30/mlruns/814997065275318897/574c582ace3a4717af891d0af5a38af9/artifacts
+end_time: 1795869863211
+entry_point_name: ''
+experiment_id: '814997065275318897'
+lifecycle_stage: active
+run_id: 574c582ace3a4717af891d0af5a38af9
+run_name: vad-lexicon_run-01
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795869855698
+status: 3
+tags: []
+user_id: garel

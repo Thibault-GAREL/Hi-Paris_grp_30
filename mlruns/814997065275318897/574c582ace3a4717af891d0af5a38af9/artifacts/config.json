@@ -1,0 +1,14 @@
+{
+  "slopes": {
+    "valence_chunks_weighted_mean": {
+      "fr": 1.25,
+      "en": 1.25
+    },
+    "arousal_chunks_weighted_mean": {
+      "fr": 1.583,
+      "en": 1.583
+    }
+  },
+  "clip": true,
+  "experiments": false
+}

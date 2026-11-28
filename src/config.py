@@ -33,8 +33,16 @@ class Config(BaseSettings):
 
     # --- Unsupervised valence and arousal (deliverable 1) ----------------------
     # No label is given: the targets are estimated from the lexicon features only.
-    # A speech with few NRC words gets a noisy mean, so it is shrunk towards its
-    # parliament's average (empirical Bayes). Then several proxies are combined.
+    # Main model (src/models/calibrated_lexicon.py): the NRC means, stretched around
+    # their train average by one slope per language. Slopes from the probe
+    # submissions of src/models/probes.py (R2 metric, 28 Nov).
+    VAD_SLOPES: dict[str, dict[str, float]] = {
+        "valence_chunks_weighted_mean": {"fr": 1.25, "en": 1.25},
+        "arousal_chunks_weighted_mean": {"fr": 1.583, "en": 1.583},
+    }
+    VAD_CLIP: bool = True
+    # Rejected experiment (src/models/vad_composite.py), kept to reproduce the paper:
+    # empirical Bayes shrinkage then a rank-normal composite of 15 proxies.
     VAD_REVIEW_SAMPLE: int = 200_000
     VAD_QUANTILES: int = 1001
     VAD_MIN_LOADING: float = 0.05

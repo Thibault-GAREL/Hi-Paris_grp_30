@@ -20,16 +20,17 @@ from pathlib import Path
 
 from src.config import PROJECT_ROOT
 from src.data.make_dataset import read_feature_csv
-from src.models import vad_composite
+from src.models import calibrated_lexicon
 
 MODELS_ROOT = PROJECT_ROOT / "outputs" / "models"
-RUN_PATTERN = re.compile(r"^vad-composite_run-(\d+)_date-")
+RUN_PATTERN = re.compile(r"^vad-lexicon_run-(\d+)_date-")
+MODEL_FILE = "calibrated_lexicon.json"
 
 
 def latest_model() -> Path:
-    """The vad_composite.json of the most recent run."""
-    runs = [(int(m.group(1)), p / "vad_composite.json") for p in MODELS_ROOT.iterdir()
-            if (m := RUN_PATTERN.match(p.name)) and (p / "vad_composite.json").is_file()]
+    """The calibrated_lexicon.json of the most recent run."""
+    runs = [(int(m.group(1)), p / MODEL_FILE) for p in MODELS_ROOT.iterdir()
+            if (m := RUN_PATTERN.match(p.name)) and (p / MODEL_FILE).is_file()]
     if not runs:
         raise SystemExit("no fitted model, run `python -m src.models.make_submission` first")
     return max(runs)[1]
@@ -38,7 +39,7 @@ def latest_model() -> Path:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Predict valence and arousal for a raw CSV.")
     parser.add_argument("--input", required=True, help="organizers' CSV (same columns as x_test_final.csv)")
-    parser.add_argument("--model", help="vad_composite.json (default: the latest run)")
+    parser.add_argument("--model", help="calibrated_lexicon.json (default: the latest run)")
     parser.add_argument("--output", help="output CSV (default: outputs/predictions_<input>.csv)")
     args = parser.parse_args(argv)
 
@@ -46,7 +47,7 @@ def main(argv: list[str] | None = None) -> None:
     model_path = Path(args.model) if args.model else latest_model()
     features = read_feature_csv(Path(args.input))
     print(f"input    : {args.input}, {len(features):,} rows, {features.shape[1]} columns (text left out)")
-    predictions = vad_composite.predict(features, vad_composite.load(model_path))
+    predictions = calibrated_lexicon.predict(features, calibrated_lexicon.load(model_path))
     out_path = Path(args.output) if args.output else PROJECT_ROOT / "outputs" / f"predictions_{Path(args.input).stem}.csv"
     predictions.to_csv(out_path, index=False, float_format="%.6f", lineterminator="\n")
     print(f"model    : {model_path.relative_to(PROJECT_ROOT)}")

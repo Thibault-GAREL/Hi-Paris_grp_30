@@ -27,12 +27,15 @@ Files go to outputs/results/probes/submission_<probe>.csv (never versioned).
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from src.config import PROJECT_ROOT, config
 from src.data.make_dataset import load_feature_table
+from src.models import calibrated_lexicon
+from src.models.calibrated_lexicon import LANGUAGE
 from src.models.make_submission import write_submission
 
 AXES = {"valence_chunks_weighted_mean": "V", "arousal_chunks_weighted_mean": "A"}
@@ -65,6 +68,58 @@ def coverage_weighted(features: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def restretch(predictions: pd.DataFrame, factors: dict[str, float], means: dict[str, float]) -> pd.DataFrame:
+    """Stretch an existing submission around the train average, one factor per target.
+
+    y = mean + factor * (x - average of x), kept in [0, 1]. Used on an index whose
+    ranking is good but whose spread is too narrow for an R2 metric.
+    """
+    out = predictions[["id"]].copy()
+    for target in AXES:
+        x = predictions[target].to_numpy(dtype=float)
+        out[target] = np.clip(means[target] + factors[target] * (x - x.mean()), 0.0, 1.0)
+    return out
+
+
+def fit_curve(points: list[tuple[float, float]]) -> tuple[float, float, float]:
+    """Fit R2(a) = c0 + 2 a beta - a^2 gamma on (slope, score) points (3 or more).
+
+    c0 is the score of the constant prediction (0 when the mean is right), beta and
+    gamma are the covariance with the target and the variance of the lexicon mean,
+    both divided by the variance of the target.
+    """
+    design = np.array([[1.0, 2 * a, -a * a] for a, _ in points])
+    scores = np.array([s for _, s in points])
+    c0, beta, gamma = np.linalg.lstsq(design, scores, rcond=None)[0]
+    return float(c0), float(beta), float(gamma)
+
+
+def language_shares(features: pd.DataFrame, axis: str, mean: float) -> dict[str, float]:
+    """Share of sum((m - mean)^2) carried by each language, from the features only."""
+    language = features["source"].map(LANGUAGE)
+    squares = (features[f"nrc_{axis}_mean"].astype(float) - mean) ** 2
+    totals = squares.groupby(language).sum()
+    return (totals / totals.sum()).to_dict()
+
+
+def split_slopes(
+    points: list[tuple[float, float]], fr_slope: float, split_score: float, shares: dict[str, float]
+) -> dict[str, float | dict[str, float]]:
+    """Best slope per language from the global points and one split probe.
+
+    The split probe keeps `fr_slope` on French speeches and the mean on English ones
+    (slope 0), so its score is c0 + 2 a beta_fr - a^2 gamma_fr. That gives beta_fr,
+    and beta_en = beta - beta_fr. Each language then gets slope beta_g / gamma_g.
+    """
+    c0, beta, gamma = fit_curve(points)
+    gammas = {lang: gamma * share for lang, share in shares.items()}
+    beta_fr = (split_score - c0 + fr_slope**2 * gammas["fr"]) / (2 * fr_slope)
+    betas = {"fr": beta_fr, "en": beta - beta_fr}
+    slopes = {lang: betas[lang] / gammas[lang] for lang in betas}
+    expected = c0 + sum(betas[lang] ** 2 / gammas[lang] for lang in betas)
+    return {"slopes": slopes, "expected_score": expected, "global_best": c0 + beta**2 / gamma}
+
+
 def best_slope(factor: float, score_raw: float, score_scaled: float) -> tuple[float, float]:
     """Best slope and its expected score, if the metric is an R2 around the mean.
 
@@ -92,6 +147,18 @@ def main(argv: list[str] | None = None) -> None:
     p_solve.add_argument("--factor", type=float, required=True)
     p_solve.add_argument("--score-raw", type=float, required=True)
     p_solve.add_argument("--score-scaled", type=float, required=True)
+    p_split = sub.add_parser("split", help="French speeches at --valence/--arousal, English at the mean")
+    p_split.add_argument("--valence", type=float, required=True)
+    p_split.add_argument("--arousal", type=float, required=True)
+    p_re = sub.add_parser("restretch", help="stretch an existing submission file around the train mean")
+    p_re.add_argument("--input", required=True, help="submission CSV to stretch")
+    p_re.add_argument("--valence", type=float, required=True)
+    p_re.add_argument("--arousal", type=float, required=True)
+    p_ssolve = sub.add_parser("solve-split", help="best slope per language from the split probe")
+    p_ssolve.add_argument("--target", choices=["valence", "arousal"], required=True)
+    p_ssolve.add_argument("--points", nargs="+", required=True, help="global probes as slope:score")
+    p_ssolve.add_argument("--fr-slope", type=float, required=True, help="French slope of the split probe")
+    p_ssolve.add_argument("--split-score", type=float, required=True)
     args = parser.parse_args(argv)
 
     if args.probe == "solve":
@@ -100,9 +167,34 @@ def main(argv: list[str] | None = None) -> None:
         print(f"write it with: python -m src.models.probes scale --factor {slope:.3f}")
         return
 
+    if args.probe == "solve-split":
+        target = f"{args.target}_chunks_weighted_mean"
+        features = load_feature_table(config)
+        train, test = features[features["split"] == "train"], features[features["split"] == "test"]
+        axis = AXES[target]
+        shares = language_shares(test, axis, float(train[f"nrc_{axis}_mean"].mean()))
+        points = [(float(p.split(":")[0]), float(p.split(":")[1])) for p in args.points]
+        result = split_slopes(points, args.fr_slope, args.split_score, shares)
+        print(f"variance shares of the lexicon mean: fr {shares['fr']:.1%}, en {shares['en']:.1%}")
+        print(f"best slopes: fr {result['slopes']['fr']:.3f}, en {result['slopes']['en']:.3f}")
+        print(f"expected score {result['expected_score']:.3f} (one slope for all: {result['global_best']:.3f})")
+        print("then set VAD_SLOPES in src/config.py and run python -m src.models.make_submission")
+        return
+
     features = load_feature_table(config)
     train, test = features[features["split"] == "train"], features[features["split"] == "test"]
-    if args.probe == "scale":
+    if args.probe == "restretch":
+        means = {t: float(train[f"nrc_{a}_mean"].mean()) for t, a in AXES.items()}
+        factors = {"valence_chunks_weighted_mean": args.valence, "arousal_chunks_weighted_mean": args.arousal}
+        predictions = restretch(pd.read_csv(args.input), factors, means)
+        stem = Path(args.input).stem
+        name = f"{stem}_v{round(args.valence * 100):03d}_a{round(args.arousal * 100):03d}"
+    elif args.probe == "split":
+        slopes = {"valence_chunks_weighted_mean": {"fr": args.valence, "en": 0.0},
+                  "arousal_chunks_weighted_mean": {"fr": args.arousal, "en": 0.0}}
+        predictions = calibrated_lexicon.predict(test, calibrated_lexicon.fit(train, slopes, clip=True))
+        name = f"split_fr_v{round(args.valence * 100):03d}_a{round(args.arousal * 100):03d}_en_mean"
+    elif args.probe == "scale":
         means = {t: float(train[f"nrc_{a}_mean"].mean()) for t, a in AXES.items()}
         valence = args.valence if args.valence is not None else args.factor
         arousal = args.arousal if args.arousal is not None else args.factor

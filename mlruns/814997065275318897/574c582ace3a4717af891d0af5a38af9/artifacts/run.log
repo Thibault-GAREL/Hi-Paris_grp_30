@@ -1,0 +1,23 @@
+[13:44:03] === vad-lexicon_run-01 ===
+[13:44:03] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[13:44:11] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[13:44:11] git      : 30b54ca (main, modifie)
+[13:44:11] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\vad-lexicon_run-01\run.log
+[13:44:15] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run 574c582ace3a4717af891d0af5a38af9)
+[13:44:15] config   : slopes.valence_chunks_weighted_mean.fr=1.25, slopes.valence_chunks_weighted_mean.en=1.25, slopes.arousal_chunks_weighted_mean.fr=1.583, slopes.arousal_chunks_weighted_mean.en=1.583, clip=True, experiments=False
+[13:44:15]            detail complet dans config.json
+[13:44:15] --- 1. features ---
+[13:44:15] features : features.parquet already built, reused
+[13:44:20] rows     : 869,896 train, 372,812 test
+[13:44:20] --- 2. fit (train averages, no label) ---
+[13:44:20]   valence: mean 0.5599, slopes {'fr': 1.25, 'en': 1.25}
+[13:44:20]   arousal: mean 0.4610, slopes {'fr': 1.583, 'en': 1.583}
+[13:44:20] --- 3. predict and write ---
+[13:44:21]   submission.csv: 372,812 rows, valence std 0.0918, arousal std 0.0889
+[13:44:23]   submission_baseline.csv: 372,812 rows, valence std 0.0739, arousal std 0.0565
+[13:44:23] model    : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\models\vad-lexicon_run-01_date-2026-11-28\calibrated_lexicon.json
+[13:44:23] files    : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\results\vad-lexicon_run-01_date-2026-11-28
+[13:44:23] --- termine en 00:19 ---
+[13:44:23] final    : valence/mean 0.5599  valence/slope_fr 1.2500  valence/slope_en 1.2500  arousal/mean 0.4610  arousal/slope_fr 1.5830  arousal/slope_en 1.5830
+[13:44:23] modeles  : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\models\vad-lexicon_run-01_date-2026-11-28
+[13:44:23] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30)

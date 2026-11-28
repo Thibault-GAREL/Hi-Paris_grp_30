@@ -5,6 +5,8 @@
 # Predictions on the hidden test set: never public (another team could resubmit them)
 submission*.csv
 predictions*.csv
+cfinal*.csv
+c[0-9]*_*.csv
 
 # .gitignore template for a new AI/ML project of Thibault GAREL.
 # THIS FILE IS THE SINGLE SOURCE. Copy it as .gitignore at the project root, never retype

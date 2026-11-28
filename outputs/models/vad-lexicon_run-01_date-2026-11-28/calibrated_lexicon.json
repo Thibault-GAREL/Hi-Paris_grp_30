@@ -1,0 +1,20 @@
+{
+  "kind": "calibrated_lexicon",
+  "clip": true,
+  "targets": {
+    "valence_chunks_weighted_mean": {
+      "mean": 0.559926450252533,
+      "slopes": {
+        "fr": 1.25,
+        "en": 1.25
+      }
+    },
+    "arousal_chunks_weighted_mean": {
+      "mean": 0.46100810170173645,
+      "slopes": {
+        "fr": 1.583,
+        "en": 1.583
+      }
+    }
+  }
+}
