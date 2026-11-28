@@ -42,9 +42,13 @@
   const pct = (value, digits) => num(value * 100, digits == null ? 1 : digits) + pctSign();
   const signed = (value, digits) => (value >= 0 ? '+' : '−') + num(Math.abs(value), digits);
 
+  /* A ratio to the trend (2.4) is shown as a percent change (+140 %): easier to
+   * read for a non-technical audience. 1.0 gives 0 %, 0.87 gives −13 %. */
   function ratio(value) {
     if (value == null || !isFinite(value)) return t('new', 'nouveau');
-    return '×' + num(value, value >= 10 ? 0 : 1);
+    const change = Math.round((value - 1) * 100);
+    if (change === 0) return '0' + pctSign();
+    return (change > 0 ? '+' : '−') + num(Math.abs(change), 0) + pctSign();
   }
 
   function periodLabel(period) {
@@ -363,18 +367,21 @@
           details: [
             [t(`Speeches with the word, ${SUMMARY_YEAR}`, `Discours avec le mot, ${SUMMARY_YEAR}`), pct(r.observed, 2)],
             [t('Expected from the trend', 'Attendu selon la tendance'), pct(r.expected, 2)],
-            [t('Ratio, train split', 'Ratio, partie train'), ratio(r.ratio)],
+            [t('Against the trend, train split', 'Par rapport à la tendance, partie train'), ratio(r.ratio)],
             ['z', num(r.z, 1)],
-            [t('Ratio, test split', 'Ratio, partie test'), ratio(r.ratio_test)],
+            [t('Against the trend, test split', 'Par rapport à la tendance, partie test'), ratio(r.ratio_test)],
             [t('A priori LLM marker', 'Marqueur LLM a priori'), r.literature ? t('yes', 'oui') : t('no', 'non')],
           ],
         })),
         color: SOURCES[source].color,
         valueFormat: ratio,
+        tickFormat: ratio,
+        // Ratios whose percent change is a round number: 0 %, +100 %, +400 %...
+        ticks: [1, 2, 5, 11, 51, 101],
         ariaLabel: sourceLabel(source),
         emptyText: t(
-          `No word passes the test in ${SUMMARY_YEAR} (ratio ≥ 1.5, z ≥ 4, found again on the test split).`,
-          `Aucun mot ne passe le test en ${SUMMARY_YEAR} (ratio ≥ 1,5, z ≥ 4, retrouvé sur la partie test).`
+          `No word passes the test in ${SUMMARY_YEAR} (at least +50%, z ≥ 4, found again on the test split).`,
+          `Aucun mot ne passe le test en ${SUMMARY_YEAR} (au moins +50 %, z ≥ 4, retrouvé sur la partie test).`
         ),
       });
     });
@@ -402,7 +409,7 @@
       );
       const head = h('tr', {}, [
         t('Test', 'Test'), t('Parliament', 'Parlement'), t('Year', 'Année'),
-        t('Markers per M, observed', 'Marqueurs par M, observé'), t('expected', 'attendu'), 'ratio', 'z',
+        t('Markers per M, observed', 'Marqueurs par M, observé'), t('expected', 'attendu'), t('vs trend', 'vs tendance'), 'z',
         t('Speeches with a marker', 'Discours avec un marqueur'), t('expected', 'attendu'), t('gap', 'écart'),
       ].map((label, i) => h('th', { class: i >= 2 ? 'num' : '' }, label)));
       const body = DATA.marker_excess.filter((r) => shown.has(r.test)).map((r) => {

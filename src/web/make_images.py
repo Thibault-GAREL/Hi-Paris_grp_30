@@ -42,6 +42,9 @@ DUO_LIGHT = (232, 238, 246)
 # sky: boxes of background samples. Pixels close to one of their colours (Lab
 #      distance < sky_tol) start as background, sure or probable (sky_sure).
 # blue_bg: saturated blue pixels start as probable background (stonks chart).
+# poly: outline drawn around the subject, (x, y) points. Replaces rect when the
+#       background is busy (people behind): everything outside is background.
+# edge_smooth: blur radius used to round off a jagged cut (pixels).
 JOBS: dict[str, dict] = {
     "capitol": dict(src="Congrès américain.jpg", rect=(0.0, 0.08, 1.0, 1.0),
                     fg=[(0.2, 0.35, 0.55, 0.95), (0.36, 0.15, 0.41, 0.3), (0.0, 0.9, 0.88, 1.0)],
@@ -99,17 +102,23 @@ JOBS: dict[str, dict] = {
                       (0.15, 0.72, 0.6, 1.0), (0.55, 0.72, 0.75, 1.0)],
                   sky=[(0.0, 0.0, 0.15, 0.3), (0.85, 0.0, 1.0, 0.5), (0.3, 0.0, 0.6, 0.12), (0.0, 0.55, 0.06, 0.8)],
                   sky_tol=30, sky_sure=True, style="muted", width=700),
-    "xi": dict(src="Xi Jingping.jpg", rect=(0.06, 0.05, 0.98, 1.0),
-               fg=[(0.4, 0.15, 0.55, 0.4), (0.3, 0.55, 0.85, 0.9), (0.2, 0.55, 0.3, 0.8)], fg_core=1.0,
-               bg=[(0.0, 0.0, 0.16, 0.42), (0.85, 0.0, 1.0, 0.42), (0.0, 0.0, 1.0, 0.06),
-                   (0.0, 0.0, 0.33, 0.25), (0.65, 0.0, 1.0, 0.3)],
-               style="muted", width=600),
+    # Blurred people sit right behind him in dark suits, so a drawn outline does the
+    # rough work. The bottom is cut straight above the blurred table.
+    "xi": dict(src="Xi Jingping.jpg",
+               poly=[(0.48, 0.06), (0.56, 0.07), (0.63, 0.12), (0.65, 0.25), (0.64, 0.4), (0.7, 0.44),
+                     (0.77, 0.47), (0.82, 0.52), (0.85, 0.6), (0.87, 0.68), (0.9, 0.76), (0.94, 0.84),
+                     (0.96, 0.91), (0.06, 0.91), (0.08, 0.8), (0.11, 0.7), (0.14, 0.6), (0.16, 0.53),
+                     (0.19, 0.48), (0.26, 0.45), (0.34, 0.41), (0.33, 0.25), (0.35, 0.12), (0.42, 0.07)],
+               fg=[(0.4, 0.18, 0.58, 0.4), (0.3, 0.55, 0.8, 0.88), (0.2, 0.58, 0.3, 0.8), (0.36, 0.42, 0.62, 0.55)],
+               fg_core=1.0, keep_parts=1, edge_smooth=3.0, style="muted", width=600),
     "stonks": dict(src="image stonks.webp", rect=(0.0, 0.04, 0.53, 1.0),
                    fg=[(0.15, 0.08, 0.3, 0.33), (0.05, 0.45, 0.4, 0.95), (0.22, 0.44, 0.27, 0.58)],
                    bg=[(0.0, 0.0, 0.12, 0.37), (0.34, 0.0, 0.53, 0.42), (0.5, 0.42, 0.55, 1.0), (0.0, 0.85, 0.02, 1.0),
                        (0.12, 0.0, 0.15, 0.12)],
                    blue_bg=True, style="color", width=520),
     "chatgpt": dict(src="ChatGPT-Logo.svg.webp", method="alpha", style="color", width=400),
+    "claude": dict(src="claude-logo.png", method="alpha", style="color", width=400),
+    "qwen": dict(src="Qwen_logo.svg.webp", method="alpha", style="color", width=400),
     "deepseek": dict(src="Deepseek-logo-icon.svg.webp", method="blue", style="color", width=400),
 }
 
@@ -127,8 +136,12 @@ def grabcut_mask(bgr: np.ndarray, job: dict) -> np.ndarray:
     """Foreground probability mask (0 or 255) from GrabCut, guided by boxes."""
     h, w = bgr.shape[:2]
     mask = np.full((h, w), cv2.GC_BGD, np.uint8)
-    x0, y0, x1, y1 = box((h, w), job["rect"])
-    mask[y0:y1, x0:x1] = cv2.GC_PR_FGD
+    if job.get("poly"):
+        outline = np.array([[round(x * (w - 1)), round(y * (h - 1))] for x, y in job["poly"]], np.int32)
+        cv2.fillPoly(mask, [outline], cv2.GC_PR_FGD)
+    else:
+        x0, y0, x1, y1 = box((h, w), job["rect"])
+        mask[y0:y1, x0:x1] = cv2.GC_PR_FGD
     if job.get("sky"):
         lab = cv2.cvtColor(bgr, cv2.COLOR_BGR2LAB).astype(np.float32)
         refs = []
@@ -273,6 +286,10 @@ def make(name: str, job: dict) -> Path:
     else:
         rgb = np.array(src.convert("RGB"))
         mask = clean(grabcut_mask(cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR), job), job.get("keep_parts", 3))
+        if job.get("edge_smooth"):
+            # Blur then threshold again: the jagged edge of the cut becomes a smooth curve.
+            blurred = cv2.GaussianBlur(mask, (0, 0), job["edge_smooth"])
+            mask = np.where(blurred > 127, 255, 0).astype(np.uint8)
         alpha = cv2.GaussianBlur(mask, (0, 0), 0.7)
     rgb = FILTERS[job["style"]](rgb)
     out = OUT / f"{name}.webp"

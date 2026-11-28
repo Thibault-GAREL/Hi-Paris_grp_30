@@ -556,6 +556,35 @@ code {
   opacity: 0.6;
 }
 
+/* AI logos floating at the top right of the question slide. */
+.logo-cloud {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--topbar) + 3.5rem);
+  right: 7%;
+  width: 290px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.2rem 1.6rem;
+  pointer-events: none;
+}
+
+.logo-cloud img {
+  width: 100%;
+  height: auto;
+}
+
+.logo-cloud img:nth-child(1) { rotate: -8deg; }
+.logo-cloud img:nth-child(2) { rotate: 6deg; translate: 0 1.6rem; }
+.logo-cloud img:nth-child(3) { rotate: 5deg; }
+.logo-cloud img:nth-child(4) { rotate: -6deg; translate: 0 1.6rem; }
+
+@media (max-width: 1100px) {
+  .logo-cloud {
+    display: none;
+  }
+}
+
 .key-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -977,6 +1006,27 @@ a.source:hover {
   margin: 0.8rem 0 0;
 }
 
+.hypos {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  color: var(--text-2);
+  font-size: 0.92rem;
+}
+
+.hypos strong {
+  display: block;
+  color: var(--accent);
+}
+
+.words-note {
+  margin: -0.6rem 0 1.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .dip {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -1024,10 +1074,17 @@ a.source:hover {
   height: auto;
 }
 
-.race-logo {
+.race-logos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
   width: 13%;
+  margin-bottom: 0.6rem;
+}
+
+.race-logos img {
+  width: 100%;
   height: auto;
-  margin-bottom: 1.4rem;
 }
 
 .race-vs {

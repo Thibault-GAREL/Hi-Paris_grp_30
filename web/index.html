@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=5">
 </head>
 <body>
 
@@ -93,6 +93,12 @@
       <polyline points="0,470 100,480 200,455 300,470 420,430 540,445 660,400 780,410 900,350 1020,320 1200,200"/>
       <path class="arrow" d="M1040,210 L1130,120 M1130,120 L1078,124 M1130,120 L1126,172"/>
     </svg>
+    <div class="logo-cloud" aria-hidden="true">
+      <img class="reveal" style="--d:2" src="assets/img/chatgpt.webp" alt="">
+      <img class="reveal" style="--d:3" src="assets/img/claude.webp" alt="">
+      <img class="reveal" style="--d:4" src="assets/img/deepseek.webp" alt="">
+      <img class="reveal" style="--d:5" src="assets/img/qwen.webp" alt="">
+    </div>
     <div class="slide-inner">
       <p class="kicker reveal"><span lang="en">The question</span><span lang="fr">La question</span></p>
       <h2 class="reveal" style="--d:1"><span lang="en">Testing the “ChatGPT effect” on political rhetoric</span><span lang="fr">Tester « l'effet ChatGPT » sur la rhétorique politique</span></h2>
@@ -110,7 +116,7 @@
         </div>
         <div class="key-card highlight reveal" style="--d:5">
           <div class="key-value" data-stat="test|rate_ratio|real|us_congress|2024|ratio"></div>
-          <p><span lang="en">AI-typical words in the US Congress in 2024, against its pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA au Congrès américain en 2024, par rapport à sa tendance d'avant ChatGPT</span></p>
+          <p><span lang="en">AI-typical words in the US Congress in 2024, compared with its pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA au Congrès américain en 2024, par rapport à sa tendance d'avant ChatGPT</span></p>
           <span class="source"><span lang="en">Our study</span><span lang="fr">Notre étude</span></span>
         </div>
       </div>
@@ -125,25 +131,26 @@
       <div class="words">
         <div class="word reveal" style="--d:2">
           <span class="word-text">delves</span>
-          <span class="word-x">×28</span>
+          <span class="word-x"><span lang="en">+2,700%</span><span lang="fr">+2 700 %</span></span>
           <span class="word-where"><span lang="en">2024 biomedical abstracts</span><span lang="fr">résumés biomédicaux 2024</span> · Kobak 2025</span>
         </div>
         <div class="word reveal" style="--d:3">
           <span class="word-text">meticulous</span>
-          <span class="word-x"><span lang="en">×34.7</span><span lang="fr">×34,7</span></span>
+          <span class="word-x"><span lang="en">+3,370%</span><span lang="fr">+3 370 %</span></span>
           <span class="word-where"><span lang="en">AI peer reviews, ICLR 2024</span><span lang="fr">relectures d'articles IA, ICLR 2024</span> · Liang 2024</span>
         </div>
         <div class="word reveal" style="--d:4">
           <span class="word-text">underscores</span>
-          <span class="word-x"><span lang="en">×13.8</span><span lang="fr">×13,8</span></span>
+          <span class="word-x"><span lang="en">+1,280%</span><span lang="fr">+1 280 %</span></span>
           <span class="word-where"><span lang="en">2024 biomedical abstracts</span><span lang="fr">résumés biomédicaux 2024</span> · Kobak 2025</span>
         </div>
         <div class="word reveal" style="--d:5">
           <span class="word-text">intricate</span>
-          <span class="word-x"><span lang="en">×11.2</span><span lang="fr">×11,2</span></span>
+          <span class="word-x"><span lang="en">+1,020%</span><span lang="fr">+1 020 %</span></span>
           <span class="word-where"><span lang="en">AI peer reviews, ICLR 2024</span><span lang="fr">relectures d'articles IA, ICLR 2024</span> · Liang 2024</span>
         </div>
       </div>
+      <p class="words-note reveal" style="--d:6"><span lang="en">How much more often each word appears than expected without ChatGPT.</span><span lang="fr">De combien chaque mot apparaît plus souvent que prévu sans ChatGPT.</span></p>
       <div class="lit-facts reveal" style="--d:6">
         <p><strong>≥ <span lang="en">13.5%</span><span lang="fr">13,5 %</span></strong> <span lang="en">of 2024 biomedical abstracts were processed with an LLM</span><span lang="fr">des résumés biomédicaux de 2024 sont passés par un LLM</span> <a href="https://arxiv.org/abs/2406.07016" target="_blank" rel="noopener noreferrer">Kobak et al., 2025</a></p>
         <p><strong><span lang="en">up to 16.9%</span><span lang="fr">jusqu'à 16,9 %</span></strong> <span lang="en">of peer-review text substantially modified by an LLM</span><span lang="fr">du texte des relectures nettement modifié par un LLM</span> <a href="https://arxiv.org/abs/2403.07183" target="_blank" rel="noopener noreferrer">Liang et al., 2024</a></p>
@@ -182,7 +189,7 @@
         <p class="kicker reveal" style="--d:1"><span lang="en">Results · United States</span><span lang="fr">Résultats · États-Unis</span></p>
         <h2 class="reveal" style="--d:1"><span lang="en">US Congress</span><span lang="fr">Congrès américain</span></h2>
         <div class="big-number accent reveal" style="--d:2" data-stat="test|rate_ratio|real|us_congress|2024|ratio"></div>
-        <p class="big-label reveal" style="--d:2"><span lang="en">AI-typical words in 2024, against the pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA en 2024, par rapport à la tendance d'avant ChatGPT</span></p>
+        <p class="big-label reveal" style="--d:2"><span lang="en">AI-typical words in 2024, compared with the pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA en 2024, par rapport à la tendance d'avant ChatGPT</span></p>
         <p class="fact reveal" style="--d:3"><span lang="en">Lift-off one year after ChatGPT. Far beyond chance</span><span lang="fr">Décollage un an après ChatGPT. Bien au-delà du hasard</span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</p>
         <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
       </div>
@@ -277,18 +284,27 @@
             <span class="dip-values"><span data-stat="index|senat|2025-H1"></span> → <strong data-stat="index|senat|2026-H1"></strong></span>
             <span class="dip-when"><span lang="en">H1 2025 → H1 2026</span><span lang="fr">S1 2025 → S1 2026</span></span>
           </div>
-          <p><span lang="en">AI tells went public (the “delve” meme, AI detectors). Offices may now reread and rewrite.</span><span lang="fr">Les marqueurs de l'IA sont devenus publics (le mème « delve », les détecteurs). Les équipes relisent et réécrivent peut-être.</span></p>
+          <ul class="hypos">
+            <li><strong><span lang="en">Less AI?</span><span lang="fr">Moins d'IA ?</span></strong> <span lang="en">AI tells went public (the “delve” meme, AI detectors): offices reread and rewrite.</span><span lang="fr">Les marqueurs de l'IA sont devenus publics (le mème « delve », les détecteurs) : les équipes relisent et réécrivent.</span></li>
+            <li><strong><span lang="en">Or AI we can no longer see?</span><span lang="fr">Ou une IA devenue invisible ?</span></strong> <span lang="en">Models keep getting smarter and sound more human. They leave fewer marker words, so our count may simply miss them.</span><span lang="fr">Les modèles sont de plus en plus intelligents et écrivent plus humain. Ils laissent moins de mots marqueurs, et notre comptage peut tout simplement ne plus les voir.</span></li>
+          </ul>
         </article>
         <article class="why-card race reveal" style="--d:3">
           <h3><span lang="en">New models, new style</span><span lang="fr">Nouveaux modèles, nouveau style</span></h3>
           <div class="race-row" aria-hidden="true">
             <img class="race-person" src="assets/img/trump.webp" alt="">
-            <img class="race-logo" src="assets/img/chatgpt.webp" alt="">
+            <span class="race-logos">
+              <img src="assets/img/chatgpt.webp" alt="">
+              <img src="assets/img/claude.webp" alt="">
+            </span>
             <span class="race-vs">vs</span>
-            <img class="race-logo" src="assets/img/deepseek.webp" alt="">
+            <span class="race-logos">
+              <img src="assets/img/deepseek.webp" alt="">
+              <img src="assets/img/qwen.webp" alt="">
+            </span>
             <img class="race-person" src="assets/img/xi.webp" alt="">
           </div>
-          <p><span lang="en">Jan. 2025: China's DeepSeek-R1 joins the race. Newer models favour other words, so a 2023 word list may age. Only the Senate has data that late.</span><span lang="fr">Janv. 2025 : le chinois DeepSeek-R1 entre dans la course. Les nouveaux modèles privilégient d'autres mots, une liste de 2023 peut vieillir. Seul le Sénat a des données aussi récentes.</span></p>
+          <p><span lang="en">United States against China: ChatGPT and Claude face DeepSeek and Qwen. Each new generation writes differently, so a 2023 word list ages fast. Only the Senate has data after Jan. 2025.</span><span lang="fr">États-Unis contre Chine : ChatGPT et Claude face à DeepSeek et Qwen. Chaque génération écrit autrement, une liste de mots de 2023 vieillit vite. Seul le Sénat a des données après janv. 2025.</span></p>
         </article>
         <article class="why-card reveal" style="--d:4">
           <h3><span lang="en">Each country its own story</span><span lang="fr">À chaque pays son histoire</span></h3>
@@ -510,13 +526,13 @@
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
           <ul lang="fr">
             <li>L'indice reste autour de 100 jusqu'en 2023, puis monte à <span data-stat="index|us_congress|2023-H2"></span> au 2e semestre 2023 et à <span data-stat="index|us_congress|2024-H1"></span> au 1er semestre 2024.</li>
-            <li>Par année : 2023 donne <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> la tendance (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), 2024 donne <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
+            <li>Par rapport à la tendance : <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> en 2023 (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> en 2024 (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
             <li>La hausse arrive environ un an après ChatGPT. Cela colle avec une adoption progressive des outils, pas avec un modèle précis : les sorties de modèles sont des repères, on ne peut pas dire lequel a été utilisé.</li>
             <li>Nos données du Congrès s'arrêtent fin 2024. On ne peut donc pas encore voir de stabilisation.</li>
           </ul>
           <ul lang="en">
             <li>The index stays around 100 until 2023, then climbs to <span data-stat="index|us_congress|2023-H2"></span> in H2 2023 and <span data-stat="index|us_congress|2024-H1"></span> in H1 2024.</li>
-            <li>Per year: 2023 gives <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> the trend (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), 2024 gives <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
+            <li>Against the trend: <span data-stat="test|rate_ratio|real|us_congress|2023|ratio"></span> in 2023 (z = <span data-stat="test|rate_z|real|us_congress|2023|z"></span>), <span data-stat="test|rate_ratio|real|us_congress|2024|ratio"></span> in 2024 (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</li>
             <li>The rise comes about a year after ChatGPT. This fits a gradual adoption of the tools, not one specific model: the releases are landmarks, we cannot tell which model was used.</li>
             <li>Our Congress data stop at the end of 2024, so a plateau cannot be seen yet.</li>
           </ul>
@@ -556,13 +572,13 @@
             <li>Pour chaque mot coché, on compte toutes ses formes dans le texte mis en minuscules, puis on divise par le nombre de mots de l'année : occurrences par million de mots.</li>
             <li>Quand plusieurs mots sont cochés, la courbe additionne leurs occurrences. Avec tous les mots marqueurs cochés (« critical » exclu, c'est un contrôle), on obtient la tendance globale qui sert à l'indice, par an au lieu de par semestre.</li>
             <li>Avant de compter, on efface « critical race theory », « critical minerals », « critical infrastructure », « critical care » et « critical access ». Un débat politique ne doit pas passer pour un style.</li>
-            <li>Le tableau compare 2024 à la moyenne de 2016 à 2022. Il est trié par hausse en occurrences par million de mots, pour qu'un mot rare (quelques emplois par an) ne passe pas devant avec un gros ratio. C'est une lecture simple. Le test rigoureux, avec la tendance prolongée et le z-score, porte sur l'ensemble des mots (carte précédente).</li>
+            <li>Le tableau compare 2024 à la moyenne de 2016 à 2022. Il est trié par hausse en occurrences par million de mots, pour qu'un mot rare (quelques emplois par an) ne passe pas devant avec un gros pourcentage. C'est une lecture simple. Le test rigoureux, avec la tendance prolongée et le z-score, porte sur l'ensemble des mots (carte précédente).</li>
           </ol>
           <ol lang="en">
             <li>For every ticked word, we count all its forms in the lower-cased text, then divide by the number of words of the year: occurrences per million words.</li>
             <li>When several words are ticked, the chart adds up their occurrences. With every marker word ticked ("critical" left out, it is a control), you get the global trend behind the index, per year instead of per half-year.</li>
             <li>Before counting, we erase "critical race theory", "critical minerals", "critical infrastructure", "critical care" and "critical access". A policy debate must not pass for a style.</li>
-            <li>The table compares 2024 with the 2016 to 2022 average. It is sorted by the rise in occurrences per million words, so that a rare word (a few uses a year) does not lead with a large ratio. It is a simple reading. The rigorous test, with the extended trend and the z-score, covers the whole word set (previous card).</li>
+            <li>The table compares 2024 with the 2016 to 2022 average. It is sorted by the rise in occurrences per million words, so that a rare word (a few uses a year) does not lead with a large percentage. It is a simple reading. The rigorous test, with the extended trend and the z-score, covers the whole word set (previous card).</li>
           </ol>
 
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
@@ -592,8 +608,8 @@
     <!-- US excess words -->
     <div class="card" id="chart-us-excess">
       <h3><span lang="fr">Les mots qui montent le plus en 2024, sans liste a priori</span><span lang="en">The fastest rising words in 2024, with no list set in advance</span></h3>
-      <p class="card-sub" lang="fr">Part des discours qui contiennent le mot en 2024, divisée par ce que prévoit la tendance. En gras : mots de notre liste a priori. <span data-stat="excess|us_congress|count"></span> mots passent le test, <span data-stat="excess|us_congress|replication"></span> sont retrouvés sur la partie test.</p>
-      <p class="card-sub" lang="en">Share of speeches containing the word in 2024, divided by what the trend predicts. Bold: words of our a priori list. <span data-stat="excess|us_congress|count"></span> words pass the test, <span data-stat="excess|us_congress|replication"></span> are found again on the test split.</p>
+      <p class="card-sub" lang="fr">Part des discours qui contiennent le mot en 2024, comparée à ce que prévoit la tendance. En gras : mots de notre liste a priori. <span data-stat="excess|us_congress|count"></span> mots passent le test, <span data-stat="excess|us_congress|replication"></span> sont retrouvés sur la partie test.</p>
+      <p class="card-sub" lang="en">Share of speeches containing the word in 2024, compared with what the trend predicts. Bold: words of our a priori list. <span data-stat="excess|us_congress|count"></span> words pass the test, <span data-stat="excess|us_congress|replication"></span> are found again on the test split.</p>
       <div class="chart-box" data-source="us_congress"></div>
 
       <details class="explain">
@@ -605,14 +621,14 @@
           <ol lang="fr">
             <li>On prend tout le vocabulaire écrit en minuscules, mots de 3 lettres ou plus. Les mots qui commencent par une majuscule sont exclus d'office : aucun nom de personne ne peut entrer dans l'analyse.</li>
             <li>Pour chaque mot et chaque année, on calcule la part des discours qui le contiennent, sur la partie « train » des données seulement.</li>
-            <li>On prolonge la tendance de 2016 à 2022 jusqu'en 2024 et on garde les mots au moins 1,5 fois au-dessus, avec z ≥ 4 et au moins 30 discours.</li>
-            <li>On refait le calcul sur la partie « test », que la découverte n'a jamais vue. Un mot est retrouvé si son ratio y dépasse 1 avec z > 2. Seuls les mots retrouvés sont affichés.</li>
+            <li>On prolonge la tendance de 2016 à 2022 jusqu'en 2024 et on garde les mots au moins 50 % au-dessus, avec z ≥ 4 et au moins 30 discours.</li>
+            <li>On refait le calcul sur la partie « test », que la découverte n'a jamais vue. Un mot est retrouvé s'il y reste au-dessus de la tendance avec z > 2. Seuls les mots retrouvés sont affichés.</li>
           </ol>
           <ol lang="en">
             <li>We take the whole lower-case vocabulary, words of 3 letters or more. Words starting with a capital letter are left out by design: no person's name can enter the analysis.</li>
             <li>For every word and every year, we compute the share of speeches containing it, on the "train" split of the data only.</li>
-            <li>We extend the 2016 to 2022 trend to 2024 and keep the words at least 1.5 times above it, with z ≥ 4 and at least 30 speeches.</li>
-            <li>We redo the computation on the "test" split, never seen by the discovery. A word is found again if its ratio there is above 1 with z > 2. Only the words found again are shown.</li>
+            <li>We extend the 2016 to 2022 trend to 2024 and keep the words at least 50% above it, with z ≥ 4 and at least 30 speeches.</li>
+            <li>We redo the computation on the "test" split, never seen by the discovery. A word is found again if it stays above the trend there with z > 2. Only the words found again are shown.</li>
           </ol>
 
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
@@ -685,14 +701,14 @@
 
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
           <ul lang="fr">
-            <li>Assemblée nationale, 2024 : <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> la tendance (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), dans le bruit habituel.</li>
+            <li>Assemblée nationale, 2024 : <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> par rapport à la tendance (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), dans le bruit habituel.</li>
             <li>Sénat, 2025 : <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), puis 2026 : <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. Le Sénat oscille fortement d'un semestre à l'autre, déjà avant 2022.</li>
             <li>La Chambre des communes reste autour de 100 de 2012 à 2019 : c'est ce qu'on attend sans LLM.</li>
             <li>L'Italie oscille de <span data-stat="indexrange|italia"></span> sans aucun LLM. Ses discours sont courts et ne contiennent qu'environ 200 mots marqueurs par an, d'où un fort bruit. Son placebo de 2017 sort même significatif (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>) : un témoin utile pour rappeler qu'une bosse ne suffit pas.</li>
             <li>Une piste pour expliquer l'écart avec les États-Unis : les comptes rendus français transcrivent surtout de l'oral, alors que le Congrès publie aussi des textes écrits.</li>
           </ul>
           <ul lang="en">
-            <li>National Assembly, 2024: <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> the trend (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), within the usual noise.</li>
+            <li>National Assembly, 2024: <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> against the trend (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), within the usual noise.</li>
             <li>Senate, 2025: <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), then 2026: <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. The Senate swings widely from one half-year to the next, already before 2022.</li>
             <li>The House of Commons stays around 100 from 2012 to 2019: what we expect without LLMs.</li>
             <li>Italy swings from <span data-stat="indexrange|italia"></span> without any LLM. Its speeches are short and hold only about 200 marker words a year, hence a strong noise. Its 2017 placebo even comes out significant (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>): a useful control, a reminder that a bump is not enough.</li>
@@ -779,8 +795,8 @@
           <div class="cmds" data-show="excess-france"></div>
 
           <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
-          <p lang="fr">Exactement la même découverte qu'aux États-Unis, sur le vocabulaire français en minuscules (accents compris) : part des discours qui contiennent chaque mot, tendance de 2016 à 2022 prolongée jusqu'en 2024, seuils (ratio ≥ 1,5, z ≥ 4, au moins 30 discours), puis vérification sur la partie test.</p>
-          <p lang="en">Exactly the same discovery as for the United States, on the lower-case French vocabulary (accents included): share of speeches containing each word, 2016 to 2022 trend extended to 2024, thresholds (ratio ≥ 1.5, z ≥ 4, at least 30 speeches), then a check on the test split.</p>
+          <p lang="fr">Exactement la même découverte qu'aux États-Unis, sur le vocabulaire français en minuscules (accents compris) : part des discours qui contiennent chaque mot, tendance de 2016 à 2022 prolongée jusqu'en 2024, seuils (au moins +50 %, z ≥ 4, au moins 30 discours), puis vérification sur la partie test.</p>
+          <p lang="en">Exactly the same discovery as for the United States, on the lower-case French vocabulary (accents included): share of speeches containing each word, 2016 to 2022 trend extended to 2024, thresholds (at least +50%, z ≥ 4, at least 30 speeches), then a check on the test split.</p>
 
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
           <ul lang="fr">
@@ -875,28 +891,28 @@
           <ul lang="fr">
             <li><strong>Réel :</strong> tendance de 2016 à 2022 prolongée, chaque année après 2022 comparée à ce prolongement.</li>
             <li><strong>Placebo :</strong> le même calcul avec un faux point de rupture. Tendance de 2012 à 2016, test en 2017 et 2018, quand aucun LLM n'existait. Un bon test ne doit presque rien trouver : <span data-stat="placebo"></span> significatif, le Parlement italien en 2017 (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). Avec peu de mots marqueurs par an, l'Italie est le parlement le plus bruité.</li>
-            <li><strong>Sans copies :</strong> on masque les mots en majuscule et les chiffres, et on ne garde qu'un discours par texte identique dans l'année. Si un même hommage est collé cent fois avec des noms différents, il ne compte qu'une fois. Au Congrès, 2024 reste à <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
+            <li><strong>Sans copies :</strong> on masque les mots en majuscule et les chiffres, et on ne garde qu'un discours par texte identique dans l'année. Si un même hommage est collé cent fois avec des noms différents, il ne compte qu'une fois. Au Congrès, 2024 reste à <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> par rapport à la tendance (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
             <li><strong>Placebo sans copies :</strong> les deux contrôles à la fois.</li>
           </ul>
           <ul lang="en">
             <li><strong>Real:</strong> 2016 to 2022 trend extended, every year after 2022 compared with this extension.</li>
             <li><strong>Placebo:</strong> the same computation with a fake break. Trend from 2012 to 2016, test in 2017 and 2018, when no LLM existed. A sound test should find almost nothing: <span data-stat="placebo"></span> significant, the Italian Parliament in 2017 (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). With few marker words a year, Italy is the noisiest parliament.</li>
-            <li><strong>No copies:</strong> we mask capitalised words and digits, and keep one speech per identical text within the year. If the same tribute is pasted a hundred times with different names, it counts once. In the Congress, 2024 stays at <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
+            <li><strong>No copies:</strong> we mask capitalised words and digits, and keep one speech per identical text within the year. If the same tribute is pasted a hundred times with different names, it counts once. In the Congress, 2024 stays at <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> against the trend (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
             <li><strong>Placebo, no copies:</strong> both checks at once.</li>
           </ul>
 
           <h4><span lang="fr">3. Comment lire les colonnes</span><span lang="en">3. How to read the columns</span></h4>
           <ul lang="fr">
-            <li><strong>Marqueurs par M :</strong> occurrences des mots de la liste par million de mots, observées puis attendues selon la tendance. Le ratio est leur quotient.</li>
+            <li><strong>Marqueurs par M :</strong> occurrences des mots de la liste par million de mots, observées puis attendues selon la tendance. La colonne « vs tendance » donne l'écart en pourcentage (observé ÷ attendu − 1).</li>
             <li><strong>z :</strong> l'écart divisé par son incertitude (bruit de comptage de l'année plus bruit de la tendance). |z| ≥ 2 est significatif.</li>
             <li><strong>Discours avec un marqueur :</strong> part des discours qui contiennent au moins un mot de la liste. L'écart à l'attendu est une borne basse de la part des discours touchés par le style LLM (méthode de Kobak et al., 2025) : un discours retouché par une IA ne contient pas forcément un de nos mots.</li>
-            <li>Le fichier <code>marker_excess.csv</code> du run contient aussi la variante de Kobak et al. (colonne <code>rate_ratio_kobak</code>), qui prolonge seulement la dernière hausse. Elle donne la même conclusion.</li>
+            <li>Le fichier <code>marker_excess.csv</code> du run contient aussi la variante de Kobak et al. (colonne <code>rate_ratio_kobak</code>, un ratio : 2,4 veut dire +140 %), qui prolonge seulement la dernière hausse. Elle donne la même conclusion.</li>
           </ul>
           <ul lang="en">
-            <li><strong>Markers per M:</strong> occurrences of the list words per million words, observed then expected from the trend. The ratio is their quotient.</li>
+            <li><strong>Markers per M:</strong> occurrences of the list words per million words, observed then expected from the trend. The "vs trend" column gives the gap as a percentage (observed ÷ expected − 1).</li>
             <li><strong>z:</strong> the gap divided by its uncertainty (counting noise of the year plus noise of the trend). |z| ≥ 2 is significant.</li>
             <li><strong>Speeches with a marker:</strong> share of speeches containing at least one list word. The gap to the expected share is a lower bound on the share of speeches touched by the LLM style (method of Kobak et al., 2025): a speech edited with an AI does not always contain one of our words.</li>
-            <li>The run's <code>marker_excess.csv</code> file also holds the variant of Kobak et al. (column <code>rate_ratio_kobak</code>), which only extends the last rise. It leads to the same conclusion.</li>
+            <li>The run's <code>marker_excess.csv</code> file also holds the variant of Kobak et al. (column <code>rate_ratio_kobak</code>, a ratio: 2.4 means +140%), which only extends the last rise. It leads to the same conclusion.</li>
           </ul>
 
           <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
@@ -935,6 +951,7 @@
         <li><strong>Oral contre écrit :</strong> les comptes rendus français transcrivent surtout de l'oral, le Congrès publie aussi de l'écrit. La différence entre pays peut venir de là plutôt que de l'usage des LLM.</li>
         <li><strong>Borne basse :</strong> un discours retouché par une IA ne contient pas forcément un de nos mots. Les vraies proportions sont sans doute plus hautes.</li>
         <li><strong>Pas d'attribution :</strong> on ne peut pas dire quel modèle a été utilisé, ni par qui. Et on ne le cherche pas.</li>
+        <li><strong>Une détection qui s'use :</strong> les modèles deviennent de plus en plus intelligents et écrivent de plus en plus humain. Une liste de mots fixée en 2023 peut ne plus voir l'IA des générations suivantes, donc une baisse récente ne prouve pas un recul de l'IA.</li>
         <li><strong>Échantillon :</strong> nos fichiers contiennent un échantillon des discours (environ 5 000 à 6 000 par an pour le Congrès), pas les comptes rendus complets.</li>
         <li><strong>Petits comptages :</strong> les discours italiens sont courts (environ 60 mots en moyenne), d'où peu de mots marqueurs et un indice très bruité.</li>
       </ul>
@@ -943,6 +960,7 @@
         <li><strong>Spoken against written:</strong> French records mostly transcribe speech, the Congress also publishes written text. The gap between countries may come from there rather than from LLM use.</li>
         <li><strong>Lower bound:</strong> a speech edited with an AI does not always contain one of our words. The true shares are probably higher.</li>
         <li><strong>No attribution:</strong> we cannot tell which model was used, nor by whom. And we do not try.</li>
+        <li><strong>Detection that wears off:</strong> models keep getting smarter and write more and more like humans. A word list fixed in 2023 may not see the AI of later generations, so a recent dip does not prove that AI use went down.</li>
         <li><strong>Sample:</strong> our files hold a sample of the speeches (about 5,000 to 6,000 per year for the Congress), not the full records.</li>
         <li><strong>Small counts:</strong> Italian speeches are short (about 60 words on average), hence few marker words and a very noisy index.</li>
       </ul>
@@ -1023,9 +1041,9 @@
   <a class="deep-link" href="#appendix" data-open-appendix>🔬 <span lang="en">Every number, test and command</span><span lang="fr">Tous les chiffres, tests et commandes</span> <span aria-hidden="true">↓</span></a>
 </dialog>
 
-<script src="data/llm_vocab.js?v=3"></script>
-<script src="assets/charts.js?v=3"></script>
-<script src="assets/app.js?v=3"></script>
-<script src="assets/story.js?v=3"></script>
+<script src="data/llm_vocab.js?v=5"></script>
+<script src="assets/charts.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
+<script src="assets/story.js?v=5"></script>
 </body>
 </html>

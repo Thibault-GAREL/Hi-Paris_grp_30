@@ -308,7 +308,8 @@
    * Horizontal bars on a log scale (ratios), reference line at 1.
    *   rows        [{ label, value, bold, details: [[name, value], ...] }]
    *   color       CSS colour of the bars
-   *   valueFormat(value)
+   *   valueFormat(value), tickFormat(value) (default "×value")
+   *   ticks       tick values, to replace the default 1, 2, 5, 10...
    */
   function bars(container, opts) {
     container.innerHTML = '';
@@ -330,14 +331,15 @@
     const svg = svgEl('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': opts.ariaLabel || '' }, container);
     const plotBottom = height - margin.bottom;
     const grid = svgEl('g', { class: 'grid' }, svg);
-    const ticks = [];
+    let ticks = [];
     for (let p = 0; p <= maxPow; p++) {
       ticks.push(Math.pow(10, p));
       if (maxPow <= 2 && p < maxPow) ticks.push(2 * Math.pow(10, p), 5 * Math.pow(10, p));
     }
+    if (opts.ticks) ticks = opts.ticks.filter((v) => v <= top);
     for (const t of ticks.sort((a, b) => a - b)) {
       svgEl('line', { x1: x(t), x2: x(t), y1: margin.top, y2: plotBottom }, grid);
-      text(svg, x(t), plotBottom + 18, '×' + t, 'tick', { 'text-anchor': 'middle' });
+      text(svg, x(t), plotBottom + 18, opts.tickFormat ? opts.tickFormat(t) : '×' + t, 'tick', { 'text-anchor': 'middle' });
     }
     svgEl('line', { x1: margin.left, x2: margin.left, y1: margin.top, y2: plotBottom, class: 'axis-line' }, svg);
 
