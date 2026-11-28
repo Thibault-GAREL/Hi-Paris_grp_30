@@ -3,20 +3,21 @@
   The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center
   Copyright (C) 2026 Hi!ckathon #7, Group 30. LGPL-3.0-or-later, see LICENSE.
 -->
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Les parlements parlent-ils comme ChatGPT ? · Hi!ckathon #7, groupe 30</title>
-  <meta name="description" content="Le vocabulaire typique des LLM dans 573 644 discours parlementaires (Congrès américain, Assemblée nationale, Sénat, Chambre des communes), 2012 à 2026.">
-  <!-- Theme and language before the first paint, so the page never flashes. -->
+  <title>Do parliaments talk like ChatGPT? · Hi!ckathon #7, group 30</title>
+  <meta name="description" content="Typical LLM vocabulary in 573,644 parliamentary speeches (US Congress, French National Assembly and Senate, UK House of Commons), 2012 to 2026.">
+  <!-- Theme and language before the first paint, so the page never flashes.
+       English by default, French once a visitor has chosen it. -->
   <script>
     (function () {
       try {
         var s = localStorage.getItem('darkMode');
         var dark = s === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : s === 'true';
         if (dark) document.documentElement.classList.add('dark');
-        if (localStorage.getItem('hickathon30-lang') === 'en') document.documentElement.lang = 'en';
+        if (localStorage.getItem('hickathon30-lang') === 'fr') document.documentElement.lang = 'fr';
       } catch (e) {}
     })();
   </script>

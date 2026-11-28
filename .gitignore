@@ -77,4 +77,6 @@ paper/.tmp/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+# Run journals are versioned (outputs/logs and the MLflow artifact copy)
 !outputs/logs/**/*.log
+!mlruns/**/*.log
