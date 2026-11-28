@@ -7,6 +7,9 @@ submission*.csv
 predictions*.csv
 cfinal*.csv
 c[0-9]*_*.csv
+y_test*.csv
+# Teammates drop their prediction files here under any name: none of them is versioned
+/outputs/results/*.csv
 
 # .gitignore template for a new AI/ML project of Thibault GAREL.
 # THIS FILE IS THE SINGLE SOURCE. Copy it as .gitignore at the project root, never retype

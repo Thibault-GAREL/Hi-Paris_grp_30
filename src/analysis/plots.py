@@ -25,12 +25,14 @@ SOURCE_LABELS = {
     "assemblee": "Assemblée nationale",
     "senat": "Sénat",
     "uk_commons": "UK Commons",
+    "italia": "Italian Parliament",
 }
 SOURCE_COLORS = {
     "us_congress": "#257de0",
     "assemblee": "#f47230",
     "senat": "#00b894",
     "uk_commons": "#f2a600",
+    "italia": "#9b59b6",
 }
 TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"

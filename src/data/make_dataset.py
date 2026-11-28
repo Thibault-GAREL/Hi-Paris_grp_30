@@ -64,6 +64,51 @@ def build_text_corpus(
     return out_path
 
 
+ITALY_SOURCE = "italia"
+
+
+def build_italy_corpus(
+    cfg: Config = default_config,
+    force: bool = False,
+    log: Callable[[str], None] = print,
+) -> Path | None:
+    """Read the Italian Parliament CSV (date and text only) into its own parquet.
+
+    The file was delivered apart from train and test: it has no id, no source and no
+    target. It gets the source "italia", an id "it_<row>" and the split "italia", so
+    it never mixes with the train/test split used by the discovery. Kept in a
+    separate parquet, so the corpus of the other studies is left unchanged.
+
+    Returns:
+        Path of the parquet, or None when the raw file is missing.
+    """
+    out_path = cfg.PROCESSED_DIR / cfg.ITALY_CORPUS_FILE
+    if out_path.exists() and not force:
+        log(f"italy    : {out_path.name} already built, reused")
+        return out_path
+    raw = cfg.RAW_DIR / cfg.ITALY_FILE
+    if not raw.is_file():
+        log(f"italy    : {raw.name} not found, Italian Parliament skipped")
+        return None
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    frames = []
+    reader = pd.read_csv(raw, usecols=["date", "clean_text"], dtype=str, chunksize=cfg.CSV_CHUNKSIZE)
+    for i, chunk in enumerate(reader, start=1):
+        frames.append(chunk)
+        log(f"italy    : {raw.name} chunk {i} read ({len(chunk):,} speeches)")
+    corpus = pd.concat(frames, ignore_index=True)
+    corpus.insert(0, "id", "it_" + corpus.index.astype(str))
+    corpus["source"] = ITALY_SOURCE
+    corpus["date"] = pd.to_datetime(corpus["date"], errors="coerce")
+    corpus["clean_text"] = corpus["clean_text"].fillna("")
+    corpus["split"] = ITALY_SOURCE
+    corpus = corpus[TEXT_COLUMNS + ["split"]]
+    corpus.to_parquet(out_path, index=False)
+    log(f"italy    : {len(corpus):,} speeches saved to {out_path}")
+    return out_path
+
+
 def read_feature_csv(path: Path, chunksize: int | None = None, log: Callable[[str], None] = print) -> pd.DataFrame:
     """Read one organizers' CSV without the speech text, numbers as float32.
 
@@ -132,7 +177,8 @@ def load_text_corpus(
 
     Args:
         cfg: project configuration.
-        sources: parliaments to keep, all of them when None.
+        sources: parliaments to keep, all of them when None. The Italian
+            Parliament ("italia") is only loaded when it is named here.
         min_year: first year to keep, all years when None.
 
     Returns:
@@ -140,6 +186,13 @@ def load_text_corpus(
         where `half` is 1 for January to June and 2 for July to December.
     """
     corpus = pd.read_parquet(cfg.PROCESSED_DIR / cfg.CORPUS_FILE)
+    italy_path = cfg.PROCESSED_DIR / cfg.ITALY_CORPUS_FILE
+    if sources is not None and ITALY_SOURCE in list(sources) and italy_path.is_file():
+        italy = pd.read_parquet(italy_path)
+        corpus = pd.concat(
+            [corpus.astype({"source": str, "split": str}), italy.astype({"source": str, "split": str})],
+            ignore_index=True,
+        )
     corpus = corpus.dropna(subset=["date"])
     if sources is not None:
         corpus = corpus[corpus["source"].isin(list(sources))]

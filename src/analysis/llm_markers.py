@@ -12,6 +12,9 @@ French list: our own translation of the same style words. No published French li
 exists, so it is a hypothesis. The data-driven discovery in `llm_vocabulary.py`
 checks which of these words really rise, and which other words do.
 
+Italian list: the French list translated word for word, used only as a
+pre-ChatGPT control (the Italian data stop in September 2022).
+
 Each marker is a regular expression applied to lower-cased text, so one entry covers
 the inflected forms of a word.
 """
@@ -72,11 +75,38 @@ FR_MARKERS: dict[str, str] = {
     "approfondi": r"\bapprofondi(?:r|e|es|s)?\b",
 }
 
+# Italian list: our translation of the French list, word for word, so the two
+# hypotheses stay parallel. The Italian Parliament data stop in September 2022,
+# before ChatGPT, so this list only serves the pre-ChatGPT control: its index must
+# stay flat. Very common words ("fondamentale", "sottolineare", "rafforzare") are
+# left out, as in French, because they would drown the style signal.
+IT_MARKERS: dict[str, str] = {
+    "cruciale": r"\bcrucial[ei]\b",
+    "di primaria importanza": r"\bdi primaria importanza\b",
+    "imprescindibile": r"\bimprescindibil[ei]\b",
+    "incrollabile": r"\b(?:incrollabil[ei]|indefettibil[ei])\b",
+    "innegabile": r"\binnegabil(?:e|i|mente)\b",
+    "minuzioso": r"\bminuzios(?:o|a|i|e|amente)\b",
+    "meticoloso": r"\bmeticolos(?:o|a|i|e|amente)\b",
+    "testimonia": r"\btestimonia(?:no)?\b",
+    "navigare": r"\bnavig(?:are|a|ano|hiamo)\b",
+    "panorama": r"\bpanoram[ai]\b",
+    "robusto": r"\brobust[oaie]\b",
+    "olistico": r"\bolistic(?:o|a|i|he)\b",
+    "trasformativo": r"\btrasformativ[oaie]\b",
+    "sfumato": r"\bsfumat[oaie]\b",
+    "pilastro": r"\bpilastr[oi]\b",
+    "fare leva": r"\b(?:fare|far|fa|fanno|faccia|facciamo|facendo) leva\b",
+    "mosaico": r"\bmosaic(?:o|i)\b",
+    "approfondire": r"\bapprofondi(?:re|to|ta|ti|te)\b",
+}
+
 # Shown on the figures for comparison, never counted in the marker index.
 # "critical" was our first intuition, but it rises steadily since 2012 and is
 # driven by policy topics (see EN_CONFOUNDS).
 EN_CONTROLS: dict[str, str] = {"critical": r"\bcritical(?:ly)?\b"}
 FR_CONTROLS: dict[str, str] = {}
+IT_CONTROLS: dict[str, str] = {}
 
 # Topic phrases removed from the text before counting, so that a policy debate
 # ("critical race theory", "critical minerals") is not mistaken for a style change.
@@ -84,17 +114,20 @@ EN_CONFOUNDS: list[str] = [
     r"\bcritical (?:race|minerals?|infrastructure|care|access)\b",
 ]
 FR_CONFOUNDS: list[str] = []
+IT_CONFOUNDS: list[str] = []
 
 LANGUAGE_OF_SOURCE: dict[str, str] = {
     "us_congress": "en",
     "uk_commons": "en",
     "assemblee": "fr",
     "senat": "fr",
+    "italia": "it",
 }
 
 _LISTS = {
     "en": (EN_MARKERS, EN_CONTROLS, EN_CONFOUNDS),
     "fr": (FR_MARKERS, FR_CONTROLS, FR_CONFOUNDS),
+    "it": (IT_MARKERS, IT_CONTROLS, IT_CONFOUNDS),
 }
 
 

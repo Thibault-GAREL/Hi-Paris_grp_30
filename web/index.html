@@ -7,66 +7,362 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Do parliaments talk like ChatGPT? · Hi!ckathon #7, group 30</title>
-  <meta name="description" content="Typical LLM vocabulary in 573,644 parliamentary speeches (US Congress, French National Assembly and Senate, UK House of Commons), 2012 to 2026.">
-  <!-- Theme and language before the first paint, so the page never flashes.
-       English by default, French once a visitor has chosen it. -->
+  <title>Are our parliaments starting to sound like ChatGPT? · Team Stonks · Hi!ckathon #7</title>
+  <meta name="description" content="AI-typical vocabulary in 863,520 parliamentary speeches (US Congress, French National Assembly and Senate, UK House of Commons, Italian Parliament), 2012 to 2026. Team Stonks, Hi!ckathon #7, group 30.">
+  <!-- Language before the first paint, so the page never flashes. English by
+       default, French once a visitor has chosen it. The "js" class lets the
+       slides start hidden only when the script can reveal them. -->
   <script>
     (function () {
+      document.documentElement.classList.add('js');
       try {
-        var s = localStorage.getItem('darkMode');
-        var dark = s === null ? window.matchMedia('(prefers-color-scheme: dark)').matches : s === 'true';
-        if (dark) document.documentElement.classList.add('dark');
         if (localStorage.getItem('hickathon30-lang') === 'fr') document.documentElement.lang = 'fr';
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-inner">
-    <div class="brand">Hi!ckathon #7 · <span lang="fr">Groupe 30</span><span lang="en">Group 30</span></div>
-    <nav class="site-nav">
-      <a href="#top">🏠 <span lang="fr">Accueil</span><span lang="en">Home</span></a>
-      <a href="#overview">📈 <span lang="fr">Vue d'ensemble</span><span lang="en">Overview</span></a>
-      <a href="#us">🗽 <span lang="fr">États-Unis</span><span lang="en">United States</span></a>
-      <a href="#europe">🏛️ Europe</a>
-      <a href="#controls">🧪 <span lang="fr">Contrôles</span><span lang="en">Checks</span></a>
-      <a href="#method">🧭 <span lang="fr">Méthode</span><span lang="en">Method</span></a>
-      <a href="#team">👥 <span lang="fr">Équipe</span><span lang="en">Team</span></a>
-    </nav>
-    <div class="toggles">
-      <button id="lang-toggle" class="icon-btn lang" type="button">
-        <span aria-hidden="true"><span lang="fr">EN</span><span lang="en">FR</span></span>
-        <span class="sr-only"><span lang="fr">Passer en anglais</span><span lang="en">Switch to French</span></span>
-      </button>
-      <button id="theme-toggle" class="icon-btn" type="button">
-        <span class="moon" aria-hidden="true">🌙</span><span class="sun" aria-hidden="true">☀️</span>
-        <span class="sr-only"><span lang="fr">Basculer le mode sombre</span><span lang="en">Toggle dark mode</span></span>
-      </button>
-    </div>
+<header class="topbar">
+  <a class="brand" href="#s-hero">
+    <img src="assets/img/logo_hi_paris.webp" alt="Hi! PARIS" width="62" height="43">
+    <span class="brand-text">Hi!ckathon #7 · Team Stonks</span>
+  </a>
+  <div class="toggles">
+    <button class="ghost-btn" type="button" data-open-method>
+      <span aria-hidden="true">ⓘ</span>
+      <span class="hide-sm"><span lang="en">Methodology</span><span lang="fr">Méthodologie</span></span>
+    </button>
+    <button id="lang-toggle" class="ghost-btn lang" type="button">
+      <span aria-hidden="true"><span lang="fr">EN</span><span lang="en">FR</span></span>
+      <span class="sr-only"><span lang="fr">Passer en anglais</span><span lang="en">Switch to French</span></span>
+    </button>
   </div>
 </header>
 
-<main id="top">
+<nav class="dots" aria-label="Slides">
+  <a href="#s-hero"><span lang="en">Opening</span><span lang="fr">Ouverture</span></a>
+  <a href="#s-question"><span lang="en">The question</span><span lang="fr">La question</span></a>
+  <a href="#s-method"><span lang="en">Method</span><span lang="fr">Méthode</span></a>
+  <a href="#s-data"><span lang="en">The data</span><span lang="fr">Les données</span></a>
+  <a href="#s-us"><span lang="en">United States</span><span lang="fr">États-Unis</span></a>
+  <a href="#s-fr">France</a>
+  <a href="#s-uk"><span lang="en">United Kingdom</span><span lang="fr">Royaume-Uni</span></a>
+  <a href="#s-it"><span lang="en">Italy</span><span lang="fr">Italie</span></a>
+  <a href="#s-why"><span lang="en">Interpretation</span><span lang="fr">Interprétation</span></a>
+  <a href="#s-team"><span lang="en">Team</span><span lang="fr">Équipe</span></a>
+  <a href="#appendix"><span lang="en">Deep dive</span><span lang="fr">Pour aller plus loin</span></a>
+</nav>
 
-  <!-- ========================================================== HERO -->
-  <section class="hero">
-    <span class="kicker">Hi!ckathon #7 · <span lang="fr">IA et démocratie</span><span lang="en">AI and democracy</span></span>
-    <h1><span lang="fr">Les parlements parlent-ils comme ChatGPT ?</span><span lang="en">Do parliaments talk like ChatGPT?</span></h1>
+<main>
+<div class="story">
+
+  <!-- ============================================================ 1. HERO -->
+  <section class="slide hero" id="s-hero">
+    <div class="hero-half hero-tradition">
+      <img class="hero-photo" src="assets/img/hero_chamber.webp" alt="The French National Assembly, in black and white">
+      <span class="hero-tag"><span lang="en">The tradition</span><span lang="fr">La tradition</span></span>
+    </div>
+    <div class="hero-half hero-algorithm">
+      <span class="hero-tag"><span lang="en">The algorithm</span><span lang="fr">L'algorithme</span></span>
+      <div class="prompt-ui" aria-hidden="true">
+        <img class="prompt-logo" src="assets/img/chatgpt.webp" alt="" width="64" height="64">
+        <div class="bubble user"><span lang="en">Write my speech for tomorrow's session.</span><span lang="fr">Écris mon discours pour la séance de demain.</span></div>
+        <div class="bubble bot"><span class="typed"
+          data-en="Mr. Speaker, it is crucial to delve into this pivotal moment, a testament to our unwavering commitment to the people we serve…"
+          data-fr="Monsieur le Président, il est crucial d'approfondir ce moment charnière, qui témoigne de notre engagement indéfectible envers nos concitoyens…"></span><span class="cursor"></span></div>
+        <div class="prompt-bar"><span lang="en">Message ChatGPT</span><span lang="fr">Envoyer un message à ChatGPT</span><span class="send">↑</span></div>
+      </div>
+    </div>
+    <div class="hero-title">
+      <p class="kicker reveal">Hi!ckathon #7 · <span lang="en">AI &amp; Democracy</span><span lang="fr">IA &amp; démocratie</span></p>
+      <h1 class="reveal" style="--d:1"><span lang="en">Are our parliaments starting to sound like <em>ChatGPT</em>?</span><span lang="fr">Nos parlements commencent-ils à parler comme <em>ChatGPT</em> ?</span></h1>
+      <a class="scroll-hint reveal" style="--d:2" href="#s-question"><span lang="en">Scroll</span><span lang="fr">Défiler</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2. QUESTION -->
+  <section class="slide" id="s-question">
+    <svg class="stonks-bg" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+      <polyline points="0,520 120,500 220,510 320,470 420,480 520,430 600,440 700,380 800,390 900,300 1000,250 1100,160 1200,90"/>
+      <polyline points="0,560 150,545 260,550 380,520 500,530 620,500 760,505 880,450 980,430 1080,360 1200,300"/>
+      <polyline points="0,470 100,480 200,455 300,470 420,430 540,445 660,400 780,410 900,350 1020,320 1200,200"/>
+      <path class="arrow" d="M1040,210 L1130,120 M1130,120 L1078,124 M1130,120 L1126,172"/>
+    </svg>
+    <div class="slide-inner">
+      <p class="kicker reveal"><span lang="en">The question</span><span lang="fr">La question</span></p>
+      <h2 class="reveal" style="--d:1"><span lang="en">Testing the “ChatGPT effect” on political rhetoric</span><span lang="fr">Tester « l'effet ChatGPT » sur la rhétorique politique</span></h2>
+      <p class="lede reveal" style="--d:2"><span lang="en">Did ChatGPT's rollout come with a surge of AI-typical words in parliamentary speeches?</span><span lang="fr">L'arrivée de ChatGPT s'accompagne-t-elle d'une poussée des mots typiques de l'IA dans les discours parlementaires ?</span></p>
+      <div class="key-cards">
+        <div class="key-card reveal" style="--d:3">
+          <div class="key-value">100 M</div>
+          <p><span lang="en">users two months after launch, the fastest-growing consumer app on record</span><span lang="fr">d'utilisateurs deux mois après le lancement, l'application grand public la plus rapide jamais vue</span></p>
+          <a class="source" href="https://business.inquirer.net/384799/chatgpt-sets-record-for-fastest-growing-user-base-analyst-note" target="_blank" rel="noopener noreferrer">UBS, <span lang="en">via Reuters, Feb. 2023</span><span lang="fr">via Reuters, févr. 2023</span></a>
+        </div>
+        <div class="key-card reveal" style="--d:4">
+          <div class="key-value"><span lang="en">Jan. 2023</span><span lang="fr">Janv. 2023</span></div>
+          <p><span lang="en">first speech written by ChatGPT read on the floor of the US House</span><span lang="fr">premier discours écrit par ChatGPT lu à la Chambre des représentants américaine</span></p>
+          <a class="source" href="https://www.boston.com/news/politics/2023/01/26/mass-congressman-reads-ai-generated-speech-on-house-floor/" target="_blank" rel="noopener noreferrer">Boston.com, <span lang="en">26 Jan. 2023</span><span lang="fr">26 janv. 2023</span></a>
+        </div>
+        <div class="key-card highlight reveal" style="--d:5">
+          <div class="key-value" data-stat="test|rate_ratio|real|us_congress|2024|ratio"></div>
+          <p><span lang="en">AI-typical words in the US Congress in 2024, against its pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA au Congrès américain en 2024, par rapport à sa tendance d'avant ChatGPT</span></p>
+          <span class="source"><span lang="en">Our study</span><span lang="fr">Notre étude</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3. METHOD -->
+  <section class="slide" id="s-method">
+    <div class="slide-inner">
+      <p class="kicker reveal"><span lang="en">Method &amp; literature</span><span lang="fr">Méthode &amp; littérature</span></p>
+      <h2 class="reveal" style="--d:1"><span lang="en">ChatGPT has favourite words. We count them.</span><span lang="fr">ChatGPT a ses mots favoris. Nous les comptons.</span></h2>
+      <div class="words">
+        <div class="word reveal" style="--d:2">
+          <span class="word-text">delves</span>
+          <span class="word-x">×28</span>
+          <span class="word-where"><span lang="en">2024 biomedical abstracts</span><span lang="fr">résumés biomédicaux 2024</span> · Kobak 2025</span>
+        </div>
+        <div class="word reveal" style="--d:3">
+          <span class="word-text">meticulous</span>
+          <span class="word-x"><span lang="en">×34.7</span><span lang="fr">×34,7</span></span>
+          <span class="word-where"><span lang="en">AI peer reviews, ICLR 2024</span><span lang="fr">relectures d'articles IA, ICLR 2024</span> · Liang 2024</span>
+        </div>
+        <div class="word reveal" style="--d:4">
+          <span class="word-text">underscores</span>
+          <span class="word-x"><span lang="en">×13.8</span><span lang="fr">×13,8</span></span>
+          <span class="word-where"><span lang="en">2024 biomedical abstracts</span><span lang="fr">résumés biomédicaux 2024</span> · Kobak 2025</span>
+        </div>
+        <div class="word reveal" style="--d:5">
+          <span class="word-text">intricate</span>
+          <span class="word-x"><span lang="en">×11.2</span><span lang="fr">×11,2</span></span>
+          <span class="word-where"><span lang="en">AI peer reviews, ICLR 2024</span><span lang="fr">relectures d'articles IA, ICLR 2024</span> · Liang 2024</span>
+        </div>
+      </div>
+      <div class="lit-facts reveal" style="--d:6">
+        <p><strong>≥ <span lang="en">13.5%</span><span lang="fr">13,5 %</span></strong> <span lang="en">of 2024 biomedical abstracts were processed with an LLM</span><span lang="fr">des résumés biomédicaux de 2024 sont passés par un LLM</span> <a href="https://arxiv.org/abs/2406.07016" target="_blank" rel="noopener noreferrer">Kobak et al., 2025</a></p>
+        <p><strong><span lang="en">up to 16.9%</span><span lang="fr">jusqu'à 16,9 %</span></strong> <span lang="en">of peer-review text substantially modified by an LLM</span><span lang="fr">du texte des relectures nettement modifié par un LLM</span> <a href="https://arxiv.org/abs/2403.07183" target="_blank" rel="noopener noreferrer">Liang et al., 2024</a></p>
+        <p class="muted"><span lang="en">Both studies measure science writing. We apply their before/after logic to parliaments.</span><span lang="fr">Ces deux études portent sur l'écrit scientifique. Nous appliquons leur logique avant/après aux parlements.</span></p>
+      </div>
+      <ol class="steps reveal" style="--d:7">
+        <li><strong><span lang="en">A fixed list</span><span lang="fr">Une liste fixée</span></strong><span lang="en">28 English words, 18 French, 18 Italian</span><span lang="fr">28 mots anglais, 18 français, 18 italiens</span></li>
+        <li><strong><span lang="en">Counted</span><span lang="fr">Comptés</span></strong><span lang="en">per million words, every half-year</span><span lang="fr">par million de mots, chaque semestre</span></li>
+        <li><strong><span lang="en">Compared</span><span lang="fr">Comparés</span></strong><span lang="en">with the pre-ChatGPT trend (100 = 2016–2022)</span><span lang="fr">à la tendance d'avant ChatGPT (100 = 2016–2022)</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4. DATA -->
+  <section class="slide" id="s-data">
+    <img class="backdrop right" src="assets/img/eu_parliament.webp" alt="" aria-hidden="true">
+    <div class="slide-inner">
+      <p class="kicker reveal"><span lang="en">The data</span><span lang="fr">Les données</span></p>
+      <h2 class="reveal" style="--d:1"><span lang="en">5 chambers, 4 countries, 2012 → 2026</span><span lang="fr">5 chambres, 4 pays, 2012 → 2026</span></h2>
+      <div class="data-head reveal" style="--d:2">
+        <img class="data-flag" src="assets/img/flag_eu.webp" alt="" aria-hidden="true" width="110">
+        <div class="big-number" data-stat="corpus"></div>
+        <p><span lang="en">speeches from official parliamentary transcripts, provided by Hi! PARIS</span><span lang="fr">discours tirés des comptes rendus officiels des parlements, fournis par Hi! PARIS</span></p>
+      </div>
+      <div id="coverage" class="coverage reveal" style="--d:3"></div>
+      <p class="note reveal" style="--d:4"><span lang="en">Only three chambers speak after ChatGPT. The UK and Italy stop before it: they show what “no ChatGPT” looks like.</span><span lang="fr">Seules trois chambres ont des discours après ChatGPT. Le Royaume-Uni et l'Italie s'arrêtent avant : ils montrent à quoi ressemble « sans ChatGPT ».</span></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5. UNITED STATES -->
+  <section class="slide country" id="s-us">
+    <img class="backdrop right" src="assets/img/capitol.webp" alt="" aria-hidden="true">
+    <div class="slide-inner country-grid">
+      <div class="country-side">
+        <img class="flag-sticker reveal" src="assets/img/flag_us.webp" alt="Flag of the United States" width="150">
+        <p class="kicker reveal" style="--d:1"><span lang="en">Results · United States</span><span lang="fr">Résultats · États-Unis</span></p>
+        <h2 class="reveal" style="--d:1"><span lang="en">US Congress</span><span lang="fr">Congrès américain</span></h2>
+        <div class="big-number accent reveal" style="--d:2" data-stat="test|rate_ratio|real|us_congress|2024|ratio"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">AI-typical words in 2024, against the pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA en 2024, par rapport à la tendance d'avant ChatGPT</span></p>
+        <p class="fact reveal" style="--d:3"><span lang="en">Lift-off one year after ChatGPT. Far beyond chance</span><span lang="fr">Décollage un an après ChatGPT. Bien au-delà du hasard</span> (z = <span data-stat="test|rate_z|real|us_congress|2024|z"></span>).</p>
+        <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
+      </div>
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="us_congress">
+        <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="chart-box"></div>
+        <p class="chart-note"><span lang="en">Line: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Ligne : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6. FRANCE -->
+  <section class="slide country" id="s-fr">
+    <img class="backdrop left" src="assets/img/assemblee.webp" alt="" aria-hidden="true">
+    <img class="backdrop right small" src="assets/img/senat.webp" alt="" aria-hidden="true">
+    <div class="slide-inner country-grid">
+      <div class="country-side">
+        <img class="flag-sticker reveal" src="assets/img/flag_fr.webp" alt="Flag of France" width="130">
+        <p class="kicker reveal" style="--d:1"><span lang="en">Results · France</span><span lang="fr">Résultats · France</span></p>
+        <h2 class="reveal" style="--d:1"><span lang="en">French Parliament</span><span lang="fr">Parlement français</span></h2>
+        <div class="big-number reveal" style="--d:2" data-stat="test|rate_ratio|real|assemblee|2024|ratio"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">National Assembly in 2024, within its usual noise</span><span lang="fr">Assemblée nationale en 2024, dans son bruit habituel</span> (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>)</p>
+        <p class="fact reveal" style="--d:3"><span lang="en">Senate in 2025:</span><span lang="fr">Sénat en 2025 :</span> <strong data-stat="test|rate_ratio|real|senat|2025|ratio"></strong> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>). <span lang="en">No clear effect: the words that rise are topics (end of life, farming), not a style.</span><span lang="fr">Pas d'effet net : les mots qui montent sont des sujets (fin de vie, agriculture), pas un style.</span></p>
+        <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
+      </div>
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="assemblee,senat">
+        <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="legend"></div>
+        <div class="chart-box"></div>
+        <p class="chart-note"><span lang="en">Lines: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Lignes : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7. UNITED KINGDOM -->
+  <section class="slide country" id="s-uk">
+    <img class="backdrop right" src="assets/img/commons.webp" alt="" aria-hidden="true">
+    <div class="slide-inner country-grid">
+      <div class="country-side">
+        <img class="flag-sticker reveal" src="assets/img/flag_uk.webp" alt="Flag of the United Kingdom" width="150">
+        <p class="kicker reveal" style="--d:1"><span lang="en">Control · United Kingdom</span><span lang="fr">Témoin · Royaume-Uni</span></p>
+        <h2 class="reveal" style="--d:1"><span lang="en">House of Commons</span><span lang="fr">Chambre des communes</span></h2>
+        <div class="big-number reveal" style="--d:2" data-stat="test|rate_ratio|placebo|uk_commons|2017|ratio"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">with a fake ChatGPT in 2017: nothing found, as it should be</span><span lang="fr">avec un faux ChatGPT en 2017 : rien, comme attendu</span> (z = <span data-stat="test|rate_z|placebo|uk_commons|2017|z"></span>)</p>
+        <p class="fact reveal" style="--d:3"><span lang="en">Data stop in 2019, before ChatGPT. A line that stays around 100 is what “no LLM” looks like.</span><span lang="fr">Les données s'arrêtent en 2019, avant ChatGPT. Une courbe qui reste autour de 100, voilà à quoi ressemble « sans LLM ».</span></p>
+        <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
+      </div>
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="uk_commons">
+        <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="chart-box"></div>
+        <p class="chart-note"><span lang="en">Line: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Ligne : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8. ITALY -->
+  <section class="slide country" id="s-it">
+    <div class="slide-inner country-grid">
+      <div class="country-side">
+        <img class="flag-sticker reveal" src="assets/img/flag_it.webp" alt="Flag of Italy" width="120">
+        <p class="kicker reveal" style="--d:1"><span lang="en">Control · Italy</span><span lang="fr">Témoin · Italie</span></p>
+        <h2 class="reveal" style="--d:1"><span lang="en">Italian Parliament</span><span lang="fr">Parlement italien</span></h2>
+        <div class="big-number reveal" style="--d:2" data-stat="indexrange|italia"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">the index swings this much with no LLM at all</span><span lang="fr">l'indice varie autant sans aucun LLM</span></p>
+        <p class="fact reveal" style="--d:3"><span lang="en">Data stop in Sept. 2022, two months before ChatGPT. Short speeches, few marker words: one false alarm in 2017</span><span lang="fr">Les données s'arrêtent en sept. 2022, deux mois avant ChatGPT. Discours courts, peu de mots marqueurs : une fausse alerte en 2017</span> (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). <span lang="en">That is why we trust tests, not bumps.</span><span lang="fr">D'où l'intérêt des tests plutôt que des bosses.</span></p>
+        <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
+      </div>
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="italia">
+        <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="chart-box"></div>
+        <p class="chart-note"><span lang="en">Line: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Ligne : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ 9. INTERPRETATION -->
+  <section class="slide" id="s-why">
+    <div class="slide-inner">
+      <p class="kicker reveal"><span lang="en">Interpretation</span><span lang="fr">Interprétation</span></p>
+      <h2 class="reveal" style="--d:1"><span lang="en">What could explain it?</span><span lang="fr">Comment l'expliquer ?</span></h2>
+      <p class="lede reveal" style="--d:1"><span lang="en">Hypotheses, not proofs.</span><span lang="fr">Des hypothèses, pas des preuves.</span></p>
+      <div class="why-grid">
+        <article class="why-card reveal" style="--d:2">
+          <h3><span lang="en">The recent dip</span><span lang="fr">La baisse récente</span></h3>
+          <div class="dip">
+            <span class="dip-name"><span class="sw" style="background:var(--s-us)"></span><span lang="en">US Congress</span><span lang="fr">Congrès</span></span>
+            <span class="dip-values"><span data-stat="index|us_congress|2024-H1"></span> → <strong data-stat="index|us_congress|2024-H2"></strong></span>
+            <span class="dip-when"><span lang="en">H1 → H2 2024</span><span lang="fr">S1 → S2 2024</span></span>
+          </div>
+          <div class="dip">
+            <span class="dip-name"><span class="sw" style="background:var(--s-senat)"></span><span lang="en">French Senate</span><span lang="fr">Sénat</span></span>
+            <span class="dip-values"><span data-stat="index|senat|2025-H1"></span> → <strong data-stat="index|senat|2026-H1"></strong></span>
+            <span class="dip-when"><span lang="en">H1 2025 → H1 2026</span><span lang="fr">S1 2025 → S1 2026</span></span>
+          </div>
+          <p><span lang="en">AI tells went public (the “delve” meme, AI detectors). Offices may now reread and rewrite.</span><span lang="fr">Les marqueurs de l'IA sont devenus publics (le mème « delve », les détecteurs). Les équipes relisent et réécrivent peut-être.</span></p>
+        </article>
+        <article class="why-card race reveal" style="--d:3">
+          <h3><span lang="en">New models, new style</span><span lang="fr">Nouveaux modèles, nouveau style</span></h3>
+          <div class="race-row" aria-hidden="true">
+            <img class="race-person" src="assets/img/trump.webp" alt="">
+            <img class="race-logo" src="assets/img/chatgpt.webp" alt="">
+            <span class="race-vs">vs</span>
+            <img class="race-logo" src="assets/img/deepseek.webp" alt="">
+            <img class="race-person" src="assets/img/xi.webp" alt="">
+          </div>
+          <p><span lang="en">Jan. 2025: China's DeepSeek-R1 joins the race. Newer models favour other words, so a 2023 word list may age. Only the Senate has data that late.</span><span lang="fr">Janv. 2025 : le chinois DeepSeek-R1 entre dans la course. Les nouveaux modèles privilégient d'autres mots, une liste de 2023 peut vieillir. Seul le Sénat a des données aussi récentes.</span></p>
+        </article>
+        <article class="why-card reveal" style="--d:4">
+          <h3><span lang="en">Each country its own story</span><span lang="fr">À chaque pays son histoire</span></h3>
+          <ul class="country-list">
+            <li><img src="assets/img/flag_us.webp" alt="" aria-hidden="true"><span><span lang="en">The Congressional Record prints written tributes and congratulations: easy to draft with AI.</span><span lang="fr">Le compte rendu du Congrès publie des hommages et félicitations écrits : faciles à rédiger avec une IA.</span></span></li>
+            <li><img src="assets/img/flag_fr.webp" alt="" aria-hidden="true"><span><span lang="en">French records transcribe live debate: little room for a prompt.</span><span lang="fr">Les comptes rendus français transcrivent un débat oral : peu de place pour un prompt.</span></span></li>
+            <li><img src="assets/img/flag_uk.webp" alt="" aria-hidden="true"><img src="assets/img/flag_it.webp" alt="" aria-hidden="true"><span><span lang="en">Data end before ChatGPT: a reference, not a verdict.</span><span lang="fr">Données arrêtées avant ChatGPT : une référence, pas un verdict.</span></span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 10. TEAM -->
+  <section class="slide" id="s-team">
+    <div class="slide-inner team-inner">
+      <img class="stonks-sticker reveal" src="assets/img/stonks.webp" alt="Stonks, the team mascot" width="200">
+      <p class="kicker reveal" style="--d:1"><span lang="en">Group 30</span><span lang="fr">Groupe 30</span></p>
+      <h2 class="reveal" style="--d:1">Team Stonks</h2>
+      <p class="lede reveal" style="--d:2">Hi!ckathon #7 · ENSTA · <span lang="en">27 to 30 Nov. 2026</span><span lang="fr">27 au 30 nov. 2026</span></p>
+      <div class="team-grid">
+        <figure class="member reveal" style="--d:2">
+          <img src="assets/team/daniel-bal.png" alt="Daniel Bal" width="140" height="140" loading="lazy">
+          <figcaption>Daniel Bal</figcaption>
+        </figure>
+        <figure class="member reveal" style="--d:3">
+          <img src="assets/team/noah-belz.png" alt="Noah Belz" width="140" height="140" loading="lazy">
+          <figcaption>Noah Belz</figcaption>
+        </figure>
+        <figure class="member reveal" style="--d:4">
+          <img src="assets/team/rayane-djoma.png" alt="Rayane Djoma" width="140" height="140" loading="lazy">
+          <figcaption>Rayane Djoma</figcaption>
+        </figure>
+        <figure class="member reveal" style="--d:5">
+          <img src="assets/team/thibault-garel.png" alt="Thibault Garel" width="140" height="140" loading="lazy">
+          <figcaption>Thibault Garel</figcaption>
+        </figure>
+        <figure class="member reveal" style="--d:6">
+          <img src="assets/team/joao-pedro.png" alt="Joao Pedro Pereira de Almeida Tavares de Lima" width="140" height="140" loading="lazy">
+          <figcaption>Joao Pedro Pereira de Almeida Tavares de Lima</figcaption>
+        </figure>
+      </div>
+      <a class="deep-link reveal" style="--d:7" href="#appendix" data-open-appendix>🔬 <span lang="en">See every number, test and command</span><span lang="fr">Voir tous les chiffres, tests et commandes</span> <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================== DEEP DIVE -->
+<section class="appendix" id="appendix">
+  <details class="deep-dive">
+    <summary>
+      <span class="arrow" aria-hidden="true">▶</span>
+      <span class="deep-title">🔬 <span lang="en">Data science deep dive: every number, test and command</span><span lang="fr">Pour aller plus loin : tous les chiffres, tests et commandes</span></span>
+      <span class="hint">
+        <span class="hint-open"><span lang="fr">Cliquer pour déplier</span><span lang="en">Click to expand</span></span>
+        <span class="hint-close"><span lang="fr">Cliquer pour replier</span><span lang="en">Click to collapse</span></span>
+      </span>
+    </summary>
+
+    <div class="appendix-body">
+
+  <!-- ========================================================== SUMMARY -->
+  <section id="summary">
     <p class="lead" lang="fr">
       Depuis la sortie de ChatGPT, le 30 novembre 2022, quelques mots sont devenus la signature des textes écrits avec une IA :
       « delve », « testament », « crucial », « unwavering ». Nous avons compté ces mots dans
       <strong><span data-stat="corpus"></span> discours</strong> prononcés de 2012 à 2026 au Congrès américain,
-      à l'Assemblée nationale, au Sénat et à la Chambre des communes britannique.
+      à l'Assemblée nationale, au Sénat, à la Chambre des communes britannique et au Parlement italien.
     </p>
     <p class="lead" lang="en">
       Since ChatGPT came out on 30 November 2022, a few words have become the signature of AI-written text:
       "delve", "testament", "crucial", "unwavering". We counted these words in
       <strong><span data-stat="corpus"></span> speeches</strong> given from 2012 to 2026 in the US Congress,
-      the French National Assembly, the French Senate and the UK House of Commons.
+      the French National Assembly, the French Senate, the UK House of Commons and the Italian Parliament.
     </p>
 
     <div class="tiles">
@@ -87,8 +383,8 @@
       </div>
       <div class="tile">
         <div class="tile-value"><span data-stat="placebo"></span></div>
-        <div class="tile-label" lang="fr">test placebo significatif : même calcul avec un faux point de rupture en 2017 et 2018, quand aucun LLM n'existait.</div>
-        <div class="tile-label" lang="en">significant placebo test: same computation with a fake break in 2017 and 2018, when no LLM existed.</div>
+        <div class="tile-label" lang="fr">test placebo significatif (faux point de rupture en 2017 et 2018, quand aucun LLM n'existait) : seul le Parlement italien en 2017, dont les petits comptages sont bruités.</div>
+        <div class="tile-label" lang="en">significant placebo test (fake break in 2017 and 2018, when no LLM existed): only the Italian Parliament in 2017, whose small counts are noisy.</div>
       </div>
     </div>
 
@@ -98,12 +394,14 @@
         <li><strong>Congrès américain :</strong> le vocabulaire typique des LLM décolle en 2024, et la hausse résiste à tous nos contrôles.</li>
         <li><strong>Des mots d'éloge :</strong> ceux qui montent le plus sont « unwavering », « testament », « promising », « remarkable ». Ils apparaissent surtout dans des hommages, un genre souvent rédigé à l'écrit.</li>
         <li><strong>Parlement français :</strong> rien de significatif. Les mots qui montent en 2024 sont des sujets (fin de vie, crise agricole), pas un style.</li>
+        <li><strong>Royaume-Uni et Italie :</strong> leurs données s'arrêtent avant ChatGPT et servent de témoins. Les Communes restent plates. L'Italie, avec peu de mots marqueurs par an, oscille fortement sans aucun LLM.</li>
         <li><strong>« critical », notre intuition de départ,</strong> est un mauvais marqueur : il monte depuis 2012 pour des raisons politiques.</li>
       </ul>
       <ul lang="en">
         <li><strong>US Congress:</strong> typical LLM vocabulary takes off in 2024, and the rise survives every check we ran.</li>
         <li><strong>Words of praise:</strong> the fastest risers are "unwavering", "testament", "promising", "remarkable". They mostly appear in tributes, a genre often drafted in writing.</li>
         <li><strong>French Parliament:</strong> nothing significant. The words that rise in 2024 are topics (end of life, farming crisis), not a style.</li>
+        <li><strong>United Kingdom and Italy:</strong> their data stop before ChatGPT, so they serve as controls. The Commons stay flat. Italy, with few marker words a year, swings widely without any LLM.</li>
         <li><strong>"critical", our first intuition,</strong> is a poor marker: it has been rising since 2012 for political reasons.</li>
       </ul>
     </div>
@@ -127,14 +425,14 @@
 
           <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
           <ol lang="fr">
-            <li>On fixe à l'avance une liste de mots typiques des LLM, tirée d'études publiées : 28 mots anglais (« delve », « testament », « crucial », « unwavering »…) et 18 mots français, notre traduction de ces mêmes mots.</li>
+            <li>On fixe à l'avance une liste de mots typiques des LLM, tirée d'études publiées : 28 mots anglais (« delve », « testament », « crucial », « unwavering »…). Pour le français (18 mots) et l'italien (18 mots), la liste est notre traduction de ces mêmes mots.</li>
             <li>Dans chaque discours, on compte ces mots sous toutes leurs formes (« delve », « delves », « delved », « delving »).</li>
             <li>On additionne par parlement et par semestre, puis on divise par le nombre total de mots. On obtient des occurrences par million de mots, ce qui neutralise la longueur des discours.</li>
             <li>On divise par la moyenne de 2016 à 2022 du même parlement et on multiplie par 100. 100 est donc le niveau habituel d'avant ChatGPT.</li>
             <li>Un semestre avec moins de 500 discours est retiré, il serait trop bruité.</li>
           </ol>
           <ol lang="en">
-            <li>We fix in advance a list of typical LLM words, taken from published studies: 28 English words ("delve", "testament", "crucial", "unwavering"…) and 18 French words, our translation of the same words.</li>
+            <li>We fix in advance a list of typical LLM words, taken from published studies: 28 English words ("delve", "testament", "crucial", "unwavering"…). For French (18 words) and Italian (18 words), the list is our translation of the same words.</li>
             <li>In every speech, we count these words in all their forms ("delve", "delves", "delved", "delving").</li>
             <li>We sum per parliament and per half-year, then divide by the total number of words. This gives occurrences per million words, which cancels out the length of the speeches.</li>
             <li>We divide by the 2016 to 2022 average of the same parliament and multiply by 100. So 100 is the usual level before ChatGPT.</li>
@@ -144,20 +442,20 @@
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
           <ul lang="fr">
             <li>Au-dessus de 100, le parlement utilise plus ces mots que d'habitude. 200 veut dire deux fois plus.</li>
-            <li>Chaque parlement est comparé à lui-même. On compare des évolutions, pas des niveaux : une liste anglaise et une liste française ne se comparent pas mot pour mot.</li>
-            <li>Un semestre isolé bouge beaucoup, souvent de 25 % autour de 100. Ce qui compte, c'est un écart net et durable.</li>
+            <li>Chaque parlement est comparé à lui-même. On compare des évolutions, pas des niveaux : des listes dans trois langues ne se comparent pas mot pour mot.</li>
+            <li>Un semestre isolé bouge beaucoup, souvent de 25 % autour de 100 (plus encore en Italie). Ce qui compte, c'est un écart net et durable.</li>
             <li>Le trait gris marque la sortie de ChatGPT. C'est un repère de date, pas la preuve qu'un modèle a été utilisé.</li>
           </ul>
           <ul lang="en">
             <li>Above 100, the parliament uses these words more than usual. 200 means twice as much.</li>
-            <li>Each parliament is compared with itself. We compare changes, not levels: an English list and a French list cannot be compared word for word.</li>
-            <li>A single half-year moves a lot, often 25% around 100. What matters is a clear and lasting gap.</li>
+            <li>Each parliament is compared with itself. We compare changes, not levels: lists in three languages cannot be compared word for word.</li>
+            <li>A single half-year moves a lot, often 25% around 100 (even more in Italy). What matters is a clear and lasting gap.</li>
             <li>The grey line marks the release of ChatGPT. It is a date, not a proof that a model was used.</li>
           </ul>
 
           <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
           <ul>
-            <li><code>src/analysis/llm_markers.py</code> : <code>EN_MARKERS</code>, <code>FR_MARKERS</code> <span lang="fr">(les listes et leurs sources)</span><span lang="en">(the lists and their sources)</span></li>
+            <li><code>src/analysis/llm_markers.py</code> : <code>EN_MARKERS</code>, <code>FR_MARKERS</code>, <code>IT_MARKERS</code> <span lang="fr">(les listes et leurs sources)</span><span lang="en">(the lists and their sources)</span></li>
             <li><code>src/analysis/llm_vocabulary.py</code> : <code>count_markers</code>, <code>aggregate</code>, <code>marker_index</code></li>
             <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>count_all_sources</code></li>
             <li><span lang="fr">Figure statique pour le papier :</span><span lang="en">Static figure for the paper:</span> <code>fig1_marker_index.pdf</code> (<code>plots.py</code>, <code>plot_marker_index</code>)</li>
@@ -165,7 +463,7 @@
 
           <details class="inner">
             <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
-            <div data-table="index" data-sources="us_congress,assemblee,senat,uk_commons"></div>
+            <div data-table="index" data-sources="us_congress,assemblee,senat,uk_commons,italia"></div>
           </details>
         </div>
       </details>
@@ -347,20 +645,22 @@
     <h2>🏛️ <span lang="fr">Parlements européens</span><span lang="en">European parliaments</span></h2>
     <p class="section-intro" lang="fr">
       <strong>France :</strong> l'Assemblée nationale (données jusqu'en 2024) et le Sénat (jusqu'en juin 2026).
-      <strong>Royaume-Uni :</strong> la Chambre des communes, mais nos données s'arrêtent en 2019, avant ChatGPT. Elle sert donc de témoin : sans LLM, l'indice doit rester autour de 100.
-      L'Italie (fichier <code>x_Italia</code>) s'arrête en septembre 2022, deux mois avant ChatGPT, et les données allemandes annoncées n'ont pas été fournies. Aucune des deux ne peut répondre à la question.
+      <strong>Royaume-Uni :</strong> la Chambre des communes, mais nos données s'arrêtent en 2019, avant ChatGPT.
+      <strong>Italie :</strong> le fichier <code>x_Italia</code>, livré à part (438 394 discours de 2006 à septembre 2022, sans identifiant ni cible), s'arrête deux mois avant ChatGPT.
+      Ces deux parlements servent donc de témoins : sans LLM, l'indice doit rester autour de 100. Les données allemandes annoncées n'ont pas été fournies.
     </p>
     <p class="section-intro" lang="en">
       <strong>France:</strong> the National Assembly (data until 2024) and the Senate (until June 2026).
-      <strong>United Kingdom:</strong> the House of Commons, but our data stop in 2019, before ChatGPT. It is therefore a control: without LLMs, the index should stay around 100.
-      Italy (file <code>x_Italia</code>) stops in September 2022, two months before ChatGPT, and the announced German data were not delivered. Neither can answer the question.
+      <strong>United Kingdom:</strong> the House of Commons, but our data stop in 2019, before ChatGPT.
+      <strong>Italy:</strong> the file <code>x_Italia</code>, delivered apart (438,394 speeches from 2006 to September 2022, with no id and no target), stops two months before ChatGPT.
+      These two parliaments are therefore controls: without LLMs, the index should stay around 100. The announced German data were not delivered.
     </p>
 
     <!-- Europe index -->
     <div class="card" id="chart-eu-index">
       <h3><span lang="fr">Indice du vocabulaire LLM en Europe</span><span lang="en">LLM vocabulary index in Europe</span></h3>
-      <p class="card-sub" lang="fr">Par semestre, 100 = moyenne de 2016 à 2022 (2016 à 2019 pour les Communes). Liste française pour l'Assemblée et le Sénat, liste anglaise pour les Communes.</p>
-      <p class="card-sub" lang="en">By half-year, 100 = 2016 to 2022 average (2016 to 2019 for the Commons). French list for the Assembly and the Senate, English list for the Commons.</p>
+      <p class="card-sub" lang="fr">Par semestre, 100 = moyenne de 2016 à 2022 (2016 à 2019 pour les Communes). Liste française pour l'Assemblée et le Sénat, liste anglaise pour les Communes, liste italienne pour l'Italie.</p>
+      <p class="card-sub" lang="en">By half-year, 100 = 2016 to 2022 average (2016 to 2019 for the Commons). French list for the Assembly and the Senate, English list for the Commons, Italian list for Italy.</p>
       <div class="chips"></div>
       <div class="chart-box"></div>
 
@@ -372,12 +672,14 @@
           <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
           <ol lang="fr">
             <li>Le même indice que la vue d'ensemble. Pour la France, la liste compte 18 mots traduits par nous : « crucial », « primordial », « incontournable », « indéfectible » (unwavering), « témoigne de » (testament to), « naviguer », « paysage », « robuste », « holistique », « pilier », « levier »…</li>
-            <li>Aucune liste française publiée n'existe. Cette liste est donc une hypothèse, que la découverte sans a priori (plus bas) vient vérifier.</li>
+            <li>Pour l'Italie, la liste française est traduite mot pour mot (18 mots) : « cruciale », « di primaria importanza », « imprescindibile », « incrollabile », « testimonia », « panorama », « pilastro », « fare leva »… Les mots très courants (« fondamentale », « sottolineare ») sont écartés, comme en français.</li>
+            <li>Aucune liste française ou italienne publiée n'existe. Ces listes sont donc des hypothèses, que la découverte sans a priori (plus bas) vient vérifier pour la France.</li>
             <li>Le test par année est le même qu'aux États-Unis : tendance de 2016 à 2022 prolongée, écart, z-score.</li>
           </ol>
           <ol lang="en">
             <li>The same index as the overview. For France, the list holds 18 words we translated: "crucial", "primordial", "incontournable", "indéfectible" (unwavering), "témoigne de" (testament to), "naviguer", "paysage", "robuste", "holistique", "pilier", "levier"…</li>
-            <li>No published French list exists, so this list is a hypothesis, checked by the discovery with no list set in advance (below).</li>
+            <li>For Italy, the French list is translated word for word (18 words): "cruciale", "di primaria importanza", "imprescindibile", "incrollabile", "testimonia", "panorama", "pilastro", "fare leva"… Very common words ("fondamentale", "sottolineare") are left out, as in French.</li>
+            <li>No published French or Italian list exists, so these lists are hypotheses. For France, the discovery with no list set in advance (below) checks them.</li>
             <li>The yearly test is the same as for the United States: 2016 to 2022 trend extended, gap, z-score.</li>
           </ol>
 
@@ -386,24 +688,27 @@
             <li>Assemblée nationale, 2024 : <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> la tendance (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), dans le bruit habituel.</li>
             <li>Sénat, 2025 : <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), puis 2026 : <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. Le Sénat oscille fortement d'un semestre à l'autre, déjà avant 2022.</li>
             <li>La Chambre des communes reste autour de 100 de 2012 à 2019 : c'est ce qu'on attend sans LLM.</li>
+            <li>L'Italie oscille de <span data-stat="indexrange|italia"></span> sans aucun LLM. Ses discours sont courts et ne contiennent qu'environ 200 mots marqueurs par an, d'où un fort bruit. Son placebo de 2017 sort même significatif (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>) : un témoin utile pour rappeler qu'une bosse ne suffit pas.</li>
             <li>Une piste pour expliquer l'écart avec les États-Unis : les comptes rendus français transcrivent surtout de l'oral, alors que le Congrès publie aussi des textes écrits.</li>
           </ul>
           <ul lang="en">
             <li>National Assembly, 2024: <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> the trend (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), within the usual noise.</li>
             <li>Senate, 2025: <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), then 2026: <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. The Senate swings widely from one half-year to the next, already before 2022.</li>
             <li>The House of Commons stays around 100 from 2012 to 2019: what we expect without LLMs.</li>
+            <li>Italy swings from <span data-stat="indexrange|italia"></span> without any LLM. Its speeches are short and hold only about 200 marker words a year, hence a strong noise. Its 2017 placebo even comes out significant (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>): a useful control, a reminder that a bump is not enough.</li>
             <li>One lead to explain the gap with the United States: French records mostly transcribe spoken words, while the Congress also publishes written texts.</li>
           </ul>
 
           <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
           <ul>
-            <li><code>src/analysis/llm_markers.py</code> : <code>FR_MARKERS</code>, <code>LANGUAGE_OF_SOURCE</code></li>
+            <li><code>src/analysis/llm_markers.py</code> : <code>FR_MARKERS</code>, <code>IT_MARKERS</code>, <code>LANGUAGE_OF_SOURCE</code></li>
+            <li><code>src/data/make_dataset.py</code> : <code>build_italy_corpus</code></li>
             <li><code>src/analysis/llm_vocabulary.py</code> : <code>marker_index</code>, <code>excess</code></li>
           </ul>
 
           <details class="inner">
             <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
-            <div data-table="index" data-sources="assemblee,senat,uk_commons"></div>
+            <div data-table="index" data-sources="assemblee,senat,uk_commons,italia"></div>
           </details>
         </div>
       </details>
@@ -499,6 +804,50 @@
         </div>
       </details>
     </div>
+
+    <!-- Italian words -->
+    <div class="card" id="chart-it-words">
+      <h3><span lang="fr">Mot par mot, Parlement italien (témoin)</span><span lang="en">Word by word, Italian Parliament (control)</span></h3>
+      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots, ou tous d'un coup pour voir la tendance globale de la liste italienne. Les données s'arrêtent en 2022, avant ChatGPT : pas de tableau 2024 ici.</p>
+      <p class="card-sub" lang="en">Tick one or more words, or all of them at once to see the global trend of the Italian list. The data stop in 2022, before ChatGPT: no 2024 table here.</p>
+      <div class="word-actions"></div>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+      <div class="word-table"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <div class="cmds" data-show="words-italy" data-word="cruciale"></div>
+
+          <h4><span lang="fr">2. Ce que calcule la courbe</span><span lang="en">2. What the chart computes</span></h4>
+          <ol lang="fr">
+            <li>Comme pour le français : toutes les formes du mot (« cruciale », « cruciali »), par million de mots et par an.</li>
+            <li>« testimonia » compte le verbe (« testimonia », « testimoniano »), pas le nom « testimonianza ». « fare leva » compte l'expression (« facendo leva », « fa leva »), pas « leva » seul, qui désigne aussi le service militaire.</li>
+          </ol>
+          <ol lang="en">
+            <li>As for French: every form of the word ("cruciale", "cruciali"), per million words and per year.</li>
+            <li>"testimonia" counts the verb ("testimonia", "testimoniano"), not the noun "testimonianza". "fare leva" counts the phrase ("facendo leva", "fa leva"), not "leva" alone, which also means military service.</li>
+          </ol>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr">
+            <li>« approfondire » et « cruciale » portent l'essentiel des occurrences. Les autres mots ne comptent que quelques emplois par an.</li>
+            <li>Avec si peu d'occurrences, une année isolée bouge beaucoup. C'est exactement pourquoi l'Italie ne sert ici que de témoin.</li>
+          </ul>
+          <ul lang="en">
+            <li>"approfondire" and "cruciale" carry most of the occurrences. The other words only count a few uses a year.</li>
+            <li>With so few occurrences, a single year moves a lot. That is exactly why Italy only serves as a control here.</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/analysis/llm_markers.py</code> : <code>IT_MARKERS</code></li>
+            <li><span lang="fr">Figure statique :</span><span lang="en">Static figure:</span> <code>fig5_words_it.pdf</code> (<code>plot_word_rates</code>)</li>
+          </ul>
+        </div>
+      </details>
+    </div>
   </section>
 
   <!-- ========================================================== CONTROLS -->
@@ -517,21 +866,21 @@
           <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
           <div class="cmds" data-show="tests"></div>
           <div class="cmd-step">
-            <p lang="fr">5. Vérifier que les calculs font ce qu'ils annoncent (8 tests unitaires sur des données fabriquées à la main) :</p>
-            <p lang="en">5. Check that the computations do what they claim (8 unit tests on hand-made data):</p>
+            <p lang="fr">5. Vérifier que les calculs font ce qu'ils annoncent (9 tests unitaires sur des données fabriquées à la main) :</p>
+            <p lang="en">5. Check that the computations do what they claim (9 unit tests on hand-made data):</p>
             <pre class="code"><code>python -m tests.test_llm_vocabulary</code><button class="copy-btn" type="button"></button></pre>
           </div>
 
           <h4><span lang="fr">2. Les quatre tests</span><span lang="en">2. The four tests</span></h4>
           <ul lang="fr">
             <li><strong>Réel :</strong> tendance de 2016 à 2022 prolongée, chaque année après 2022 comparée à ce prolongement.</li>
-            <li><strong>Placebo :</strong> le même calcul avec un faux point de rupture. Tendance de 2012 à 2016, test en 2017 et 2018, quand aucun LLM n'existait. Un bon test ne doit rien trouver : <span data-stat="placebo"></span> significatif.</li>
+            <li><strong>Placebo :</strong> le même calcul avec un faux point de rupture. Tendance de 2012 à 2016, test en 2017 et 2018, quand aucun LLM n'existait. Un bon test ne doit presque rien trouver : <span data-stat="placebo"></span> significatif, le Parlement italien en 2017 (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). Avec peu de mots marqueurs par an, l'Italie est le parlement le plus bruité.</li>
             <li><strong>Sans copies :</strong> on masque les mots en majuscule et les chiffres, et on ne garde qu'un discours par texte identique dans l'année. Si un même hommage est collé cent fois avec des noms différents, il ne compte qu'une fois. Au Congrès, 2024 reste à <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
             <li><strong>Placebo sans copies :</strong> les deux contrôles à la fois.</li>
           </ul>
           <ul lang="en">
             <li><strong>Real:</strong> 2016 to 2022 trend extended, every year after 2022 compared with this extension.</li>
-            <li><strong>Placebo:</strong> the same computation with a fake break. Trend from 2012 to 2016, test in 2017 and 2018, when no LLM existed. A sound test must find nothing: <span data-stat="placebo"></span> significant.</li>
+            <li><strong>Placebo:</strong> the same computation with a fake break. Trend from 2012 to 2016, test in 2017 and 2018, when no LLM existed. A sound test should find almost nothing: <span data-stat="placebo"></span> significant, the Italian Parliament in 2017 (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). With few marker words a year, Italy is the noisiest parliament.</li>
             <li><strong>No copies:</strong> we mask capitalised words and digits, and keep one speech per identical text within the year. If the same tribute is pasted a hundred times with different names, it counts once. In the Congress, 2024 stays at <span data-stat="test|rate_ratio|real_dedup|us_congress|2024|ratio"></span> (z = <span data-stat="test|rate_z|real_dedup|us_congress|2024|z"></span>).</li>
             <li><strong>Placebo, no copies:</strong> both checks at once.</li>
           </ul>
@@ -569,37 +918,39 @@
       <h3><span lang="fr">Pourquoi compter des mots</span><span lang="en">Why count words</span></h3>
       <ul lang="fr">
         <li><strong>Transparent :</strong> chaque chiffre de cette page se refait avec une commande et se vérifie mot par mot.</li>
-        <li><strong>Sobre :</strong> toute l'étude tourne en environ 3 minutes sur le processeur d'un portable, sans GPU et sans appel à un service d'IA.</li>
+        <li><strong>Sobre :</strong> toute l'étude tourne en environ 4 minutes sur le processeur d'un portable, sans GPU et sans appel à un service d'IA.</li>
         <li><strong>Conforme aux règles :</strong> les modèles pré-entraînés sont interdits dans ce concours, et aucun discours n'est lu ni noté par un LLM. Seul notre code compte des mots.</li>
         <li><strong>Respectueux des personnes :</strong> on n'affiche que des agrégats par parlement et par période. Aucun texte de discours, aucun nom, aucune intention prêtée à quelqu'un.</li>
       </ul>
       <ul lang="en">
         <li><strong>Transparent:</strong> every number on this page can be recomputed with one command and checked word by word.</li>
-        <li><strong>Frugal:</strong> the whole study runs in about 3 minutes on a laptop CPU, no GPU and no call to an AI service.</li>
+        <li><strong>Frugal:</strong> the whole study runs in about 4 minutes on a laptop CPU, no GPU and no call to an AI service.</li>
         <li><strong>Within the rules:</strong> pretrained models are banned in this contest, and no speech is read or scored by an LLM. Only our code counts words.</li>
         <li><strong>Respectful of people:</strong> we only show aggregates per parliament and period. No speech text, no name, no intention attributed to anyone.</li>
       </ul>
 
       <h4><span lang="fr">Limites</span><span lang="en">Limits</span></h4>
       <ul lang="fr">
-        <li><strong>La liste française est une hypothèse :</strong> nous l'avons traduite, aucune étude ne l'a validée. Un effet français pourrait passer par d'autres mots.</li>
+        <li><strong>Les listes française et italienne sont des hypothèses :</strong> nous les avons traduites, aucune étude ne les a validées. Un effet pourrait passer par d'autres mots.</li>
         <li><strong>Oral contre écrit :</strong> les comptes rendus français transcrivent surtout de l'oral, le Congrès publie aussi de l'écrit. La différence entre pays peut venir de là plutôt que de l'usage des LLM.</li>
         <li><strong>Borne basse :</strong> un discours retouché par une IA ne contient pas forcément un de nos mots. Les vraies proportions sont sans doute plus hautes.</li>
         <li><strong>Pas d'attribution :</strong> on ne peut pas dire quel modèle a été utilisé, ni par qui. Et on ne le cherche pas.</li>
         <li><strong>Échantillon :</strong> nos fichiers contiennent un échantillon des discours (environ 5 000 à 6 000 par an pour le Congrès), pas les comptes rendus complets.</li>
+        <li><strong>Petits comptages :</strong> les discours italiens sont courts (environ 60 mots en moyenne), d'où peu de mots marqueurs et un indice très bruité.</li>
       </ul>
       <ul lang="en">
-        <li><strong>The French list is a hypothesis:</strong> we translated it, no study validated it. A French effect could go through other words.</li>
+        <li><strong>The French and Italian lists are hypotheses:</strong> we translated them, no study validated them. An effect could go through other words.</li>
         <li><strong>Spoken against written:</strong> French records mostly transcribe speech, the Congress also publishes written text. The gap between countries may come from there rather than from LLM use.</li>
         <li><strong>Lower bound:</strong> a speech edited with an AI does not always contain one of our words. The true shares are probably higher.</li>
         <li><strong>No attribution:</strong> we cannot tell which model was used, nor by whom. And we do not try.</li>
         <li><strong>Sample:</strong> our files hold a sample of the speeches (about 5,000 to 6,000 per year for the Congress), not the full records.</li>
+        <li><strong>Small counts:</strong> Italian speeches are short (about 60 words on average), hence few marker words and a very noisy index.</li>
       </ul>
 
       <h4><span lang="fr">Références</span><span lang="en">References</span></h4>
       <ul>
-        <li>Kobak et al. (2025), <a href="https://arxiv.org/abs/2406.07016" target="_blank" rel="noopener noreferrer">Delving into ChatGPT usage in academic writing through excess vocabulary</a></li>
-        <li>Liang et al. (2024), <a href="https://arxiv.org/abs/2403.07183" target="_blank" rel="noopener noreferrer">Monitoring AI-modified content at scale</a></li>
+        <li>Kobak et al. (2025), <a href="https://arxiv.org/abs/2406.07016" target="_blank" rel="noopener noreferrer">Delving into LLM-assisted writing in biomedical publications through excess vocabulary</a>, Science Advances</li>
+        <li>Liang et al. (2024), <a href="https://arxiv.org/abs/2403.07183" target="_blank" rel="noopener noreferrer">Monitoring AI-modified content at scale</a>, ICML</li>
         <li>Yakura et al. (2024), <a href="https://arxiv.org/abs/2409.01754" target="_blank" rel="noopener noreferrer">Empirical evidence of large language model's influence on human spoken communication</a></li>
         <li>Juzek and Ward (2025), <a href="https://aclanthology.org/2025.coling-main.426" target="_blank" rel="noopener noreferrer">Why does ChatGPT "delve" so much?</a></li>
         <li>Algan, Subtil and Renault (2025), <a href="https://cepremap.fr/depot/2025/01/2025-01-Fievre-Parlementaire.pdf" target="_blank" rel="noopener noreferrer">La fièvre parlementaire</a></li>
@@ -610,50 +961,71 @@
           <div class="cmds" data-show="tests"></div>
           <p lang="fr">Les résultats de chaque run sont rangés dans <code>outputs/results/llm-vocab_run-NN_date-AAAA-MM-JJ/</code> (tableaux CSV, figures PNG et PDF, <code>web_data.json</code>), le journal dans <code>outputs/logs/</code>, les métriques dans MLflow (<code>mlflow ui</code> depuis la racine du dépôt). Cette page affiche le run <code data-stat="run"></code>.</p>
           <p lang="en">The results of every run go to <code>outputs/results/llm-vocab_run-NN_date-YYYY-MM-DD/</code> (CSV tables, PNG and PDF figures, <code>web_data.json</code>), the journal to <code>outputs/logs/</code>, the metrics to MLflow (<code>mlflow ui</code> from the root of the repository). This page shows the run <code data-stat="run"></code>.</p>
+          <p lang="fr">Les images de la page (détourage, filtres, liseré blanc) se refont avec <code>python src/web/make_images.py</code> dans le venv <code>basic_env</code> (OpenCV, GrabCut, aucun modèle pré-entraîné).</p>
+          <p lang="en">The pictures of the page (cut-out, filters, white outline) are rebuilt with <code>python src/web/make_images.py</code> in the <code>basic_env</code> venv (OpenCV, GrabCut, no pretrained model).</p>
         </div>
       </details>
     </div>
   </section>
 
-  <!-- ========================================================== TEAM -->
-  <section id="team">
-    <h2>👥 <span lang="fr">L'équipe</span><span lang="en">The team</span></h2>
-    <p class="section-intro" lang="fr">Groupe 30 du Hi!ckathon #7, du 27 au 30 novembre 2026 à l'ENSTA.</p>
-    <p class="section-intro" lang="en">Group 30 of the Hi!ckathon #7, 27 to 30 November 2026 at ENSTA.</p>
-    <div class="team-grid">
-      <figure class="member">
-        <img src="assets/team/daniel-bal.png" alt="Daniel Bal" width="120" height="120" loading="lazy">
-        <figcaption>Daniel Bal</figcaption>
-      </figure>
-      <figure class="member">
-        <img src="assets/team/noah-belz.png" alt="Noah Belz" width="120" height="120" loading="lazy">
-        <figcaption>Noah Belz</figcaption>
-      </figure>
-      <figure class="member">
-        <img src="assets/team/rayane-djoma.png" alt="Rayane Djoma" width="120" height="120" loading="lazy">
-        <figcaption>Rayane Djoma</figcaption>
-      </figure>
-      <figure class="member">
-        <img src="assets/team/thibault-garel.png" alt="Thibault Garel" width="120" height="120" loading="lazy">
-        <figcaption>Thibault Garel</figcaption>
-      </figure>
-      <figure class="member">
-        <img src="assets/team/joao-pedro.png" alt="Joao Pedro Pereira de Almeida Tavares de Lima" width="120" height="120" loading="lazy">
-        <figcaption>Joao Pedro Pereira de Almeida Tavares de Lima</figcaption>
-      </figure>
     </div>
-  </section>
+  </details>
+</section>
 </main>
 
 <footer>
-  <p><strong>Hi!ckathon #7</strong> · <span lang="fr">IA et démocratie</span><span lang="en">AI and democracy</span> · <span lang="fr">Groupe 30</span><span lang="en">Group 30</span></p>
-  <p lang="fr">Données : discours parlementaires fournis par les organisateurs du Hi!ckathon, non redistribués. Cette page n'affiche que des agrégats (taux par an et par semestre, statistiques de test), aucun texte de discours et aucun nom de parlementaire.</p>
-  <p lang="en">Data: parliamentary speeches provided by the Hi!ckathon organizers, not redistributed. This page only shows aggregates (rates per year and per half-year, test statistics), no speech text and no name of any member of parliament.</p>
+  <div class="footer-logos">
+    <img src="assets/img/logo_hi_paris.webp" alt="Hi! PARIS, Paris Artificial Intelligence for Society" width="140">
+    <img class="partners" src="assets/img/logos_partners.webp" alt="HEC Paris, Institut Polytechnique de Paris and partner schools" width="560">
+  </div>
+  <p><strong>Hi!ckathon #7</strong> · <span lang="fr">IA et démocratie</span><span lang="en">AI and democracy</span> · Team Stonks, <span lang="fr">groupe 30</span><span lang="en">group 30</span></p>
+  <p lang="fr">Données : discours parlementaires fournis par les organisateurs du Hi!ckathon, non redistribués. Cette page n'affiche que des agrégats (taux par an et par semestre, statistiques de test), aucun texte de discours et aucun nom de parlementaire. Photos retouchées pour la page (détourage, filtres).</p>
+  <p lang="en">Data: parliamentary speeches provided by the Hi!ckathon organizers, not redistributed. This page only shows aggregates (rates per year and per half-year, test statistics), no speech text and no name of any member of parliament. Photos edited for the page (cut-out, filters).</p>
   <p>The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center. LGPL-3.0-or-later.</p>
 </footer>
 
-<script src="data/llm_vocab.js"></script>
-<script src="assets/charts.js"></script>
-<script src="assets/app.js"></script>
+<!-- ============================================================ METHOD WINDOW -->
+<dialog id="method-dialog" class="method-dialog" aria-labelledby="method-title">
+  <button class="dialog-close" type="button" data-close-method aria-label="Close">✕</button>
+  <h2 id="method-title"><span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></h2>
+  <ol class="method-steps">
+    <li>
+      <strong><span lang="en">A word list, fixed in advance</span><span lang="fr">Une liste de mots, fixée à l'avance</span></strong>
+      <span lang="en">28 English words over-used by ChatGPT according to published studies (“delve”, “testament”, “crucial”…). For French and Italian, 18 words each: our translation, a hypothesis.</span>
+      <span lang="fr">28 mots anglais sur-utilisés par ChatGPT selon des études publiées (« delve », « testament », « crucial »…). Pour le français et l'italien, 18 mots chacun : notre traduction, une hypothèse.</span>
+    </li>
+    <li>
+      <strong><span lang="en">Counted in every speech</span><span lang="fr">Comptés dans chaque discours</span></strong>
+      <span lang="en">All forms of a word (delve, delves, delved…). Topic phrases such as “critical minerals” are erased first.</span>
+      <span lang="fr">Toutes les formes d'un mot (delve, delves, delved…). Les expressions de sujet comme « critical minerals » sont effacées avant.</span>
+    </li>
+    <li>
+      <strong><span lang="en">Per million words, per half-year</span><span lang="fr">Par million de mots, par semestre</span></strong>
+      <span lang="en">Long or short speeches weigh the same. A half-year with fewer than 500 speeches is dropped.</span>
+      <span lang="fr">Discours longs ou courts pèsent pareil. Un semestre de moins de 500 discours est retiré.</span>
+    </li>
+    <li>
+      <strong><span lang="en">An index: 100 = the usual level</span><span lang="fr">Un indice : 100 = le niveau habituel</span></strong>
+      <span lang="en">Each parliament is divided by its own 2016–2022 average. 200 means twice as many AI-typical words as before ChatGPT.</span>
+      <span lang="fr">Chaque parlement est divisé par sa propre moyenne 2016–2022. 200 veut dire deux fois plus de mots typiques de l'IA qu'avant ChatGPT.</span>
+    </li>
+    <li>
+      <strong><span lang="en">How the curves are drawn</span><span lang="fr">Comment les courbes sont tracées</span></strong>
+      <span lang="en">Dots are the raw half-years. The line averages each half-year with its two neighbours (weights 1, 2, 1) to calm the noise. Grey lines mark public model releases: dates, not proof of use.</span>
+      <span lang="fr">Les points sont les semestres bruts. La ligne fait la moyenne de chaque semestre avec ses deux voisins (poids 1, 2, 1) pour calmer le bruit. Les traits gris marquent les sorties publiques de modèles : des dates, pas une preuve d'usage.</span>
+    </li>
+    <li>
+      <strong><span lang="en">A test, not a feeling</span><span lang="fr">Un test, pas une impression</span></strong>
+      <span lang="en">We extend the 2016–2022 trend and compare each later year with it. z ≥ 2 means the gap is unlikely to be chance. Placebo: the same test with a fake ChatGPT in 2017–2018 should find nothing.</span>
+      <span lang="fr">On prolonge la tendance 2016–2022 et on y compare chaque année suivante. z ≥ 2 : l'écart a peu de chances d'être dû au hasard. Placebo : le même test avec un faux ChatGPT en 2017–2018 ne doit rien trouver.</span>
+    </li>
+  </ol>
+  <a class="deep-link" href="#appendix" data-open-appendix>🔬 <span lang="en">Every number, test and command</span><span lang="fr">Tous les chiffres, tests et commandes</span> <span aria-hidden="true">↓</span></a>
+</dialog>
+
+<script src="data/llm_vocab.js?v=3"></script>
+<script src="assets/charts.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
+<script src="assets/story.js?v=3"></script>
 </body>
 </html>

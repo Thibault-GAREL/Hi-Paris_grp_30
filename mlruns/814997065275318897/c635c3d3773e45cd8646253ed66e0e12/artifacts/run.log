@@ -1,0 +1,76 @@
+[18:06:03] === llm-vocab_run-04 ===
+[18:06:03] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[18:06:10] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[18:06:10] git      : 4784e15 (main, modifie)
+[18:06:10] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\llm-vocab_run-04\run.log
+[18:06:13] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run c635c3d3773e45cd8646253ed66e0e12)
+[18:06:13] config   : LLM_SOURCES=['us_congress', 'assemblee', 'senat', 'uk_commons', 'italia'], LLM_FIRST_YEAR=2012, LLM_BASELINE_START=2016, LLM_BASELINE_END=2022, LLM_PLACEBO_BASELINE_START=2012, LLM_PLACEBO_BASELINE_END=2016 ...
+[18:06:13]            detail complet dans config.json
+[18:06:13] --- 1. corpus ---
+[18:06:13] corpus   : corpus_text.parquet already built, reused
+[18:06:16] italy    : x_Italia.csv chunk 1 read (200,000 speeches)
+[18:06:19] italy    : x_Italia.csv chunk 2 read (200,000 speeches)
+[18:06:19] italy    : x_Italia.csv chunk 3 read (38,394 speeches)
+[18:06:21] italy    : 438,394 speeches saved to D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\data\2-processed\corpus_text_italia.parquet
+[18:06:26] corpus   : 863,520 speeches since 2012
+[18:06:26] --- 2. a priori marker words ---
+[18:07:01]   us_congress :  85,520 speeches,  4,906 marker occurrences, 23% copies of a template
+[18:07:01]   markers  20%|##        | 1/5 ETA 02:19
+[18:07:35]   assemblee   : 240,992 speeches,  2,772 marker occurrences, 30% copies of a template
+[18:07:35]   markers  40%|####      | 2/5 ETA 01:44
+[18:08:01]   senat       : 151,006 speeches,  1,860 marker occurrences, 40% copies of a template
+[18:08:01]   markers  60%|######    | 3/5 ETA 01:03
+[18:08:33]   uk_commons  :  96,126 speeches,  2,998 marker occurrences, 3% copies of a template
+[18:08:33]   markers  80%|########  | 4/5 ETA 00:31
+[18:09:20]   italia      : 289,876 speeches,  2,030 marker occurrences, 37% copies of a template
+[18:09:20]   markers 100%|##########| 5/5 ETA 00:00
+[18:09:20]   markers termine, 5 iterations en 02:54
+[18:09:21] --- 3. marker set against the pre-ChatGPT trend (and placebo) ---
+[18:09:21]   real          us_congress  2023: markers x1.28 vs trend (z=+2.4), speeches with a marker 5.5% vs 4.6% expected (+0.9 pts, z=+1.7)
+[18:09:21]   real          us_congress  2024: markers x2.40 vs trend (z=+10.2), speeches with a marker 9.5% vs 4.6% expected (+4.9 pts, z=+7.6)
+[18:09:21]   placebo       us_congress  2017: markers x0.87 vs trend (z=-1.1), speeches with a marker 4.9% vs 5.3% expected (-0.4 pts, z=-0.6)
+[18:09:21]   placebo       us_congress  2018: markers x0.81 vs trend (z=-1.4), speeches with a marker 4.8% vs 5.7% expected (-0.8 pts, z=-1.1)
+[18:09:21]   real          assemblee    2023: markers x0.97 vs trend (z=-0.2), speeches with a marker 1.2% vs 1.3% expected (-0.1 pts, z=-0.6)
+[18:09:21]   real          assemblee    2024: markers x1.14 vs trend (z=+0.8), speeches with a marker 1.4% vs 1.3% expected (+0.0 pts, z=+0.0)
+[18:09:21]   placebo       assemblee    2017: markers x0.90 vs trend (z=-0.6), speeches with a marker 1.0% vs 1.0% expected (+0.0 pts, z=+0.2)
+[18:09:21]   placebo       assemblee    2018: markers x0.83 vs trend (z=-1.0), speeches with a marker 0.9% vs 1.0% expected (-0.1 pts, z=-0.6)
+[18:09:21]   real          senat        2023: markers x1.15 vs trend (z=+0.8), speeches with a marker 1.4% vs 1.3% expected (+0.1 pts, z=+0.3)
+[18:09:21]   real          senat        2024: markers x0.90 vs trend (z=-0.5), speeches with a marker 1.1% vs 1.4% expected (-0.2 pts, z=-1.0)
+[18:09:21]   real          senat        2025: markers x1.28 vs trend (z=+1.3), speeches with a marker 1.7% vs 1.4% expected (+0.2 pts, z=+0.9)
+[18:09:21]   real          senat        2026: markers x0.99 vs trend (z=-0.0), speeches with a marker 1.4% vs 1.5% expected (-0.1 pts, z=-0.2)
+[18:09:21]   placebo       senat        2017: markers x0.83 vs trend (z=-1.1), speeches with a marker 1.1% vs 1.2% expected (-0.1 pts, z=-0.6)
+[18:09:21]   placebo       senat        2018: markers x0.85 vs trend (z=-1.0), speeches with a marker 1.1% vs 1.3% expected (-0.1 pts, z=-1.0)
+[18:09:21]   placebo       uk_commons   2017: markers x1.00 vs trend (z=-0.1), speeches with a marker 3.0% vs 3.1% expected (-0.2 pts, z=-1.0)
+[18:09:21]   placebo       uk_commons   2018: markers x0.97 vs trend (z=-0.5), speeches with a marker 3.0% vs 3.2% expected (-0.2 pts, z=-1.2)
+[18:09:21]   placebo       italia       2017: markers x1.62 vs trend (z=+3.7), speeches with a marker 0.7% vs 0.5% expected (+0.2 pts, z=+1.9)
+[18:09:21]   placebo       italia       2018: markers x1.23 vs trend (z=+1.2), speeches with a marker 0.6% vs 0.5% expected (+0.2 pts, z=+1.1)
+[18:09:21]   robustness: every copy-paste template counted once
+[18:09:21]   real_dedup    us_congress  2023: markers x1.24 vs trend (z=+2.1), speeches with a marker 7.4% vs 6.2% expected (+1.2 pts, z=+1.6)
+[18:09:21]   real_dedup    us_congress  2024: markers x2.24 vs trend (z=+9.2), speeches with a marker 11.9% vs 6.2% expected (+5.7 pts, z=+6.6)
+[18:09:21]   placebo_dedup us_congress  2017: markers x0.87 vs trend (z=-1.1), speeches with a marker 6.4% vs 6.8% expected (-0.4 pts, z=-0.6)
+[18:09:21]   placebo_dedup us_congress  2018: markers x0.81 vs trend (z=-1.5), speeches with a marker 6.3% vs 7.4% expected (-1.1 pts, z=-1.3)
+[18:09:21]   real_dedup    assemblee    2023: markers x0.97 vs trend (z=-0.2), speeches with a marker 1.6% vs 1.8% expected (-0.2 pts, z=-0.7)
+[18:09:21]   real_dedup    assemblee    2024: markers x1.15 vs trend (z=+0.8), speeches with a marker 1.9% vs 1.9% expected (+0.0 pts, z=+0.0)
+[18:09:21]   placebo_dedup assemblee    2017: markers x0.89 vs trend (z=-0.6), speeches with a marker 1.5% vs 1.5% expected (-0.0 pts, z=-0.1)
+[18:09:21]   placebo_dedup assemblee    2018: markers x0.82 vs trend (z=-1.0), speeches with a marker 1.4% vs 1.6% expected (-0.2 pts, z=-1.1)
+[18:09:21]   real_dedup    senat        2023: markers x1.15 vs trend (z=+0.8), speeches with a marker 2.4% vs 2.4% expected (+0.0 pts, z=+0.1)
+[18:09:21]   real_dedup    senat        2024: markers x0.90 vs trend (z=-0.5), speeches with a marker 2.0% vs 2.5% expected (-0.5 pts, z=-1.2)
+[18:09:21]   real_dedup    senat        2025: markers x1.28 vs trend (z=+1.3), speeches with a marker 2.9% vs 2.6% expected (+0.3 pts, z=+0.6)
+[18:09:21]   real_dedup    senat        2026: markers x0.99 vs trend (z=-0.0), speeches with a marker 2.5% vs 2.8% expected (-0.3 pts, z=-0.5)
+[18:09:21]   placebo_dedup senat        2017: markers x0.82 vs trend (z=-1.1), speeches with a marker 1.7% vs 1.9% expected (-0.2 pts, z=-0.9)
+[18:09:21]   placebo_dedup senat        2018: markers x0.85 vs trend (z=-1.0), speeches with a marker 1.8% vs 2.1% expected (-0.3 pts, z=-1.2)
+[18:09:21]   placebo_dedup uk_commons   2017: markers x1.00 vs trend (z=-0.0), speeches with a marker 3.1% vs 3.2% expected (-0.2 pts, z=-0.9)
+[18:09:21]   placebo_dedup uk_commons   2018: markers x0.97 vs trend (z=-0.5), speeches with a marker 3.1% vs 3.3% expected (-0.2 pts, z=-1.3)
+[18:09:21]   placebo_dedup italia       2017: markers x1.63 vs trend (z=+3.8), speeches with a marker 1.2% vs 0.8% expected (+0.4 pts, z=+1.7)
+[18:09:21]   placebo_dedup italia       2018: markers x1.22 vs trend (z=+1.2), speeches with a marker 1.0% vs 0.7% expected (+0.2 pts, z=+0.9)
+[18:09:21] --- 4. data-driven discovery (train) and replication (test) ---
+[18:09:25]   us_congress : 18 words above trend in 2024, 78% replicated on test, 3 a priori markers. Top ratios: promising, demonstrating, opposition, claim, unwavering, skills, testament, bright
+[18:09:31]   assemblee   : 21 words above trend in 2024, 100% replicated on test, 0 a priori markers. Top ratios: létale, palliatifs, mourir, euthanasie, anticipées, suicide, élevage, patient
+[18:09:35]   senat       : 0 words above trend in 2024, 0% replicated on test, 0 a priori markers. Top ratios: 
+[18:09:35]   uk_commons  : no data in 2024, skipped
+[18:09:35]   italia      : no data in 2024, skipped
+[18:09:35] --- 5. figures and web data ---
+[18:09:42] figures  : 10 files in D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\results\llm-vocab_run-04_date-2026-11-28
+[18:09:42] --- termine en 03:38 ---
+[18:09:42] final    : real/us_congress/2023/rate_ratio 1.2755  real/us_congress/2023/rate_z 2.4212  real/us_congress/2023/share_gap_pts 0.9369  real/us_congress/2024/rate_ratio 2.3998  real/us_congress/2024/rate_z 10.2370  real/us_congress/2024/share_gap_pts 4.9379  placebo/us_congress/2017/rate_ratio 0.8678  placebo/us_congress/2017/rate_z -1.0807  placebo/us_congress/2017/share_gap_pts -0.3563  placebo/us_congress/2018/rate_ratio 0.8099  placebo/us_congress/2018/rate_z -1.4460  placebo/us_congress/2018/share_gap_pts -0.8177  real/assemblee/2023/rate_ratio 0.9720  real/assemblee/2023/rate_z -0.1721  real/assemblee/2023/share_gap_pts -0.1178  real/assemblee/2024/rate_ratio 1.1447  real/assemblee/2024/rate_z 0.7823  real/assemblee/2024/share_gap_pts 0.0089  placebo/assemblee/2017/rate_ratio 0.9034  placebo/assemblee/2017/rate_z -0.5644  placebo/assemblee/2017/share_gap_pts 0.0276  placebo/assemblee/2018/rate_ratio 0.8251  placebo/assemblee/2018/rate_z -0.9780  placebo/assemblee/2018/share_gap_pts -0.1123  real/senat/2023/rate_ratio 1.1487  real/senat/2023/rate_z 0.7651  real/senat/2023/share_gap_pts 0.0646  real/senat/2024/rate_ratio 0.8994  real/senat/2024/rate_z -0.4800  real/senat/2024/share_gap_pts -0.2472  real/senat/2025/rate_ratio 1.2753  real/senat/2025/rate_z 1.2699  real/senat/2025/share_gap_pts 0.2213  real/senat/2026/rate_ratio 0.9931  real/senat/2026/rate_z -0.0283  real/senat/2026/share_gap_pts -0.0558  placebo/senat/2017/rate_ratio 0.8297  placebo/senat/2017/rate_z -1.0788  placebo/senat/2017/share_gap_pts -0.0984  placebo/senat/2018/rate_ratio 0.8545  placebo/senat/2018/rate_z -1.0105  placebo/senat/2018/share_gap_pts -0.1475  placebo/uk_commons/2017/rate_ratio 0.9969  placebo/uk_commons/2017/rate_z -0.0542  placebo/uk_commons/2017/share_gap_pts -0.1744  placebo/uk_commons/2018/rate_ratio 0.9719  placebo/uk_commons/2018/rate_z -0.5487  placebo/uk_commons/2018/share_gap_pts -0.1993  placebo/italia/2017/rate_ratio 1.6157  placebo/italia/2017/rate_z 3.7055  placebo/italia/2017/share_gap_pts 0.2270  placebo/italia/2018/rate_ratio 1.2326  placebo/italia/2018/rate_z 1.2411  placebo/italia/2018/share_gap_pts 0.1511  real_dedup/us_congress/2023/rate_ratio 1.2382  real_dedup/us_congress/2023/rate_z 2.0918  real_dedup/us_congress/2023/share_gap_pts 1.2290  real_dedup/us_congress/2024/rate_ratio 2.2421  real_dedup/us_congress/2024/rate_z 9.1788  real_dedup/us_congress/2024/share_gap_pts 5.7036  placebo_dedup/us_congress/2017/rate_ratio 0.8704  placebo_dedup/us_congress/2017/rate_z -1.1250  placebo_dedup/us_congress/2017/share_gap_pts -0.4409  placebo_dedup/us_congress/2018/rate_ratio 0.8128  placebo_dedup/us_congress/2018/rate_z -1.5160  placebo_dedup/us_congress/2018/share_gap_pts -1.1092  real_dedup/assemblee/2023/rate_ratio 0.9724  real_dedup/assemblee/2023/rate_z -0.1711  real_dedup/assemblee/2023/share_gap_pts -0.1924  real_dedup/assemblee/2024/rate_ratio 1.1452  real_dedup/assemblee/2024/rate_z 0.7915  real_dedup/assemblee/2024/share_gap_pts 0.0134  placebo_dedup/assemblee/2017/rate_ratio 0.8946  placebo_dedup/assemblee/2017/rate_z -0.6275  placebo_dedup/assemblee/2017/share_gap_pts -0.0219  placebo_dedup/assemblee/2018/rate_ratio 0.8214  placebo_dedup/assemblee/2018/rate_z -1.0213  placebo_dedup/assemblee/2018/share_gap_pts -0.2236  real_dedup/senat/2023/rate_ratio 1.1494  real_dedup/senat/2023/rate_z 0.7623  real_dedup/senat/2023/share_gap_pts 0.0266  real_dedup/senat/2024/rate_ratio 0.8997  real_dedup/senat/2024/rate_z -0.4750  real_dedup/senat/2024/share_gap_pts -0.5110  real_dedup/senat/2025/rate_ratio 1.2770  real_dedup/senat/2025/rate_z 1.2679  real_dedup/senat/2025/share_gap_pts 0.2796  real_dedup/senat/2026/rate_ratio 0.9894  real_dedup/senat/2026/rate_z -0.0431  real_dedup/senat/2026/share_gap_pts -0.2876  placebo_dedup/senat/2017/rate_ratio 0.8244  placebo_dedup/senat/2017/rate_z -1.1141  placebo_dedup/senat/2017/share_gap_pts -0.2361  placebo_dedup/senat/2018/rate_ratio 0.8512  placebo_dedup/senat/2018/rate_z -1.0332  placebo_dedup/senat/2018/share_gap_pts -0.2837  placebo_dedup/uk_commons/2017/rate_ratio 0.9975  placebo_dedup/uk_commons/2017/rate_z -0.0442  placebo_dedup/uk_commons/2017/share_gap_pts -0.1690  placebo_dedup/uk_commons/2018/rate_ratio 0.9719  placebo_dedup/uk_commons/2018/rate_z -0.5477  placebo_dedup/uk_commons/2018/share_gap_pts -0.2130  placebo_dedup/italia/2017/rate_ratio 1.6260  placebo_dedup/italia/2017/rate_z 3.7826  placebo_dedup/italia/2017/share_gap_pts 0.4048  placebo_dedup/italia/2018/rate_ratio 1.2185  placebo_dedup/italia/2018/rate_z 1.1818  placebo_dedup/italia/2018/share_gap_pts 0.2498  discovery/us_congress/n_words 18.0000  discovery/us_congress/replication_rate 0.7778  discovery/us_congress/n_literature_markers 3.0000  discovery/assemblee/n_words 21.0000  discovery/assemblee/replication_rate 1.0000  discovery/assemblee/n_literature_markers 0.0000  discovery/senat/n_words 0.0000  discovery/senat/replication_rate 0.0000  discovery/senat/n_literature_markers 0.0000
+[18:09:42] courbes  : mlflow ui (depuis D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30)

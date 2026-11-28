@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/Hackathon%20Hi%21Paris/Hi%21Paris_grp_30/mlruns/814997065275318897/c635c3d3773e45cd8646253ed66e0e12/artifacts
+end_time: 1795885782479
+entry_point_name: ''
+experiment_id: '814997065275318897'
+lifecycle_stage: active
+run_id: c635c3d3773e45cd8646253ed66e0e12
+run_name: llm-vocab_run-04
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795885573923
+status: 3
+tags: []
+user_id: garel

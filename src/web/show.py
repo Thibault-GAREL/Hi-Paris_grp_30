@@ -24,7 +24,8 @@ import pandas as pd
 from src.web.build_site import WEB_DATA_DIR
 
 US = ["us_congress", "uk_commons"]
-EUROPE = ["assemblee", "senat", "uk_commons"]
+EUROPE = ["assemblee", "senat", "uk_commons", "italia"]
+ITALY = ["italia"]
 FRANCE = ["assemblee", "senat"]
 BASELINE = (2016, 2022)
 SUMMARY_YEAR = 2024
@@ -68,6 +69,15 @@ def word_table(data: dict, sources: list[str], word: str | None) -> pd.DataFrame
     return summary.sort_values(sort_key, ascending=False).round(2)
 
 
+def italy_words(data: dict, word: str | None) -> pd.DataFrame:
+    """Italian marker words per year (per million words). The data stop in 2022, so no 2024 summary."""
+    if word:
+        return word_table(data, ITALY, word)
+    rates = pd.DataFrame(data["word_rates"])
+    rates = rates[rates["source"].isin(ITALY)]
+    return rates.pivot(index="year", columns="word", values="per_million").round(1)
+
+
 def excess_table(data: dict, sources: list[str]) -> pd.DataFrame:
     """Words discovered on the train split and checked on the test split."""
     frames = []
@@ -103,6 +113,8 @@ CHARTS: dict[str, tuple[str, Callable[[dict, argparse.Namespace], pd.DataFrame]]
     "index-europe": ("marker index, European parliaments", lambda d, a: index_table(d, EUROPE)),
     "words-us": ("English marker words (use --word)", lambda d, a: word_table(d, US, a.word)),
     "words-france": ("French marker words (use --word)", lambda d, a: word_table(d, FRANCE, a.word)),
+    "index-italy": ("marker index, Italian Parliament (control)", lambda d, a: index_table(d, ITALY)),
+    "words-italy": ("Italian marker words, per year (use --word)", lambda d, a: italy_words(d, a.word)),
     "excess-us": ("discovered excess words, US Congress", lambda d, a: excess_table(d, ["us_congress"])),
     "excess-france": ("discovered excess words, French Parliament", lambda d, a: excess_table(d, FRANCE)),
     "tests": ("statistical tests and controls", lambda d, a: tests_table(d)),
@@ -112,7 +124,7 @@ CHARTS: dict[str, tuple[str, Callable[[dict, argparse.Namespace], pd.DataFrame]]
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Print the numbers behind one chart of the web page.")
     parser.add_argument("chart", nargs="?", choices=sorted(CHARTS), help="chart identifier")
-    parser.add_argument("--word", help="one marker word, for words-us and words-france")
+    parser.add_argument("--word", help="one marker word, for words-us, words-france and words-italy")
     args = parser.parse_args(argv)
 
     if args.chart is None:

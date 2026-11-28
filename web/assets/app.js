@@ -2,8 +2,9 @@
  * The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center
  * Copyright (C) 2026 Hi!ckathon #7, Group 30. LGPL-3.0-or-later, see LICENSE.
  *
- * Page logic: language and theme switches, numbers bound to the data, charts,
- * tables and the command blocks of every <details>. All numbers come from
+ * Page logic of the data science appendix: language switch, numbers bound to the
+ * data, charts, tables and the command blocks of every <details>. The story above
+ * it (assets/story.js) reuses the helpers exposed as window.App. All numbers come from
  * window.LLM_VOCAB (web/data/llm_vocab.js, written by `python -m src.web.build_site`),
  * so re-running the study updates the whole page, text included.
  */
@@ -12,7 +13,6 @@
 
   const DATA = window.LLM_VOCAB;
   const LANG_KEY = 'hickathon30-lang';
-  const THEME_KEY = 'darkMode';
   const BASELINE = [2016, 2022];
   const SUMMARY_YEAR = 2024;
 
@@ -21,6 +21,7 @@
     assemblee: { color: 'var(--s-an)', en: 'French National Assembly', fr: 'Assemblée nationale' },
     senat: { color: 'var(--s-senat)', en: 'French Senate', fr: 'Sénat' },
     uk_commons: { color: 'var(--s-uk)', en: 'UK House of Commons', fr: 'Communes (R.-U.)' },
+    italia: { color: 'var(--s-it)', en: 'Italian Parliament', fr: 'Parlement italien' },
   };
 
   /* --- Language and formatting ------------------------------------------------ */
@@ -93,6 +94,9 @@
    *   placebo                              significant placebo tests, "k / n"
    *   excess|source|count|replication      discovery summary
    *   run                                  run folder the page was built from
+   *   speeches|source                      speeches of one parliament in the study
+   *   years|source                         first and last year of one parliament
+   *   indexrange|source                    lowest and highest half-year index
    */
   const FORMATS = {
     ratio: (v) => ratio(v),
@@ -131,6 +135,15 @@
       return pct(rep, 0);
     }
     if (kind === 'run') return DATA.run || '?';
+    if (kind === 'speeches') return num(indexRows(args[0]).reduce((s, r) => s + r.n_speeches, 0), 0);
+    if (kind === 'years') {
+      const years = indexRows(args[0]).map((r) => r.year);
+      return years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '?';
+    }
+    if (kind === 'indexrange') {
+      const values = indexRows(args[0]).map((r) => r.index);
+      return values.length ? `${num(Math.min(...values), 0)} → ${num(Math.max(...values), 0)}` : '?';
+    }
     return '?';
   }
 
@@ -234,6 +247,7 @@
     const chips = root.querySelector('.chips');
     const box = root.querySelector('.chart-box');
     const tableBox = root.querySelector('.word-table');
+    const withTable = cfg.table !== false && tableBox;
 
     function toggle(word) {
       if (selected.has(word)) selected.delete(word);
@@ -294,6 +308,7 @@
         tipFooter: () => `${selectionLabel()}, ${t('per million words', 'par million de mots')}`,
       });
 
+      if (!withTable) return;
       // Table: one row per word, a group of columns per parliament.
       const head1 = h('tr', {}, [h('th', { rowspan: '2' }, t('Word', 'Mot'))].concat(
         cfg.tableSources.map((id) => h('th', { colspan: '4', style: 'text-align:center' }, [
@@ -510,12 +525,6 @@
   }
 
   function setupToggles() {
-    document.getElementById('theme-toggle').addEventListener('click', (event) => {
-      revealFrom(event.currentTarget, () => {
-        const dark = document.documentElement.classList.toggle('dark');
-        try { localStorage.setItem(THEME_KEY, String(dark)); } catch (e) { /* private browsing */ }
-      });
-    });
     document.getElementById('lang-toggle').addEventListener('click', (event) => {
       revealFrom(event.currentTarget, () => {
         const next = lang() === 'fr' ? 'en' : 'fr';
@@ -537,18 +546,21 @@
       return;
     }
     commandBlocks();
-    indexChart(document.getElementById('chart-overview'), ['us_congress', 'assemblee', 'senat', 'uk_commons'], false);
+    indexChart(document.getElementById('chart-overview'), ['us_congress', 'assemblee', 'senat', 'uk_commons', 'italia'], false);
     indexChart(document.getElementById('chart-us-index'), ['us_congress'], true);
     wordExplorer(document.getElementById('chart-us-words'), {
       chartSources: ['us_congress', 'uk_commons'], tableSources: ['us_congress'], defaultWord: 'unwavering', controls: ['critical'],
     });
     excessChart(document.getElementById('chart-us-excess'), 'us_congress');
-    indexChart(document.getElementById('chart-eu-index'), ['assemblee', 'senat', 'uk_commons'], true);
+    indexChart(document.getElementById('chart-eu-index'), ['assemblee', 'senat', 'uk_commons', 'italia'], true);
     wordExplorer(document.getElementById('chart-fr-words'), {
       chartSources: ['assemblee', 'senat'], tableSources: ['assemblee', 'senat'], defaultWord: 'crucial',
     });
     excessChart(document.getElementById('chart-fr-excess'), 'assemblee');
     excessChart(document.getElementById('chart-fr-excess'), 'senat');
+    wordExplorer(document.getElementById('chart-it-words'), {
+      chartSources: ['italia'], tableSources: ['italia'], defaultWord: 'cruciale', table: false,
+    });
     testsTable(document.getElementById('tests'));
     document.querySelectorAll('[data-table="index"]').forEach(indexTable);
     bindStats();
@@ -566,6 +578,12 @@
     // Charts drawn inside a closed <details> have no width yet: draw them on opening.
     document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open) renderAll(); }));
   }
+
+  // Helpers shared with the story (assets/story.js), which starts after this file.
+  window.App = {
+    DATA, SOURCES, BASELINE, lang, t, num, ratio, periodLabel, decimalYear,
+    indexRows, releases, register, renderAll, h, sourceLabel,
+  };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();

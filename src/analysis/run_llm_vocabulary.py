@@ -25,6 +25,8 @@ from src.analysis.llm_markers import (
     EN_MARKERS,
     FR_CONTROLS,
     FR_MARKERS,
+    IT_CONTROLS,
+    IT_MARKERS,
     markers_for,
 )
 from src.analysis.llm_vocabulary import (
@@ -46,7 +48,7 @@ from src.analysis.plots import (
     plot_word_rates,
 )
 from src.config import Config, config
-from src.data.make_dataset import build_text_corpus, load_text_corpus
+from src.data.make_dataset import build_italy_corpus, build_text_corpus, load_text_corpus
 from src.run_logger import RunLogger
 
 
@@ -223,13 +225,14 @@ def main(argv: list[str] | None = None) -> None:
 
         run.section("1. corpus")
         build_text_corpus(cfg, force=args.rebuild, log=run.log)
+        build_italy_corpus(cfg, force=args.rebuild, log=run.log)
         corpus = load_text_corpus(cfg, sources=cfg.LLM_SOURCES, min_year=cfg.LLM_FIRST_YEAR)
         run.log(f"corpus   : {len(corpus):,} speeches since {cfg.LLM_FIRST_YEAR}")
 
         run.section("2. a priori marker words")
         by_year, by_year_unique, by_half = count_all_sources(corpus, cfg, run)
         index = marker_index(by_half, baseline, cfg.LLM_MIN_SPEECHES_PER_HALF)
-        all_words = list({**EN_MARKERS, **EN_CONTROLS, **FR_MARKERS, **FR_CONTROLS})
+        all_words = list({**EN_MARKERS, **EN_CONTROLS, **FR_MARKERS, **FR_CONTROLS, **IT_MARKERS, **IT_CONTROLS})
         rates = word_rates(by_year, all_words, cfg.LLM_MIN_SPEECHES_PER_YEAR)
         index.to_csv(out / "marker_index_by_half_year.csv", index=False)
         rates.to_csv(out / "word_rates_by_year.csv", index=False)
@@ -257,6 +260,10 @@ def main(argv: list[str] | None = None) -> None:
         fr_words = most_frequent_words(rates, fr_sources, FR_MARKERS, FR_CONTROLS, k)
         figures += plot_word_rates(rates, fr_words, fr_sources, chatgpt, out / "fig3_words_fr",
                                    "LLM marker words in the French Parliament")
+        it_words = most_frequent_words(rates, ["italia"], IT_MARKERS, IT_CONTROLS, k)
+        if it_words:
+            figures += plot_word_rates(rates, it_words, ["italia"], chatgpt, out / "fig5_words_it",
+                                       "LLM marker words in the Italian Parliament (control, data stop in Sept 2022)")
         if discovered:
             figures += plot_excess_words(discovered, cfg.LLM_DISCOVERY_TOP_K, cfg.LLM_DISCOVERY_YEAR,
                                          out / "fig4_excess_words")

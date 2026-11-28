@@ -9,7 +9,8 @@ Usage, from the project root:
     python -m src.web.deploy --dry-run                        # only show the changes
 
 It keeps a clone of the site repository in build/site/ (never versioned), mirrors
-web/ into it, then commits and pushes that repository only. The project repository
+web/ into it (raw pictures and .docx briefs excepted), then commits and pushes that
+repository only. The project repository
 itself is left untouched. The site is online about one minute after the push.
 """
 
@@ -26,6 +27,15 @@ SITE_REPO = "https://github.com/hickathon7-group30/hickathon7-group30.github.io.
 SITE_URL = "https://hickathon7-group30.github.io/"
 WEB_DIR = PROJECT_ROOT / "web"
 CLONE = PROJECT_ROOT / "build" / "site"
+# Working files that stay out of the public site: the raw pictures (the page
+# shows the edited copies of assets/img/, see make_images.py) and the brief.
+EXCLUDED_DIRS = ("assets/image/",)
+EXCLUDED_SUFFIXES = (".docx",)
+
+
+def published(name: str) -> bool:
+    """True for a file of web/ that belongs on the site."""
+    return not name.startswith(EXCLUDED_DIRS) and not name.lower().endswith(EXCLUDED_SUFFIXES)
 
 
 def git(*args: str, cwd: Path = CLONE) -> str:
@@ -41,6 +51,7 @@ def has_commits() -> bool:
 def sync() -> None:
     """Make the clone an exact copy of web/ (new, changed and removed files)."""
     web_files = {p.relative_to(WEB_DIR).as_posix() for p in WEB_DIR.rglob("*") if p.is_file()}
+    web_files = {name for name in web_files if published(name)}
     tracked = set(git("ls-files").splitlines()) if has_commits() else set()
     for name in sorted(tracked - web_files):
         git("rm", "-q", "--", name)

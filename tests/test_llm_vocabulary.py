@@ -12,7 +12,14 @@ import re
 import numpy as np
 import pandas as pd
 
-from src.analysis.llm_markers import EN_CONFOUNDS, EN_CONTROLS, EN_MARKERS, FR_MARKERS, is_literature_marker
+from src.analysis.llm_markers import (
+    EN_CONFOUNDS,
+    EN_CONTROLS,
+    EN_MARKERS,
+    FR_MARKERS,
+    IT_MARKERS,
+    is_literature_marker,
+)
 from src.analysis.llm_vocabulary import (
     LOWERCASE_WORD,
     count_markers,
@@ -104,6 +111,19 @@ def test_discovery_vocabulary_skips_capitalised_names():
     tokens = re.findall(LOWERCASE_WORD, "Mr. DELAHUNT said Madam Speaker the bill is pivotal à l'Assemblée")
     assert "pivotal" in tokens and "said" in tokens
     assert not any(t in tokens for t in ("delahunt", "elahunt", "madam", "speaker", "assemblée", "ssemblée"))
+
+
+def test_italian_markers_match_their_forms_and_nothing_close():
+    text = (
+        "una scelta cruciale e di primaria importanza, un pilastro imprescindibile, facendo leva "
+        "sul panorama europeo, testimonia un impegno incrollabile: approfondire un mosaico robusto"
+    )
+    corpus = pd.DataFrame({"clean_text": [text, "un panoramico pilastrino, il testimone cruciverba"]})
+    counts = count_markers(corpus, IT_MARKERS, list(IT_MARKERS), [])
+    for word in ("cruciale", "di primaria importanza", "pilastro", "imprescindibile", "fare leva",
+                 "panorama", "testimonia", "incrollabile", "approfondire", "mosaico", "robusto"):
+        assert counts.loc[0, word] == 1, word
+    assert counts.loc[1, "n_markers"] == 0
 
 
 if __name__ == "__main__":

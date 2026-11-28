@@ -72,6 +72,32 @@
     tip.style.top = Math.max(0, y - th / 2) + 'px';
   }
 
+  /* Monotone cubic curve through pixel points (Fritsch and Carlson): smooth,
+   * never overshoots, so a smoothed line cannot invent a peak. */
+  function monotonePath(pts) {
+    const n = pts.length;
+    if (n < 3) return pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+    const dx = [], m = [];
+    for (let i = 0; i < n - 1; i++) {
+      dx.push(pts[i + 1][0] - pts[i][0]);
+      m.push((pts[i + 1][1] - pts[i][1]) / (dx[i] || 1));
+    }
+    const tangent = [m[0]];
+    for (let i = 1; i < n - 1; i++) {
+      tangent.push(m[i - 1] * m[i] <= 0 ? 0
+        : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]));
+    }
+    tangent.push(m[n - 2]);
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < n - 1; i++) {
+      const h = dx[i] / 3;
+      d += `C${(pts[i][0] + h).toFixed(1)},${(pts[i][1] + tangent[i] * h).toFixed(1)} ` +
+        `${(pts[i + 1][0] - h).toFixed(1)},${(pts[i + 1][1] - tangent[i + 1] * h).toFixed(1)} ` +
+        `${pts[i + 1][0].toFixed(1)},${pts[i + 1][1].toFixed(1)}`;
+    }
+    return d;
+  }
+
   function pointerX(svg, width, event) {
     const rect = svg.getBoundingClientRect();
     return (event.clientX - rect.left) * (width / rect.width);
@@ -85,6 +111,11 @@
    *   yLabel      title of the y axis, yFormat(value)
    *   refY        horizontal dashed reference line
    *   band        { x0, x1, label } shaded period
+   *   bands       [{ x0, x1, label, cls, top }] more shaded periods (e.g. "no data yet"),
+   *               labelled at the top when `top` is set
+   *   series[].smooth  draw a monotone curve instead of straight segments
+   *   series[].raw     [{ x, y }] raw values drawn as faint dots behind the line
+   *   animate     lines get pathLength=1 and the class "draw", for a CSS draw-in
    *   releases    [{ name, x }] vertical lines labelled at the top
    *   tipTitle(x, rows), tipValue(point, series)
    */
@@ -139,10 +170,13 @@
     const plotBottom = height - margin.bottom;
     const plotRight = width - margin.right;
 
-    if (opts.band) {
-      const b = opts.band;
-      svgEl('rect', { x: x(b.x0), y: margin.top, width: x(b.x1) - x(b.x0), height: plotBottom - margin.top, class: 'band' }, svg);
-      text(svg, x(b.x0) + 6, plotBottom - 7, b.label, 'band-label');
+    const bands = (opts.band ? [opts.band] : []).concat(opts.bands || []);
+    for (const b of bands) {
+      const x0 = Math.max(x(b.x0), margin.left);
+      const x1 = Math.min(x(b.x1), plotRight);
+      if (x1 <= x0) continue;
+      svgEl('rect', { x: x0, y: margin.top, width: x1 - x0, height: plotBottom - margin.top, class: 'band ' + (b.cls || '') }, svg);
+      if (b.label) text(svg, x0 + 6, b.top ? margin.top + 14 : plotBottom - 7, b.label, 'band-label ' + (b.cls || ''));
     }
 
     const grid = svgEl('g', { class: 'grid' }, svg);
@@ -172,11 +206,21 @@
     }
 
     const sorted = series.map((s) => ({ s, pts: s.points.slice().sort((a, b) => a.x - b.x) }));
+    for (const { s } of sorted) {
+      for (const p of s.raw || []) {
+        const dot = svgEl('circle', { cx: x(p.x), cy: y(p.y), r: 3.2, class: 'series-raw' }, svg);
+        dot.style.fill = s.color;
+      }
+    }
     for (const { s, pts } of sorted) {
-      const d = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.x).toFixed(1)},${y(p.y).toFixed(1)}`).join('');
-      const path = svgEl('path', { d, class: 'series-line' }, svg);
+      const pixels = pts.map((p) => [x(p.x), y(p.y)]);
+      const d = s.smooth
+        ? monotonePath(pixels)
+        : pixels.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+      const path = svgEl('path', { d, class: 'series-line' + (opts.animate ? ' draw' : '') }, svg);
+      if (opts.animate) path.setAttribute('pathLength', '1');
       path.style.stroke = s.color;
-      if (opts.markers !== false) {
+      if (opts.markers !== false && !s.smooth) {
         for (const p of pts) {
           const dot = svgEl('circle', { cx: x(p.x), cy: y(p.y), r: 2.6, class: 'series-dot' }, svg);
           dot.style.fill = s.color;
