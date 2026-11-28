@@ -42,6 +42,16 @@ data/2-processed/*
 data/3-external/*
 !data/**/.gitkeep
 
+# Test-set predictions: never versioned. This repository is public, and a prediction file
+# on the organizers' test ids would let anyone reuse our leaderboard entries (and the ids
+# come from the confidential files, art. 7 bis and 13). Submissions are shared privately.
+outputs/submissions/
+outputs/predictions/
+outputs/results/**/submission_*.csv
+mlruns/**/submission_*.csv
+# Fitted cross-view students (binary pickles, rebuilt by python -m src.models.cross_view)
+outputs/models/**/students.joblib
+
 # Outputs and MLflow: NOTHING is excluded here.
 # outputs/models/, outputs/results/, outputs/logs/ and mlruns/ are versioned on purpose,
 # so a run stays readable and plottable from GitHub alone (RunLogger keeps the logs light).
