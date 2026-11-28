@@ -140,7 +140,13 @@ Le règlement demande aussi que ce dossier couvre la méthodologie, ses **limite
 - **Contrôles en place** : placebo avec un faux point de rupture (2017 et 2018, rien ne doit sortir), un discours par modèle de texte, et le retrait des expressions thématiques comme « critical race theory ».
 - **Vagues par modèle** : les sorties sont annotées sur la courbe (ChatGPT, GPT-4, Claude 3, GPT-4o, DeepSeek-R1, GPT-5). Attribuer un mot à un modèle précis demande des mots signature publiés. Sans ça, on parle de « vocabulaire LLM » en général.
 - **À faire, lien avec les cibles** : comparer la valence et l'arousal des discours avec et sans vocabulaire LLM. Ça relie le leaderboard à la question de société.
-- **Plateforme web, faite** : `web/index.html`, page statique au style du portfolio de Thibault (FR et EN, thème sombre). Courbes interactives pour le Congrès américain, l'Assemblée, le Sénat et les Communes, chacune avec un `<details>` qui donne les commandes et l'explication complète. Mise à jour après un nouveau run : `python -m src.web.build_site`. Chiffres d'une courbe dans le terminal : `python -m src.web.show <courbe>`.
+- **Plateforme web, en ligne** : **https://thibault-garel.github.io/** (lien à déposer sur HFactory). Page statique au style du portfolio de Thibault, anglais par défaut, bascule FR, thème sombre. Courbes interactives pour le Congrès américain, l'Assemblée, le Sénat et les Communes, chacune avec un `<details>` qui donne les commandes et l'explication complète. Sources dans `web/`. Le dépôt `Thibault-GAREL.github.io` ne contient que ce dossier, poussé par `git subtree`.
+  - Chiffres d'une courbe dans le terminal : `python -m src.web.show <courbe>`.
+  - Mettre le site à jour après un nouveau run (environ 1 min avant d'être en ligne) :
+
+```powershell
+python -m src.web.build_site ; git add web ; git commit -m "Update the web page with the latest study run" ; git push ; git subtree push --prefix web site main
+```
 
 **Références**
 
