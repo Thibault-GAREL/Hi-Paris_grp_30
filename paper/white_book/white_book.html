@@ -77,7 +77,7 @@
   .chart .t-callout { font-size: 12px; fill: #1e293b; font-weight: 700; }
   .chart .t-label, .chart .t-callout, .chart .t-release { paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
   .stats { display: grid; gap: 1.6mm; grid-template-rows: repeat(3, 1fr); }
-  .stat { border-radius: 2.2mm; padding: 1.5mm 2.4mm; border: 0.3mm solid var(--line); border-left-width: 1.1mm; }
+  .stat { display: flex; flex-direction: column; justify-content: center; border-radius: 2.2mm; padding: 1.5mm 2.4mm; border: 0.3mm solid var(--line); border-left-width: 1.1mm; }
   .stat.us { border-left-color: var(--us); background: #f1f7fe; }
   .stat.fr { border-left-color: var(--an); background: #fef5f0; }
   .stat.ctl { border-left-color: #94a3b8; background: var(--soft); }
@@ -291,7 +291,7 @@
           <li>The French and Italian lists are our translations, validated by no study. Topics also move the counts.</li>
           <li>UK data stop in 2019 and Italy in Sept. 2022: references, not verdicts.</li>
           <li>Newer models leave fewer marker words, so recent years may be under-counted.</li>
-          <li class="src">Kobak et al. 2025 (Science Advances), Liang et al. 2024 (ICML). Data: Hi! PARIS. Study {{run}}.</li>
+          <li class="src">Kobak et al. 2025 (Science Advances), Liang et al. 2024 (ICML). Data: Hi! PARIS. Study <span style="white-space:nowrap">{{run}}</span>.</li>
         </ul>
       </div>
       <div class="team">
