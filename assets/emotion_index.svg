@@ -1,0 +1,137 @@
+<svg viewBox="0 0 1430 520" xmlns="http://www.w3.org/2000/svg" width="1430" height="520" preserveAspectRatio="xMidYMid meet">
+  <title>How the label-free emotion index works, from the speech features to the valence and arousal scores</title>
+  <!--
+    Node registry (x | y | w | h), arrows derived from it:
+      features   40 | 110 | 200 | 150    right (240, 185)
+      cues      270 | 110 | 200 | 150    left (270, 185), right (470, 185), bottom (330, 260) and (410, 260)
+      zscore    500 | 110 | 200 | 150    left (500, 185), right (700, 185)
+      average   730 | 110 | 200 | 150    left (730, 185), right (930, 185)
+      scale     960 | 110 | 200 | 150    left (960, 185), right (1160, 185)
+      output   1190 | 110 | 200 | 150    left (1190, 185)
+      valence    40 | 320 | 560 | 170    top (330, 320)
+      arousal   640 | 320 | 750 | 170    top (860, 320)
+    Arrow tips stop 2px before the target edge.
+  -->
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+      text { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; }
+    </style>
+    <filter id="shadow-sm" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#00000018"/>
+    </filter>
+    <filter id="shadow-md" x="-8%" y="-8%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#00000020"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-violet" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <rect width="1430" height="520" fill="#FFFFFF"/>
+
+  <text x="40" y="52" font-size="18" font-weight="700" fill="#1E293B">How the emotion index works</text>
+  <text x="40" y="76" font-size="12" font-weight="400" fill="#64748B">214 features in, two scores out. No label, no pretrained model, no weight fitted on a target.</text>
+
+  <!-- 1. Speech features (input, orange) -->
+  <g>
+    <rect x="40" y="110" width="200" height="150" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <text x="56" y="140" font-size="13" font-weight="600" fill="#9A3412">Speech features</text>
+    <text x="56" y="164" font-size="11" fill="#475569">214 columns per speech</text>
+    <text x="56" y="182" font-size="11" fill="#475569">NRC VAD lexicon</text>
+    <text x="56" y="200" font-size="11" fill="#475569">punctuation and style</text>
+    <text x="56" y="218" font-size="11" fill="#475569">discourse markers</text>
+    <text x="56" y="242" font-size="10" fill="#9CA3AF">given by the organizers</text>
+  </g>
+
+  <!-- 2. Pick signed cues (violet) -->
+  <g>
+    <rect x="270" y="110" width="200" height="150" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <text x="286" y="140" font-size="13" font-weight="600" fill="#6D28D9">Pick signed cues</text>
+    <text x="286" y="164" font-size="11" fill="#475569">4 cues for valence</text>
+    <text x="286" y="182" font-size="11" fill="#475569">10 cues for arousal</text>
+    <text x="286" y="200" font-size="11" fill="#475569">the sign comes from</text>
+    <text x="286" y="218" font-size="11" fill="#475569">what the cue means</text>
+    <text x="286" y="242" font-size="10" fill="#9CA3AF">no label, nothing fitted</text>
+  </g>
+
+  <!-- 3. Standardize (cyan) -->
+  <g>
+    <rect x="500" y="110" width="200" height="150" rx="10" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <text x="516" y="140" font-size="13" font-weight="600" fill="#0E7490">Standardize</text>
+    <text x="516" y="164" font-size="11" fill="#475569">z-score of each cue</text>
+    <text x="516" y="182" font-size="11" fill="#475569">mean and std of train</text>
+    <text x="516" y="200" font-size="11" fill="#475569">rare densities clipped</text>
+    <text x="516" y="242" font-size="10" fill="#9CA3AF">0.5% and 99.5% quantiles</text>
+  </g>
+
+  <!-- 4. Equal weights (key block, yellow) -->
+  <g>
+    <rect x="730" y="110" width="200" height="150" rx="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="1.8" filter="url(#shadow-md)"/>
+    <text x="746" y="140" font-size="13" font-weight="600" fill="#975A13">Equal weights</text>
+    <text x="746" y="164" font-size="11" fill="#475569">average of the z-scores</text>
+    <text x="746" y="182" font-size="11" fill="#475569">each cue counts the same</text>
+    <text x="746" y="200" font-size="11" fill="#475569">the ranking is the model</text>
+    <text x="746" y="242" font-size="10" fill="#9CA3AF">Dawes 1979</text>
+  </g>
+
+  <!-- 5. Target scale (changed step, red) -->
+  <g>
+    <rect x="960" y="110" width="200" height="150" rx="10" fill="#FEE2E2" stroke="#EF4444" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <text x="976" y="140" font-size="13" font-weight="600" fill="#991B1B">Put on target scale</text>
+    <text x="976" y="164" font-size="11" fill="#475569">centre 0.5 (neutral)</text>
+    <text x="976" y="182" font-size="11" fill="#475569">spread from 3 probes</text>
+    <text x="976" y="200" font-size="11" fill="#475569">std 0.087 V, 0.090 A</text>
+    <text x="976" y="242" font-size="10" fill="#9CA3AF">the CCC wants full spread</text>
+  </g>
+
+  <!-- 6. Prediction (output, emerald) -->
+  <g>
+    <rect x="1190" y="110" width="200" height="150" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#shadow-sm)"/>
+    <text x="1206" y="140" font-size="13" font-weight="600" fill="#065F46">Prediction</text>
+    <text x="1206" y="164" font-size="11" fill="#475569">valence in [0, 1]</text>
+    <text x="1206" y="182" font-size="11" fill="#475569">arousal in [0, 1]</text>
+    <text x="1206" y="200" font-size="11" fill="#475569">one small JSON file</text>
+    <text x="1206" y="242" font-size="10" fill="#9CA3AF">10,000 speeches in 0.5 s</text>
+  </g>
+
+  <!-- Pipeline arrows -->
+  <line x1="240" y1="185" x2="268" y2="185" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="470" y1="185" x2="498" y2="185" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="700" y1="185" x2="728" y2="185" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="930" y1="185" x2="958" y2="185" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="1160" y1="185" x2="1188" y2="185" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Cue details: dashed links from "Pick signed cues" -->
+  <path d="M 330,260 L 330,318" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round" marker-end="url(#arrow-violet)"/>
+  <path d="M 410,260 L 410,275 Q 410,295 430,295 L 840,295 Q 860,295 860,315 L 860,318" fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round" marker-end="url(#arrow-violet)"/>
+
+  <!-- Valence cues (blue) -->
+  <g>
+    <rect x="40" y="320" width="560" height="170" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+    <text x="60" y="350" font-size="13" font-weight="600" fill="#1D4ED8">Valence, 4 cues (unpleasant to pleasant)</text>
+    <text x="60" y="378" font-size="11" fill="#475569">+  lexicon valence, corrected for negation (VADER rule)</text>
+    <text x="60" y="402" font-size="11" fill="#475569">+  very positive words minus very negative words</text>
+    <text x="60" y="426" font-size="11" fill="#475569">+  share of words above 0.6 minus share below 0.4</text>
+    <text x="60" y="450" font-size="11" fill="#475569">+  positive framing minus negative framing</text>
+  </g>
+
+  <!-- Arousal cues (rose) -->
+  <g>
+    <rect x="640" y="320" width="750" height="170" rx="14" fill="#FDF2F8" stroke="#EC4899" stroke-width="1.5"/>
+    <text x="660" y="350" font-size="13" font-weight="600" fill="#9D174D">Arousal, 10 cues (calm to excited)</text>
+    <text x="660" y="378" font-size="11" fill="#475569">+  lexicon arousal</text>
+    <text x="660" y="402" font-size="11" fill="#475569">+  share of activating words</text>
+    <text x="660" y="426" font-size="11" fill="#475569">+  angry words (negative and activating)</text>
+    <text x="660" y="450" font-size="11" fill="#475569">+  exclamation marks</text>
+    <text x="660" y="474" font-size="11" fill="#475569">+  confrontation words</text>
+    <text x="1030" y="378" font-size="11" fill="#475569">+  intensifiers and emphasis</text>
+    <text x="1030" y="402" font-size="11" fill="#475569">+  distance of valence from neutral</text>
+    <text x="1030" y="426" font-size="11" fill="#475569">+  emotional magnitude</text>
+    <text x="1030" y="450" font-size="11" fill="#475569">+  "you" addressed to someone</text>
+    <text x="1030" y="474" font-size="11" fill="#475569">+  questions</text>
+  </g>
+</svg>

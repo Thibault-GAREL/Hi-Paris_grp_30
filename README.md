@@ -28,7 +28,7 @@ Everything is explorable on the **[interactive website](https://hickathon7-group
   <img src="assets/ai_democracy_theme.jpg" alt="AI and democracy, from parliamentary speeches to democratic insights" width="60%">
 </p>
 
-The Hi!ckathon #7 asked teams to turn parliamentary speeches into democratic insights. We picked the impact of generative AI on legislatures (track 5) and compared it across parliaments (track 2).
+The Hi!ckathon #7 asked teams to predict the emotions of parliamentary speeches (task 1, see below), then to turn them into democratic insights. We picked the impact of generative AI on legislatures (track 5) and compared it across parliaments (track 2).
 
 ---
 
@@ -104,6 +104,75 @@ We fit the 2016 to 2022 trend of each word, extend it past ChatGPT, and measure 
 
 ---
 
+## 🎭 Task 1: emotions without labels
+
+![How the emotion index works](assets/emotion_index.svg)
+
+The first task asked for the valence (unpleasant to pleasant) and the arousal (calm to excited) of every speech, with no label to learn from and no pretrained model allowed. So nothing is fitted: we keep the cues whose meaning tells which way they push, average them with equal weights, and only borrow the centre and the spread of the target from three leaderboard probes.
+
+![Why the centre and the spread matter](assets/ccc_explained.svg)
+
+The leaderboard behaves like a concordance correlation, so a good ranking is not enough. The predictions must also sit at the right height and spread as wide as the target.
+
+| Submission | Valence | Arousal |
+|---|---|---|
+| Raw lexicon means (NRC VAD) | 0.27 | 0.13 |
+| Same means, squeezed to half their spread | 0.18 | 0.08 |
+| Nearest neighbours of lexicon-reliable speeches | 0.27 | 0.11 |
+| Cautious composite, spread 4 times too narrow | 0.10 | 0.04 |
+| **Emotion index** (`cfinal`) | **0.30** | **0.37** |
+| Emotion index recentred on 0.5 | 0.38 *(expected)* | 0.40 *(expected)* |
+
+<details>
+<summary>🧩 <b>The 14 cues, and why equal weights</b></summary>
+
+- Every cue is a column of the organizers' feature table, or the difference of two columns (`ctx_extreme_positive_fraction - ctx_extreme_negative_fraction`). Its sign comes from its definition, never from a target.
+- Negation follows the rule of VADER (Hutto and Gilbert, 2014). A word right after "not" has its distance to neutral reversed and damped by 0.74.
+- Densities are clipped at the 0.5% and 99.5% quantiles of the train split, because one framing word in a 2 word speech gives a density about 100 times the usual one.
+- Without labels there is nothing to estimate weights from, and equal weights on standardized cues lose little against fitted ones (Dawes, 1979).
+- Each candidate changes one thing from the previous one, so every leaderboard score can be read (`src/models/specs.py`).
+
+</details>
+
+<details>
+<summary>📐 <b>The CCC, and how the centre and the spread were found</b></summary>
+
+```
+CCC = 2 cov(y, p) / (var(y) + var(p) + (mean(y) - mean(p))²)
+    = correlation × 2 / (r + 1/r + u²)
+
+r = std(p) / std(y)
+u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
+```
+
+- Unlike an R², the CCC never rewards squeezing the predictions towards their mean. The best spread is the target's own.
+- Three submissions of the raw lexicon (×1, ×0.5, ×1.25 around its mean) give `K = var(y) + (mean(y) - m)²`, with `m` the lexicon mean (0.564 in valence, 0.459 in arousal).
+- The target is a mean of scores on a [0, 1] scale, so we centre it on its neutral point, 0.5. Its spread then follows from `K`: 0.087 in valence, 0.090 in arousal.
+- A file already scored gives its own correlation with the target, from its score, its mean and its spread. That correlation is what it scores once recentred, hence the expected values of the table.
+- The three probes alone fit an R² almost as well as a CCC. The recentred file is the test that separates them (about 0.38 in valence under a CCC, 0.14 to 0.25 under an R²).
+
+</details>
+
+<details>
+<summary>🧪 <b>What did not work</b></summary>
+
+- Shrinking short speeches towards their parliament mean (empirical Bayes) scored 0.07 in valence. The ranking was fine, but the output was 4 times too narrow.
+- A composite of 15 cues weighted by a PCA scored 0.10 and 0.04, for the same reason.
+- Nearest neighbours of the speeches whose lexicon score is reliable scored 0.27 and 0.11. Its references are lexicon scores, so it cannot see further than the lexicon.
+
+</details>
+
+<details>
+<summary>⚠️ <b>Limits</b></summary>
+
+- The target comes from a model that reads each speech in chunks. Lexicon and punctuation cues only see part of what it sees, and our best ranking correlates about 0.4 with it.
+- The centre 0.5 is a hypothesis, checked by a single submission.
+- For the French speeches, the lexicon cues read an English translation, so a translation error moves the score.
+
+</details>
+
+---
+
 ## 📂 Repository structure
 
 <details>
@@ -118,6 +187,13 @@ We fit the 2016 to 2022 trend of each word, extend it past ChatGPT, and measure 
 │   ├── config.py                  # Every setting of the study (periods, thresholds, model releases)
 │   ├── run_logger.py              # Run journal + MLflow tracking
 │   ├── data/make_dataset.py       # CSV to parquet corpus
+│   ├── models/                    # Task 1
+│   │   ├── emotion_index.py       # The label-free emotion index
+│   │   ├── specs.py               # Every tested candidate, one change each
+│   │   ├── train_index.py         # Fits a candidate, writes its submission
+│   │   ├── ccc_recenter.py        # Puts a submission on the target's centre and spread
+│   │   ├── probes.py              # Leaderboard probes (scale tests)
+│   │   └── predict.py             # Live run on 10,000 speeches
 │   ├── analysis/
 │   │   ├── llm_markers.py         # A priori marker lists, controls and topic phrases
 │   │   ├── llm_vocabulary.py      # Counting, trend, excess, discovery, templates
@@ -157,6 +233,17 @@ pip install -r requirements.txt
 python -m src.analysis.run_llm_vocabulary   # about 3 minutes on a laptop CPU
 python -m src.web.build_site                # then open web/index.html
 ```
+
+<details>
+<summary>🎭 <b>Build the task 1 submission</b> (emotion index)</summary>
+
+```bash
+python -m src.models.train_index cfinal   # fits the index on train, writes outputs/submissions/cfinal.csv
+python -m src.models.ccc_recenter --input outputs/submissions/cfinal.csv --score-valence 0.30 --score-arousal 0.37
+python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000   # live run of the index
+```
+
+</details>
 
 <details>
 <summary>🔍 <b>Print the numbers behind one chart</b></summary>

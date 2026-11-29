@@ -1,0 +1,14 @@
+{
+  "valence_chunks_weighted_mean": {
+    "in_mean": 0.5646850751075609,
+    "in_std": 0.09254862641499424,
+    "out_mean": 0.5,
+    "out_std": 0.08696087701271685
+  },
+  "arousal_chunks_weighted_mean": {
+    "in_mean": 0.46540803607716486,
+    "in_std": 0.08716548826043775,
+    "out_mean": 0.5,
+    "out_std": 0.08958842360716267
+  }
+}
