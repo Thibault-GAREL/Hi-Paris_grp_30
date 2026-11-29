@@ -1,0 +1,38 @@
+{
+  "candidate": "c6_all_families_raw",
+  "columns": [
+    "ctx_extreme_negative_fraction",
+    "ctx_extreme_positive_fraction",
+    "ctx_high_arousal_fraction",
+    "ctx_negation_scope_hit_fraction",
+    "ctx_negation_scope_valence_mean",
+    "ctx_negative_high_arousal_fraction",
+    "en_confrontation_density",
+    "en_emphasis_density",
+    "en_intensifier_density",
+    "en_negative_frame_density",
+    "en_positive_frame_density",
+    "exclamation_density",
+    "id",
+    "nrc_A_mean",
+    "nrc_V_fraction_above_060",
+    "nrc_V_fraction_below_040",
+    "nrc_V_mean",
+    "nrc_hit_count_log"
+  ],
+  "valence": {
+    "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 1,
+    "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 1,
+    "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 1,
+    "en_positive_frame_density - en_negative_frame_density": 1
+  },
+  "arousal": {
+    "nrc_A_mean": 1,
+    "ctx_high_arousal_fraction": 1,
+    "ctx_negative_high_arousal_fraction": 1,
+    "exclamation_density": 1,
+    "en_confrontation_density": 1,
+    "en_intensifier_density + en_emphasis_density": 1
+  },
+  "mode": "none"
+}

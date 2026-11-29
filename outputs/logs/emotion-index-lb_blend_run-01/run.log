@@ -1,0 +1,23 @@
+[21:10:26] === emotion-index-lb_blend_run-01 ===
+[21:10:26] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[21:10:26] python   : 3.10.11 | torch absent
+[21:10:26] git      : 9534db0 (daniel/model, modifie)
+[21:10:26] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-lb_blend_run-01\run.log
+[21:10:29] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 8045048feef34d73b5ae3757a73ca9b7)
+[21:10:29] config   : spec_file=C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\lb_blend_spec.json, spec_sha256=228ce0567908a4330dd14eb9e0502ca4efc4b59f4951afc9cd12564e96e2d72d, variant=lb_blend, member_paths.c0_raw=outputs/models/emotion-index-c0_raw_run-04_date-2026-11-28/model.json, member_paths.c1_shrink=outputs/models/emotion-index-c1_shrink_run-04_date-2026-11-28/model.json, member_paths.c4_all_families=outputs/models/emotion-index-c4_all_families_run-03_date-2026-11-28/model.json ...
+[21:10:29]            detail complet dans config.json
+[21:10:29] model    : outputs/models/emotion-index-lb_blend_run-01_date-2026-11-28/model.json (6 pinned members)
+[21:10:32]   valence/max_abs_diff_existing 2.819e-06  arousal/max_abs_diff_existing 2.170e-06
+[21:10:32] check    : max |diff| with lb_blend.csv = 2.82e-06 > 2e-06, NOT overwritten
+[21:10:32] member   : c0_raw               vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 1.21, A 0.07
+[21:10:32] member   : c1_shrink            vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 1.00, A 0.35
+[21:10:33] member   : c4_all_families      vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 1.41, A 1.16
+[21:10:33] member   : c6_all_families_raw  vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 0.73, A 0.55
+[21:10:33] member   : c7_rich_raw          vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 0.63, A 1.56
+[21:10:33] member   : cfinal               vs its own file: max |diff| V 5.0e-07, A 5.0e-07; gain in the blend V 0.00, A 0.00
+[21:10:33] bound    : 5e-07 + sum of gain x member gap = V 3.0e-06, A 2.3e-06. A blend gap below it comes from the members' files, not the blend
+[21:10:33] done     : lb_blend (372,812 rows) in 4 s
+[21:10:33] --- termine en 00:07 ---
+[21:10:33] final    : valence/max_abs_diff_existing 2.819e-06  arousal/max_abs_diff_existing 2.170e-06
+[21:10:33] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-lb_blend_run-01_date-2026-11-28
+[21:10:33] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

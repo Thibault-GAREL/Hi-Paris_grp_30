@@ -1,0 +1,16 @@
+{
+  "candidate": "c1_shrink",
+  "columns": [
+    "id",
+    "nrc_A_mean",
+    "nrc_V_mean",
+    "nrc_hit_count_log"
+  ],
+  "valence": {
+    "nrc_V_mean": 1
+  },
+  "arousal": {
+    "nrc_A_mean": 1
+  },
+  "mode": "shrink"
+}

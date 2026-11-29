@@ -1,0 +1,27 @@
+[15:03:42] === emotion-index-cv_xgboost_run-01 ===
+[15:03:42] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[15:03:42] python   : 3.10.11 | torch absent
+[15:03:42] git      : 9534db0 (daniel/model, modifie)
+[15:03:42] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cv_xgboost_run-01\run.log
+[15:03:42] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 3043d3c603654dcbbc7095143a57c6cf)
+[15:03:42] config   : teacher=cfinal, family=xgboost, grid=[{'max_depth': 4, 'learning_rate': 0.1, 'min_child_weight': 1}, {'max_depth': 6, 'learning_rate': 0.1, 'min_child_weight': 5}, {'max_depth': 8, 'learning_rate': 0.05, 'min_child_weight': 10}, {'max_depth': 10, 'learning_rate': 0.05, 'min_child_weight': 20}], student_columns=['log_n_words', 'glove_mean_00', 'glove_mean_01', 'glove_mean_02', 'glove_mean_03', 'glove_mean_04', 'glove_mean_05', 'glove_mean_06', 'glove_mean_07', 'glove_mean_08', 'glove_mean_09', 'glove_mean_10', 'glove_mean_11', 'glove_mean_12', 'glove_mean_13', 'glove_mean_14', 'glove_mean_15', 'glove_mean_16', 'glove_mean_17', 'glove_mean_18', 'glove_mean_19', 'glove_mean_20', 'glove_mean_21', 'glove_mean_22', 'glove_mean_23', 'glove_mean_24', 'glove_mean_25', 'glove_mean_26', 'glove_mean_27', 'glove_m, n_fit=400000, n_early=50000 ...
+[15:03:42]            detail complet dans config.json
+[15:03:43] view     : 73 student columns, none read by the teacher
+[15:07:36] valence  {'max_depth': 4, 'learning_rate': 0.1, 'min_child_weight': 1}: holdout R2 0.686 (short 0.838, long 0.588) in 234 s
+[15:12:00] valence  {'max_depth': 6, 'learning_rate': 0.1, 'min_child_weight': 5}: holdout R2 0.697 (short 0.845, long 0.603) in 264 s
+[15:20:00] valence  {'max_depth': 8, 'learning_rate': 0.05, 'min_child_weight': 10}: holdout R2 0.708 (short 0.852, long 0.615) in 479 s
+[15:28:42] valence  {'max_depth': 10, 'learning_rate': 0.05, 'min_child_weight': 20}: holdout R2 0.708 (short 0.852, long 0.615) in 522 s
+[15:57:38] arousal  {'max_depth': 4, 'learning_rate': 0.1, 'min_child_weight': 1}: holdout R2 0.679 (short 0.827, long 0.548) in 1736 s
+[16:01:47] arousal  {'max_depth': 6, 'learning_rate': 0.1, 'min_child_weight': 5}: holdout R2 0.693 (short 0.837, long 0.567) in 249 s
+[16:06:16] arousal  {'max_depth': 8, 'learning_rate': 0.05, 'min_child_weight': 10}: holdout R2 0.703 (short 0.842, long 0.580) in 269 s
+[16:11:02] arousal  {'max_depth': 10, 'learning_rate': 0.05, 'min_child_weight': 20}: holdout R2 0.704 (short 0.845, long 0.580) in 286 s
+[16:11:33] submit   : outputs\submissions\cv_xgboost_gauss.csv (format OK)
+[16:11:33] model    : gaussian shape saved to outputs\models\emotion-index-cv_xgboost_run-01_date-2026-11-28\model_gauss.json
+[16:11:54] submit   : outputs\submissions\cv_xgboost.csv (format OK)
+[16:11:54] model    : linear shape saved to outputs\models\emotion-index-cv_xgboost_run-01_date-2026-11-28\model.json
+[16:11:55]   valence_corr_gauss_with_cfinal_test 0.9195  valence_holdout_r2 0.7076  valence_holdout_r2_short 0.8524  valence_holdout_r2_long 0.6146  valence_corr_with_cfinal_test 0.9642  valence_test_std 0.0937  arousal_corr_gauss_with_cfinal_test 0.8749  arousal_holdout_r2 0.7038  arousal_holdout_r2_short 0.8447  arousal_holdout_r2_long 0.5798  arousal_corr_with_cfinal_test 0.9477  arousal_test_std 0.0863
+[16:11:55] done     : cv_xgboost.csv and cv_xgboost_gauss.csv in 4093 s
+[16:11:55] --- termine en 1:08:12 ---
+[16:11:55] final    : valence/r2 0.7075  valence/r2_short 0.8518  valence/r2_long 0.6148  valence/corr 0.8412  valence/seconds 522.4012  arousal/r2 0.7038  arousal/r2_short 0.8447  arousal/r2_long 0.5798  arousal/corr 0.8389  arousal/seconds 286.1986  valence_corr_gauss_with_cfinal_test 0.9195  valence_holdout_r2 0.7076  valence_holdout_r2_short 0.8524  valence_holdout_r2_long 0.6146  valence_corr_with_cfinal_test 0.9642  valence_test_std 0.0937  arousal_corr_gauss_with_cfinal_test 0.8749  arousal_holdout_r2 0.7038  arousal_holdout_r2_short 0.8447  arousal_holdout_r2_long 0.5798  arousal_corr_with_cfinal_test 0.9477  arousal_test_std 0.0863
+[16:11:55] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cv_xgboost_run-01_date-2026-11-28
+[16:11:55] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

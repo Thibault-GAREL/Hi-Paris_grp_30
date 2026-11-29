@@ -1,0 +1,14 @@
+[11:52:54] === emotion-index-final_run-02 ===
+[11:52:54] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[11:52:54] python   : 3.10.11 | torch absent
+[11:52:55] git      : 9534db0 (daniel/model, modifie)
+[11:52:55] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-final_run-02\run.log
+[11:52:59] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run da497868910f4b368438d918ade7ff70)
+[11:53:00] config   : spec_file=outputs\final_spec.json, spec_sha256=b0b8595f8148349725ed58bc6507fe189add2785a16e220169cc7650e20b697b, variant=final, member_paths.c0_raw=outputs/models/emotion-index-c0_raw_run-04_date-2026-11-28/model.json, member_paths.c1_shrink=outputs/models/emotion-index-c1_shrink_run-04_date-2026-11-28/model.json, member_paths.c4_all_families=outputs/models/emotion-index-c4_all_families_run-03_date-2026-11-28/model.json ...
+[11:53:00]            detail complet dans config.json
+[11:53:01] model    : outputs/models/emotion-index-final_run-02_date-2026-11-29/model.json (7 pinned members)
+[11:53:41] submit   : outputs/submissions/final.csv (format OK)
+[11:53:41] done     : final (372,812 rows) in 42 s
+[11:53:41] --- termine en 00:46 ---
+[11:53:41] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-final_run-02_date-2026-11-29
+[11:53:41] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

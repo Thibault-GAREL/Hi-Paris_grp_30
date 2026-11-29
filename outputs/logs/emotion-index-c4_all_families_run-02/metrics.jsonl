@@ -1,0 +1,4 @@
+{"t": 2.924, "valence/tau2_shortest_decile": 1.90867539794933, "valence/tau2_median_decile": 0.2265264966562445, "valence/out_std": 0.06389484121033798}
+{"t": 2.924, "arousal/tau2_shortest_decile": 1.2131854864163798, "arousal/tau2_median_decile": 0.0681917455357397, "arousal/out_std": 0.056501370357511044}
+{"t": 4.793, "test/valence_chunks_weighted_mean_mean": 0.5641773268429505, "test/valence_chunks_weighted_mean_std": 0.07670763385244277}
+{"t": 4.799, "test/arousal_chunks_weighted_mean_mean": 0.46323167461570675, "test/arousal_chunks_weighted_mean_std": 0.05238539299257212}

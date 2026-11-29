@@ -1,0 +1,7 @@
+{
+  "kind": "seed_lexicon",
+  "partner": null,
+  "speeches": 150000,
+  "dim": 200,
+  "window": 5
+}

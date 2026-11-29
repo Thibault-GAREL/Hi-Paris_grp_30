@@ -1,0 +1,197 @@
+{
+  "name": "c8_c6_spread",
+  "valence": {
+    "components": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 1,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 1,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 1,
+      "en_positive_frame_density - en_negative_frame_density": 1
+    },
+    "anchor": "nrc_V_mean",
+    "anchor_std": "nrc_V_std",
+    "mode": "none",
+    "winsorize": true,
+    "spread": 1.3,
+    "lows": {
+      "en_positive_frame_density - en_negative_frame_density": -0.022727273404598236
+    },
+    "highs": {
+      "en_positive_frame_density - en_negative_frame_density": 0.043478261679410934
+    },
+    "medians": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.5559697151184082,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.125,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.25,
+      "en_positive_frame_density - en_negative_frame_density": 0.0
+    },
+    "means": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.5569317936897278,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.1321355253458023,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.24325914680957794,
+      "en_positive_frame_density - en_negative_frame_density": 0.001062018214724958
+    },
+    "stds": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.06392811238765717,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.18066982924938202,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.2312699258327484,
+      "en_positive_frame_density - en_negative_frame_density": 0.006060667335987091
+    },
+    "length_edges": [
+      3.0000000152372346,
+      4.000000150353914,
+      7.000000045711703,
+      11.999998915820502,
+      23.00000061315322,
+      39.00000143138984,
+      58.000005470207334,
+      88.0000110316149,
+      143.99999160728723
+    ],
+    "length_means": [
+      -0.12790158363068213,
+      -0.028794460492819775,
+      -0.18245380313207005,
+      0.049066151751454026,
+      0.05378232554740532,
+      0.055007455323449195,
+      0.07335683000940295,
+      0.061940017463423785,
+      0.05856288706561178,
+      0.08420254390516713
+    ],
+    "length_stds": [
+      1.5641935687919502,
+      1.1905760367005374,
+      0.7590676875936435,
+      0.7083441823548716,
+      0.61891209785849,
+      0.5743943772704209,
+      0.5360349366896765,
+      0.4764888205506656,
+      0.4339872475470992,
+      0.39588094628298864
+    ],
+    "length_tau2": [
+      1.90867539794933,
+      0.6650437257240881,
+      0.24511160961992356,
+      0.22864379865171325,
+      0.2159410973941721,
+      0.2265264966562445,
+      0.2180140384329522,
+      0.17951191128064178,
+      0.15758740661926415,
+      0.138295854917185
+    ],
+    "anchor_scale": 12.064870868209695,
+    "final_mean": 5.898489626789395e-07,
+    "final_std": 0.770883008347491,
+    "out_mean": 0.559926450252533,
+    "out_std": 0.06389484121033798,
+    "out_min": 0.0,
+    "out_max": 1.0
+  },
+  "arousal": {
+    "components": {
+      "nrc_A_mean": 1,
+      "ctx_high_arousal_fraction": 1,
+      "ctx_negative_high_arousal_fraction": 1,
+      "exclamation_density": 1,
+      "en_confrontation_density": 1,
+      "en_intensifier_density + en_emphasis_density": 1
+    },
+    "anchor": "nrc_A_mean",
+    "anchor_std": "nrc_A_std",
+    "mode": "none",
+    "winsorize": true,
+    "spread": 1.6,
+    "lows": {
+      "exclamation_density": 0.0,
+      "en_confrontation_density": 0.0,
+      "en_intensifier_density + en_emphasis_density": 0.0
+    },
+    "highs": {
+      "exclamation_density": 50.0,
+      "en_confrontation_density": 0.01123595517128706,
+      "en_intensifier_density + en_emphasis_density": 0.1428571492433548
+    },
+    "medians": {
+      "nrc_A_mean": 0.46800002455711365,
+      "ctx_high_arousal_fraction": 0.08571428805589676,
+      "ctx_negative_high_arousal_fraction": 0.0,
+      "exclamation_density": 0.0,
+      "en_confrontation_density": 0.0,
+      "en_intensifier_density + en_emphasis_density": 0.0
+    },
+    "means": {
+      "nrc_A_mean": 0.46100810170173645,
+      "ctx_high_arousal_fraction": 0.09495584666728973,
+      "ctx_negative_high_arousal_fraction": 0.019953010603785515,
+      "exclamation_density": 1.767077922821045,
+      "en_confrontation_density": 0.0001306498161284253,
+      "en_intensifier_density + en_emphasis_density": 0.003243762534111738
+    },
+    "stds": {
+      "nrc_A_mean": 0.056501369923353195,
+      "ctx_high_arousal_fraction": 0.10393984615802765,
+      "ctx_negative_high_arousal_fraction": 0.05647125467658043,
+      "exclamation_density": 6.893189907073975,
+      "en_confrontation_density": 0.0010536914924159646,
+      "en_intensifier_density + en_emphasis_density": 0.013205775059759617
+    },
+    "length_edges": [
+      3.0000000152372346,
+      4.000000150353914,
+      7.000000045711703,
+      11.999998915820502,
+      23.00000061315322,
+      39.00000143138984,
+      58.000005470207334,
+      88.0000110316149,
+      143.99999160728723
+    ],
+    "length_means": [
+      0.06998856712495431,
+      0.11894279819614689,
+      -0.10167735972628911,
+      -0.05840444161787221,
+      -0.06179174302276267,
+      -0.02202293218323058,
+      0.01618149813876446,
+      0.03745705135544404,
+      0.06377001224759513,
+      0.08848328944759701
+    ],
+    "length_stds": [
+      1.1797277798911827,
+      0.7506502618701425,
+      0.43778964442162044,
+      0.397809749839229,
+      0.352906007764311,
+      0.33586955330048723,
+      0.34706094792002107,
+      0.3429774790139145,
+      0.3211839482055628,
+      0.2813339917367578
+    ],
+    "length_tau2": [
+      1.2131854864163798,
+      0.27137549117054566,
+      0.04670073203775757,
+      0.022988511853190313,
+      0.04927367584257865,
+      0.0681917455357397,
+      0.09148212850381718,
+      0.09796443038290421,
+      0.09042840256495588,
+      0.07166326120405053
+    ],
+    "anchor_scale": 9.191399753808998,
+    "final_mean": 1.2451891913513254e-07,
+    "final_std": 0.519326681593898,
+    "out_mean": 0.46100810170173645,
+    "out_std": 0.056501370357511044,
+    "out_min": 0.0,
+    "out_max": 1.0
+  }
+}

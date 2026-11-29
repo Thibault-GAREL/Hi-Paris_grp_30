@@ -1,0 +1,18 @@
+[10:52:38] === emotion-index-c6_all_families_raw_run-02 ===
+[10:52:38] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[10:52:38] python   : 3.10.11 | torch absent
+[10:52:38] git      : 71927cc (daniel/model, modifie)
+[10:52:38] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-c6_all_families_raw_run-02\run.log
+[10:52:38] mlflow   : indisponible (Exception), suivi limite au metrics.jsonl
+[10:52:38] config   : candidate=c6_all_families_raw, columns=['ctx_extreme_negative_fraction', 'ctx_extreme_positive_fraction', 'ctx_high_arousal_fraction', 'ctx_negation_scope_hit_fraction', 'ctx_negation_scope_valence_mean', 'ctx_negative_high_arousal_fraction', 'en_confrontation_density', 'en_emphasis_density', 'en_intensifier_density', 'en_negative_frame_density', 'en_positive_frame_density', 'exclamation_density', 'id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_fraction_above_060', 'nrc_V_fraction_below_040', 'nrc_V_mean', 'nrc_V_std', 'nrc_hit_count_log'], valence.nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)=1, valence.ctx_extreme_positive_fraction - ctx_extreme_negative_fraction=1, valence.nrc_V_fraction_above_060 - nrc_V_fraction_below_040=1, valence.en_positive_frame_density - en_negative_frame_density=1 ...
+[10:52:38]            detail complet dans config.json
+[10:52:38] train    : 869,896 speeches, 20 columns
+[10:52:40] model    : saved to outputs\models\emotion-index-c6_all_families_raw_run-02_date-2026-11-28\model.json
+[10:52:40]   valence/tau2_shortest_decile 2.2523  valence/tau2_median_decile 0.1153  valence/out_std 0.0639
+[10:52:40]   arousal/tau2_shortest_decile 1.5583  arousal/tau2_median_decile 0.0252  arousal/out_std 0.0565
+[10:52:42]   test/valence_chunks_weighted_mean_mean 0.5635  test/valence_chunks_weighted_mean_std 0.0721
+[10:52:42]   test/arousal_chunks_weighted_mean_mean 0.4631  test/arousal_chunks_weighted_mean_std 0.0603
+[10:52:42] submit   : outputs\submissions\c6_all_families_raw.csv (372,812 rows, format OK) in 4.4 s
+[10:52:42] --- termine en 00:04 ---
+[10:52:42] final    : valence/tau2_shortest_decile 2.2523  valence/tau2_median_decile 0.1153  valence/out_std 0.0639  arousal/tau2_shortest_decile 1.5583  arousal/tau2_median_decile 0.0252  arousal/out_std 0.0565  test/valence_chunks_weighted_mean_mean 0.5635  test/valence_chunks_weighted_mean_std 0.0721  test/arousal_chunks_weighted_mean_mean 0.4631  test/arousal_chunks_weighted_mean_std 0.0603
+[10:52:42] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-c6_all_families_raw_run-02_date-2026-11-28

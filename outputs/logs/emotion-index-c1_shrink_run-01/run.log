@@ -1,0 +1,19 @@
+[10:47:08] === emotion-index-c1_shrink_run-01 ===
+[10:47:08] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[10:47:08] python   : 3.10.11 | torch absent
+[10:47:08] git      : 71927cc (daniel/model, modifie)
+[10:47:08] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-c1_shrink_run-01\run.log
+[10:47:08] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 860692713ae74e1dbfe711c45e36b01a)
+[10:47:08] config   : candidate=c1_shrink, columns=['id', 'nrc_A_mean', 'nrc_V_mean', 'nrc_hit_count_log'], valence.nrc_V_mean=1, arousal.nrc_A_mean=1, mode=shrink
+[10:47:08]            detail complet dans config.json
+[10:47:08] train    : 869,896 speeches, 4 columns
+[10:47:09] model    : saved to outputs\models\emotion-index-c1_shrink_run-01_date-2026-11-28\model.json
+[10:47:09]   valence/tau2 0.0324  valence/sigma2 6.6904  valence/out_std 0.0062
+[10:47:09]   arousal/tau2 1.000e-08  arousal/sigma2 6.8746  arousal/out_std 2.413e-09
+[10:47:11]   test/valence_chunks_weighted_mean_mean 0.5600  test/valence_chunks_weighted_mean_std 0.0062
+[10:47:11]   test/arousal_chunks_weighted_mean_mean 0.4610  test/arousal_chunks_weighted_mean_std 2.414e-09
+[10:47:11] submit   : outputs\submissions\c1_shrink.csv (372,812 rows, format OK) in 3.2 s
+[10:47:11] --- termine en 00:03 ---
+[10:47:11] final    : valence/tau2 0.0324  valence/sigma2 6.6904  valence/out_std 0.0062  arousal/tau2 1.000e-08  arousal/sigma2 6.8746  arousal/out_std 2.413e-09  test/valence_chunks_weighted_mean_mean 0.5600  test/valence_chunks_weighted_mean_std 0.0062  test/arousal_chunks_weighted_mean_mean 0.4610  test/arousal_chunks_weighted_mean_std 2.414e-09
+[10:47:11] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-c1_shrink_run-01_date-2026-11-28
+[10:47:11] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

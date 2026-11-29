@@ -1,0 +1,17 @@
+[16:48:10] === emotion-index-cfinal3_run-02 ===
+[16:48:10] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[16:48:10] python   : 3.10.11 | torch absent
+[16:48:10] git      : 9534db0 (daniel/model, modifie)
+[16:48:10] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cfinal3_run-02\run.log
+[16:48:17] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run e5a0bc2ae9854d328437084ad6ad3698)
+[16:48:31] check    : (vocabulary + form) / 2 vs cfinal arousal composite, max gap 1.07e-06
+[16:48:31] config   : valence_source=cfinal2, student_params.max_depth=10, student_params.learning_rate=0.05, student_params.min_child_weight=20, vocabulary=['nrc_A_mean', 'ctx_high_arousal_fraction', 'ctx_negative_high_arousal_fraction', 'nrc_V_mean_abs_neutral', 'ctx_lexical_emotional_magnitude_mean'], form=['exclamation_density', 'question_density', 'en_pronoun_you_density', 'en_confrontation_density', 'en_intensifier_density + en_emphasis_density'] ...
+[16:48:31]            detail complet dans config.json
+[16:59:37]   arousal_vocabulary/holdout_r2 0.7420  arousal_vocabulary/seconds 665.4374
+[17:00:04] check    : with student weight 0, corr with cfinal arousal composite = 1.000000
+[17:00:58] submit   : outputs\submissions\cfinal3.csv (format OK)
+[17:00:58] model    : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cfinal3_run-02_date-2026-11-28\model.json in 761 s
+[17:00:58] --- termine en 12:48 ---
+[17:00:58] final    : arousal_vocabulary/holdout_r2 0.7420  arousal_vocabulary/seconds 665.4374
+[17:00:58] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cfinal3_run-02_date-2026-11-28
+[17:00:58] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

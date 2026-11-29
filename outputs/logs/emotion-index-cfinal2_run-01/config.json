@@ -1,0 +1,14 @@
+{
+  "source": "cv_xgboost",
+  "weights": {
+    "valence": 1.0,
+    "arousal": 0.0
+  },
+  "params": {
+    "valence": {
+      "max_depth": 8,
+      "learning_rate": 0.05,
+      "min_child_weight": 10
+    }
+  }
+}

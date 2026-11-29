@@ -1,0 +1,25 @@
+[14:39:44] === emotion-index-cv_ridge_run-01 ===
+[14:39:44] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[14:39:44] python   : 3.10.11 | torch absent
+[14:39:44] git      : 71927cc (daniel/model, modifie)
+[14:39:44] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cv_ridge_run-01\run.log
+[14:39:47] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run d101faedb519430f8801d95afdfbe559)
+[14:39:47] config   : teacher=cfinal, family=ridge, grid=[{'alpha': 1.0}, {'alpha': 30.0}, {'alpha': 1000.0}], student_columns=['log_n_words', 'glove_mean_00', 'glove_mean_01', 'glove_mean_02', 'glove_mean_03', 'glove_mean_04', 'glove_mean_05', 'glove_mean_06', 'glove_mean_07', 'glove_mean_08', 'glove_mean_09', 'glove_mean_10', 'glove_mean_11', 'glove_mean_12', 'glove_mean_13', 'glove_mean_14', 'glove_mean_15', 'glove_mean_16', 'glove_mean_17', 'glove_mean_18', 'glove_mean_19', 'glove_mean_20', 'glove_mean_21', 'glove_mean_22', 'glove_mean_23', 'glove_mean_24', 'glove_mean_25', 'glove_mean_26', 'glove_mean_27', 'glove_m, n_fit=400000, n_early=50000 ...
+[14:39:47]            detail complet dans config.json
+[14:39:47] view     : 73 student columns, none read by the teacher
+[14:39:54] valence  {'alpha': 1.0}: holdout R2 0.415 (short 0.464, long 0.381) in 7 s
+[14:40:01] valence  {'alpha': 30.0}: holdout R2 0.415 (short 0.464, long 0.381) in 7 s
+[14:40:08] valence  {'alpha': 1000.0}: holdout R2 0.414 (short 0.458, long 0.383) in 7 s
+[14:40:14] arousal  {'alpha': 1.0}: holdout R2 0.425 (short 0.534, long 0.322) in 7 s
+[14:40:21] arousal  {'alpha': 30.0}: holdout R2 0.425 (short 0.534, long 0.323) in 7 s
+[14:40:28] arousal  {'alpha': 1000.0}: holdout R2 0.422 (short 0.526, long 0.323) in 7 s
+[14:40:35] submit   : outputs\submissions\cv_ridge_gauss.csv (format OK)
+[14:40:35] model    : gaussian shape saved to outputs\models\emotion-index-cv_ridge_run-01_date-2026-11-28\model_gauss.json
+[14:40:40] submit   : outputs\submissions\cv_ridge.csv (format OK)
+[14:40:40] model    : linear shape saved to outputs\models\emotion-index-cv_ridge_run-01_date-2026-11-28\model.json
+[14:40:40]   valence_corr_gauss_with_cfinal_test 0.8697  valence_holdout_r2 0.4150  valence_holdout_r2_short 0.4640  valence_holdout_r2_long 0.3810  valence_corr_with_cfinal_test 0.9150  valence_test_std 0.0897  arousal_corr_gauss_with_cfinal_test 0.8233  arousal_holdout_r2 0.4254  arousal_holdout_r2_short 0.5338  arousal_holdout_r2_long 0.3226  arousal_corr_with_cfinal_test 0.8971  arousal_test_std 0.0864
+[14:40:40] done     : cv_ridge.csv and cv_ridge_gauss.csv in 54 s
+[14:40:40] --- termine en 00:56 ---
+[14:40:40] final    : valence/r2 0.4140  valence/r2_short 0.4583  valence/r2_long 0.3830  valence/corr 0.6434  valence/seconds 6.9357  arousal/r2 0.4224  arousal/r2_short 0.5261  arousal/r2_long 0.3235  arousal/corr 0.6499  arousal/seconds 7.2913  valence_corr_gauss_with_cfinal_test 0.8697  valence_holdout_r2 0.4150  valence_holdout_r2_short 0.4640  valence_holdout_r2_long 0.3810  valence_corr_with_cfinal_test 0.9150  valence_test_std 0.0897  arousal_corr_gauss_with_cfinal_test 0.8233  arousal_holdout_r2 0.4254  arousal_holdout_r2_short 0.5338  arousal_holdout_r2_long 0.3226  arousal_corr_with_cfinal_test 0.8971  arousal_test_std 0.0864
+[14:40:40] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cv_ridge_run-01_date-2026-11-28
+[14:40:40] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

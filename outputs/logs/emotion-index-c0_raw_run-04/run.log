@@ -1,0 +1,18 @@
+[11:09:20] === emotion-index-c0_raw_run-04 ===
+[11:09:20] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[11:09:20] python   : 3.10.11 | torch absent
+[11:09:20] git      : 71927cc (daniel/model, modifie)
+[11:09:20] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-c0_raw_run-04\run.log
+[11:09:20] mlflow   : indisponible (Exception), suivi limite au metrics.jsonl
+[11:09:20] config   : candidate=c0_raw, columns=['id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_mean', 'nrc_V_std', 'nrc_hit_count_log'], valence.nrc_V_mean=1, arousal.nrc_A_mean=1, mode=none
+[11:09:20]            detail complet dans config.json
+[11:09:20] train    : 869,896 speeches, 6 columns
+[11:09:21] model    : saved to outputs\models\emotion-index-c0_raw_run-04_date-2026-11-28\model.json
+[11:09:21]   valence/tau2_shortest_decile 4.3358  valence/tau2_median_decile 0.1218  valence/out_std 0.0639
+[11:09:21]   arousal/tau2_shortest_decile 4.9636  arousal/tau2_median_decile 0.0964  arousal/out_std 0.0565
+[11:09:23]   test/valence_chunks_weighted_mean_mean 0.5640  test/valence_chunks_weighted_mean_std 0.0739
+[11:09:23]   test/arousal_chunks_weighted_mean_mean 0.4593  test/arousal_chunks_weighted_mean_std 0.0565
+[11:09:23] submit   : outputs\submissions\c0_raw.csv (372,812 rows, format OK) in 2.5 s
+[11:09:23] --- termine en 00:02 ---
+[11:09:23] final    : valence/tau2_shortest_decile 4.3358  valence/tau2_median_decile 0.1218  valence/out_std 0.0639  arousal/tau2_shortest_decile 4.9636  arousal/tau2_median_decile 0.0964  arousal/out_std 0.0565  test/valence_chunks_weighted_mean_mean 0.5640  test/valence_chunks_weighted_mean_std 0.0739  test/arousal_chunks_weighted_mean_mean 0.4593  test/arousal_chunks_weighted_mean_std 0.0565
+[11:09:23] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-c0_raw_run-04_date-2026-11-28

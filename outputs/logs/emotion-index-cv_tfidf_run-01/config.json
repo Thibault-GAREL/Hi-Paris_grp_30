@@ -1,0 +1,8 @@
+{
+  "members": [
+    "teacher",
+    "text"
+  ],
+  "text_alpha": 1.0,
+  "text_holdout_r2": 0.7906964545315516
+}

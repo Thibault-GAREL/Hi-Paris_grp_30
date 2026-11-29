@@ -1,0 +1,19 @@
+[17:01:35] === emotion-index-cfinal_lenexp_run-01 ===
+[17:01:35] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[17:01:35] python   : 3.10.11 | torch absent
+[17:01:35] git      : 9534db0 (daniel/model, modifie)
+[17:01:35] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cfinal_lenexp_run-01\run.log
+[17:01:37] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 7d2e61a2ec2d44e5abd0a889cb8fe994)
+[17:01:37] config   : candidate=cfinal_lenexp, columns=['ctx_extreme_negative_fraction', 'ctx_extreme_positive_fraction', 'ctx_high_arousal_fraction', 'ctx_lexical_emotional_magnitude_mean', 'ctx_negation_scope_hit_fraction', 'ctx_negation_scope_valence_mean', 'ctx_negative_high_arousal_fraction', 'en_confrontation_density', 'en_emphasis_density', 'en_intensifier_density', 'en_negative_frame_density', 'en_positive_frame_density', 'en_pronoun_you_density', 'exclamation_density', 'id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_fraction_above_060', 'nrc_V_frac, valence.nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)=1, valence.ctx_extreme_positive_fraction - ctx_extreme_negative_fraction=1, valence.nrc_V_fraction_above_060 - nrc_V_fraction_below_040=1, valence.en_positive_frame_density - en_negative_frame_density=1 ...
+[17:01:37]            detail complet dans config.json
+[17:01:37] mlflow desactive apres une erreur : MlflowException
+[17:01:38] train    : 869,896 speeches, 24 columns
+[17:01:40] model    : saved to outputs\models\emotion-index-cfinal_lenexp_run-01_date-2026-11-28\model.json
+[17:01:40]   valence/tau2_shortest_decile 1.9087  valence/tau2_median_decile 0.2265  valence/out_std 0.0639
+[17:01:40]   arousal/tau2_shortest_decile 0.6908  arousal/tau2_median_decile 0.0403  arousal/out_std 0.0565
+[17:01:43]   test/valence_chunks_weighted_mean_mean 0.5645  test/valence_chunks_weighted_mean_std 0.0918
+[17:01:43]   test/arousal_chunks_weighted_mean_mean 0.4653  test/arousal_chunks_weighted_mean_std 0.0876
+[17:01:43] submit   : outputs\submissions\cfinal_lenexp.csv (372,812 rows, format OK) in 5.2 s
+[17:01:43] --- termine en 00:07 ---
+[17:01:43] final    : valence/tau2_shortest_decile 1.9087  valence/tau2_median_decile 0.2265  valence/out_std 0.0639  arousal/tau2_shortest_decile 0.6908  arousal/tau2_median_decile 0.0403  arousal/out_std 0.0565  test/valence_chunks_weighted_mean_mean 0.5645  test/valence_chunks_weighted_mean_std 0.0918  test/arousal_chunks_weighted_mean_mean 0.4653  test/arousal_chunks_weighted_mean_std 0.0876
+[17:01:43] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cfinal_lenexp_run-01_date-2026-11-28

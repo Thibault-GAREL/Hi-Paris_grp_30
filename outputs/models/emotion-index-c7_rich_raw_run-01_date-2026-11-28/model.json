@@ -1,0 +1,227 @@
+{
+  "name": "c7_rich_raw",
+  "valence": {
+    "components": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 1,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 1,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 1,
+      "en_positive_frame_density - en_negative_frame_density": 1,
+      "native_positive_frame_density - native_negative_frame_density": 1,
+      "en_thanks_density - en_confrontation_density": 1
+    },
+    "anchor": "nrc_V_mean",
+    "anchor_std": "nrc_V_std",
+    "mode": "none",
+    "winsorize": true,
+    "lows": {
+      "en_positive_frame_density - en_negative_frame_density": -0.022727273404598236,
+      "native_positive_frame_density - native_negative_frame_density": -0.021276595070958138,
+      "en_thanks_density - en_confrontation_density": -0.010638297535479069
+    },
+    "highs": {
+      "en_positive_frame_density - en_negative_frame_density": 0.043478261679410934,
+      "native_positive_frame_density - native_negative_frame_density": 0.029411764815449715,
+      "en_thanks_density - en_confrontation_density": 0.07692307978868484
+    },
+    "medians": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.5559697151184082,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.125,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.25,
+      "en_positive_frame_density - en_negative_frame_density": 0.0,
+      "native_positive_frame_density - native_negative_frame_density": 0.0,
+      "en_thanks_density - en_confrontation_density": 0.0
+    },
+    "means": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.5569317936897278,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.1321355253458023,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.24325914680957794,
+      "en_positive_frame_density - en_negative_frame_density": 0.001062018214724958,
+      "native_positive_frame_density - native_negative_frame_density": 0.000386756903026253,
+      "en_thanks_density - en_confrontation_density": 0.0013367196079343557
+    },
+    "stds": {
+      "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 0.06392811238765717,
+      "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 0.18066982924938202,
+      "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 0.2312699258327484,
+      "en_positive_frame_density - en_negative_frame_density": 0.006060667335987091,
+      "native_positive_frame_density - native_negative_frame_density": 0.004358288832008839,
+      "en_thanks_density - en_confrontation_density": 0.007386432029306889
+    },
+    "length_edges": [
+      3.0000000152372346,
+      4.000000150353914,
+      7.000000045711703,
+      11.999998915820502,
+      23.00000061315322,
+      39.00000143138984,
+      58.000005470207334,
+      88.0000110316149,
+      143.99999160728723
+    ],
+    "length_means": [
+      -0.10124797642180185,
+      -0.027200359348135177,
+      -0.15000371601131313,
+      0.027417159554574338,
+      0.041653924328941556,
+      0.05020037494874846,
+      0.0691531449055578,
+      0.056137525132410306,
+      0.04326685217650415,
+      0.06732724065248058
+    ],
+    "length_stds": [
+      1.121591419319014,
+      0.9023315210512524,
+      0.5743816721926357,
+      0.6002038339061873,
+      0.5862225979279594,
+      0.5983050157934356,
+      0.5798887144669497,
+      0.5182643790688152,
+      0.4556202462690388,
+      0.4017462163086105
+    ],
+    "length_tau2": [
+      0.8837479572236472,
+      0.29085776905519145,
+      0.09963997642691363,
+      0.1702869873758654,
+      0.22742428189742941,
+      0.2860482559970844,
+      0.28805640959816814,
+      0.23553911085386214,
+      0.1861966822467091,
+      0.14858407080977368
+    ],
+    "anchor_scale": 10.06199551730225,
+    "final_mean": 3.8963743087771606e-07,
+    "final_std": 0.6429096058371598,
+    "out_mean": 0.559926450252533,
+    "out_std": 0.06389484121033798,
+    "out_min": 0.0,
+    "out_max": 1.0
+  },
+  "arousal": {
+    "components": {
+      "nrc_A_mean": 1,
+      "ctx_high_arousal_fraction": 1,
+      "ctx_negative_high_arousal_fraction": 1,
+      "exclamation_density": 1,
+      "en_confrontation_density": 1,
+      "en_intensifier_density + en_emphasis_density": 1,
+      "nrc_V_mean_abs_neutral": 1,
+      "ctx_lexical_emotional_magnitude_mean": 1,
+      "en_pronoun_you_density": 1,
+      "question_density": 1
+    },
+    "anchor": "nrc_A_mean",
+    "anchor_std": "nrc_A_std",
+    "mode": "none",
+    "winsorize": true,
+    "lows": {
+      "exclamation_density": 0.0,
+      "en_confrontation_density": 0.0,
+      "en_intensifier_density + en_emphasis_density": 0.0,
+      "en_pronoun_you_density": 0.0,
+      "question_density": 0.0
+    },
+    "highs": {
+      "exclamation_density": 50.0,
+      "en_confrontation_density": 0.01123595517128706,
+      "en_intensifier_density + en_emphasis_density": 0.1428571492433548,
+      "en_pronoun_you_density": 0.20000000298023224,
+      "question_density": 14.285714149475098
+    },
+    "medians": {
+      "nrc_A_mean": 0.46800002455711365,
+      "ctx_high_arousal_fraction": 0.08571428805589676,
+      "ctx_negative_high_arousal_fraction": 0.0,
+      "exclamation_density": 0.0,
+      "en_confrontation_density": 0.0,
+      "en_intensifier_density + en_emphasis_density": 0.0,
+      "nrc_V_mean_abs_neutral": 0.1052209660410881,
+      "ctx_lexical_emotional_magnitude_mean": 0.1574234962463379,
+      "en_pronoun_you_density": 0.0,
+      "question_density": 0.0
+    },
+    "means": {
+      "nrc_A_mean": 0.46100810170173645,
+      "ctx_high_arousal_fraction": 0.09495584666728973,
+      "ctx_negative_high_arousal_fraction": 0.019953010603785515,
+      "exclamation_density": 1.767077922821045,
+      "en_confrontation_density": 0.0001306498161284253,
+      "en_intensifier_density + en_emphasis_density": 0.003243762534111738,
+      "nrc_V_mean_abs_neutral": 0.10587349534034729,
+      "ctx_lexical_emotional_magnitude_mean": 0.15688301622867584,
+      "en_pronoun_you_density": 0.005432084668427706,
+      "question_density": 1.1231465339660645
+    },
+    "stds": {
+      "nrc_A_mean": 0.056501369923353195,
+      "ctx_high_arousal_fraction": 0.10393984615802765,
+      "ctx_negative_high_arousal_fraction": 0.05647125467658043,
+      "exclamation_density": 6.893189907073975,
+      "en_confrontation_density": 0.0010536914924159646,
+      "en_intensifier_density + en_emphasis_density": 0.013205775059759617,
+      "nrc_V_mean_abs_neutral": 0.047823067754507065,
+      "ctx_lexical_emotional_magnitude_mean": 0.05587759241461754,
+      "en_pronoun_you_density": 0.023263080045580864,
+      "question_density": 3.0304629802703857
+    },
+    "length_edges": [
+      3.0000000152372346,
+      4.000000150353914,
+      7.000000045711703,
+      11.999998915820502,
+      23.00000061315322,
+      39.00000143138984,
+      58.000005470207334,
+      88.0000110316149,
+      143.99999160728723
+    ],
+    "length_means": [
+      0.1419403385783263,
+      0.17171649859128027,
+      -0.06064023382420083,
+      -0.04762597240431305,
+      -0.07164948654511481,
+      -0.03074552030515412,
+      -0.002119135507774227,
+      0.005653028447256131,
+      0.019627318172806163,
+      0.03744271002721604
+    ],
+    "length_stds": [
+      0.8954271218712434,
+      0.625096313338939,
+      0.3974933105985785,
+      0.33919913802465346,
+      0.2914033039562568,
+      0.2609137458101022,
+      0.25110445487570326,
+      0.23766057936290688,
+      0.22150579700818632,
+      0.19084675243373955
+    ],
+    "length_tau2": [
+      0.6907907874992405,
+      0.20917829985202724,
+      0.06789561336246175,
+      0.03097703930580195,
+      0.03812932507493668,
+      0.04034267301107812,
+      0.04504645331040768,
+      0.04425639122750603,
+      0.04115150605536586,
+      0.03176952578987541
+    ],
+    "anchor_scale": 7.246598755140742,
+    "final_mean": 9.3722693429243e-08,
+    "final_std": 0.4094427600964855,
+    "out_mean": 0.46100810170173645,
+    "out_std": 0.056501370357511044,
+    "out_min": 0.0,
+    "out_max": 1.0
+  }
+}

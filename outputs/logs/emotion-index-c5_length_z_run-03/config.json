@@ -1,0 +1,18 @@
+{
+  "candidate": "c5_length_z",
+  "columns": [
+    "id",
+    "nrc_A_mean",
+    "nrc_A_std",
+    "nrc_V_mean",
+    "nrc_V_std",
+    "nrc_hit_count_log"
+  ],
+  "valence": {
+    "nrc_V_mean": 1
+  },
+  "arousal": {
+    "nrc_A_mean": 1
+  },
+  "mode": "length_z"
+}

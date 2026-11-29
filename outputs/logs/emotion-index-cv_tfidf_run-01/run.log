@@ -1,0 +1,14 @@
+[17:57:17] === emotion-index-cv_tfidf_run-01 ===
+[17:57:17] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[17:57:17] python   : 3.10.11 | torch absent
+[17:57:17] git      : 9534db0 (daniel/model, modifie)
+[17:57:17] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cv_tfidf_run-01\run.log
+[17:57:19] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 27c0c62c246948b2b5b6947e08851f8e)
+[17:57:20] config   : members=['teacher', 'text'], text_alpha=1.0, text_holdout_r2=0.7906964545315516
+[17:57:20]            detail complet dans config.json
+[17:57:20]   text_student/holdout_r2 0.7907  text_student/alpha 1.0000
+[17:57:59] submit   : outputs\submissions\cv_tfidf.csv (format OK)
+[17:57:59] --- termine en 00:42 ---
+[17:57:59] final    : text_student/holdout_r2 0.7907  text_student/alpha 1.0000
+[17:57:59] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cv_tfidf_run-01_date-2026-11-28
+[17:57:59] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

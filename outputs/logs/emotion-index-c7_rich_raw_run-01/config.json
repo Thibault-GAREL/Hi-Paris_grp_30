@@ -1,0 +1,53 @@
+{
+  "candidate": "c7_rich_raw",
+  "columns": [
+    "ctx_extreme_negative_fraction",
+    "ctx_extreme_positive_fraction",
+    "ctx_high_arousal_fraction",
+    "ctx_lexical_emotional_magnitude_mean",
+    "ctx_negation_scope_hit_fraction",
+    "ctx_negation_scope_valence_mean",
+    "ctx_negative_high_arousal_fraction",
+    "en_confrontation_density",
+    "en_emphasis_density",
+    "en_intensifier_density",
+    "en_negative_frame_density",
+    "en_positive_frame_density",
+    "en_pronoun_you_density",
+    "en_thanks_density",
+    "exclamation_density",
+    "id",
+    "native_negative_frame_density",
+    "native_positive_frame_density",
+    "nrc_A_mean",
+    "nrc_A_std",
+    "nrc_V_fraction_above_060",
+    "nrc_V_fraction_below_040",
+    "nrc_V_mean",
+    "nrc_V_mean_abs_neutral",
+    "nrc_V_std",
+    "nrc_hit_count_log",
+    "question_density"
+  ],
+  "valence": {
+    "nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)": 1,
+    "ctx_extreme_positive_fraction - ctx_extreme_negative_fraction": 1,
+    "nrc_V_fraction_above_060 - nrc_V_fraction_below_040": 1,
+    "en_positive_frame_density - en_negative_frame_density": 1,
+    "native_positive_frame_density - native_negative_frame_density": 1,
+    "en_thanks_density - en_confrontation_density": 1
+  },
+  "arousal": {
+    "nrc_A_mean": 1,
+    "ctx_high_arousal_fraction": 1,
+    "ctx_negative_high_arousal_fraction": 1,
+    "exclamation_density": 1,
+    "en_confrontation_density": 1,
+    "en_intensifier_density + en_emphasis_density": 1,
+    "nrc_V_mean_abs_neutral": 1,
+    "ctx_lexical_emotional_magnitude_mean": 1,
+    "en_pronoun_you_density": 1,
+    "question_density": 1
+  },
+  "mode": "none"
+}

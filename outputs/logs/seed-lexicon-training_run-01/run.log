@@ -1,0 +1,17 @@
+[10:45:37] === seed-lexicon-training_run-01 ===
+[10:45:37] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[10:45:37] python   : 3.10.11 | torch absent
+[10:45:37] git      : 9534db0 (daniel/model, modifie)
+[10:45:37] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\seed-lexicon-training_run-01\run.log
+[10:45:40] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run 54aa174b04e34d21a6abf2c4f396c945)
+[10:46:13] corpus   : fr 150,000 speeches
+[10:46:13] corpus   : en 150,000 speeches
+[10:46:19] vocab    : fr 13,322 words, 7,820,352 tokens
+[10:46:52] lexicon  : fr valence: 29+29 seeds found; top ['félicite', 'salue', 'remercie', 'réjouis', 'saluer', 'remercier', 'bienvenue', 'qualité'] | bottom ['violence', 'catastrophe', 'grave', 'agression', 'pire', 'insupportable', 'maltraitance', 'discrimination']
+[10:46:52] lexicon  : fr arousal: 18+20 seeds found; top ['inacceptable', 'violence', 'incroyable', 'scandaleux', 'dramatique', 'scandale', 'insupportable', 'irresponsable'] | bottom ['application', 'conséquence', 'présent', 'rédaction', 'cet', 'règlement', 'amendement', 'ac']
+[10:46:59] vocab    : en 15,747 words, 13,948,055 tokens
+[10:47:41] lexicon  : en valence: 30+30 seeds found; top ['congratulate', 'happy', 'grateful', 'welcome', 'wish', 'excellent', 'commend', 'proud'] | bottom ['terrible', 'appalling', 'scandal', 'worst', 'violence', 'worse', 'shameful', 'suffering']
+[10:47:41] lexicon  : en arousal: 20+20 seeds found; top ['appalling', 'shameful', 'horrific', 'horrendous', 'terrible', 'condemn', 'dreadful', 'atrocity'] | bottom ['clause', 'paragraph', 'schedule', 'section', 'relevant', 'provision', 'text', 'provisions']
+[10:47:41] lexicons trained in 121 s
+[10:47:41] --- termine en 02:03 ---
+[10:47:41] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

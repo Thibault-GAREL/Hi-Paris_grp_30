@@ -1,0 +1,25 @@
+[14:40:40] === emotion-index-cv_hgb_run-01 ===
+[14:40:40] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[14:40:40] python   : 3.10.11 | torch absent
+[14:40:41] git      : 71927cc (daniel/model, modifie)
+[14:40:41] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cv_hgb_run-01\run.log
+[14:40:41] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run ea29feab791f48b0853507154850b880)
+[14:40:41] config   : teacher=cfinal, family=hgb, grid=[{'max_leaf_nodes': 31, 'learning_rate': 0.1}, {'max_leaf_nodes': 63, 'learning_rate': 0.1}, {'max_leaf_nodes': 127, 'learning_rate': 0.05}], student_columns=['log_n_words', 'glove_mean_00', 'glove_mean_01', 'glove_mean_02', 'glove_mean_03', 'glove_mean_04', 'glove_mean_05', 'glove_mean_06', 'glove_mean_07', 'glove_mean_08', 'glove_mean_09', 'glove_mean_10', 'glove_mean_11', 'glove_mean_12', 'glove_mean_13', 'glove_mean_14', 'glove_mean_15', 'glove_mean_16', 'glove_mean_17', 'glove_mean_18', 'glove_mean_19', 'glove_mean_20', 'glove_mean_21', 'glove_mean_22', 'glove_mean_23', 'glove_mean_24', 'glove_mean_25', 'glove_mean_26', 'glove_mean_27', 'glove_m, n_fit=400000, n_early=50000 ...
+[14:40:41]            detail complet dans config.json
+[14:40:41] view     : 73 student columns, none read by the teacher
+[14:43:08] valence  {'max_leaf_nodes': 31, 'learning_rate': 0.1}: holdout R2 0.688 (short 0.837, long 0.592) in 147 s
+[14:45:29] valence  {'max_leaf_nodes': 63, 'learning_rate': 0.1}: holdout R2 0.693 (short 0.842, long 0.597) in 141 s
+[14:49:29] valence  {'max_leaf_nodes': 127, 'learning_rate': 0.05}: holdout R2 0.699 (short 0.845, long 0.605) in 240 s
+[14:51:39] arousal  {'max_leaf_nodes': 31, 'learning_rate': 0.1}: holdout R2 0.685 (short 0.833, long 0.555) in 130 s
+[14:54:00] arousal  {'max_leaf_nodes': 63, 'learning_rate': 0.1}: holdout R2 0.687 (short 0.834, long 0.558) in 140 s
+[14:58:59] arousal  {'max_leaf_nodes': 127, 'learning_rate': 0.05}: holdout R2 0.698 (short 0.843, long 0.570) in 299 s
+[15:01:05] submit   : outputs\submissions\cv_hgb_gauss.csv (format OK)
+[15:01:05] model    : gaussian shape saved to outputs\models\emotion-index-cv_hgb_run-01_date-2026-11-28\model_gauss.json
+[15:03:41] submit   : outputs\submissions\cv_hgb.csv (format OK)
+[15:03:41] model    : linear shape saved to outputs\models\emotion-index-cv_hgb_run-01_date-2026-11-28\model.json
+[15:03:42]   valence_corr_gauss_with_cfinal_test 0.9181  valence_holdout_r2 0.6990  valence_holdout_r2_short 0.8451  valence_holdout_r2_long 0.6052  valence_corr_with_cfinal_test 0.9626  valence_test_std 0.0936  arousal_corr_gauss_with_cfinal_test 0.8741  arousal_holdout_r2 0.6976  arousal_holdout_r2_short 0.8429  arousal_holdout_r2_long 0.5699  arousal_corr_with_cfinal_test 0.9447  arousal_test_std 0.0865
+[15:03:42] done     : cv_hgb.csv and cv_hgb_gauss.csv in 1381 s
+[15:03:42] --- termine en 23:01 ---
+[15:03:42] final    : valence/r2 0.6990  valence/r2_short 0.8451  valence/r2_long 0.6052  valence/corr 0.8362  valence/seconds 240.3715  arousal/r2 0.6976  arousal/r2_short 0.8429  arousal/r2_long 0.5699  arousal/corr 0.8353  arousal/seconds 298.9859  valence_corr_gauss_with_cfinal_test 0.9181  valence_holdout_r2 0.6990  valence_holdout_r2_short 0.8451  valence_holdout_r2_long 0.6052  valence_corr_with_cfinal_test 0.9626  valence_test_std 0.0936  arousal_corr_gauss_with_cfinal_test 0.8741  arousal_holdout_r2 0.6976  arousal_holdout_r2_short 0.8429  arousal_holdout_r2_long 0.5699  arousal_corr_with_cfinal_test 0.9447  arousal_test_std 0.0865
+[15:03:42] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cv_hgb_run-01_date-2026-11-28
+[15:03:42] courbes  : mlflow ui (depuis C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30)

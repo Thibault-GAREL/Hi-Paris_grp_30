@@ -1,0 +1,19 @@
+[17:06:11] === emotion-index-cfinal_pca1_run-01 ===
+[17:06:11] projet   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30
+[17:06:11] python   : 3.10.11 | torch absent
+[17:06:11] git      : 9534db0 (daniel/model, modifie)
+[17:06:11] logs     : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\logs\emotion-index-cfinal_pca1_run-01\run.log
+[17:06:14] mlflow   : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run b3568def2fca462f9057fdfd1fda076f)
+[17:06:14] config   : candidate=cfinal_pca1, columns=['ctx_extreme_negative_fraction', 'ctx_extreme_positive_fraction', 'ctx_high_arousal_fraction', 'ctx_lexical_emotional_magnitude_mean', 'ctx_negation_scope_hit_fraction', 'ctx_negation_scope_valence_mean', 'ctx_negative_high_arousal_fraction', 'en_confrontation_density', 'en_emphasis_density', 'en_intensifier_density', 'en_negative_frame_density', 'en_positive_frame_density', 'en_pronoun_you_density', 'exclamation_density', 'id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_fraction_above_060', 'nrc_V_frac, valence.nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)=1, valence.ctx_extreme_positive_fraction - ctx_extreme_negative_fraction=1, valence.nrc_V_fraction_above_060 - nrc_V_fraction_below_040=1, valence.en_positive_frame_density - en_negative_frame_density=1 ...
+[17:06:14]            detail complet dans config.json
+[17:06:14] mlflow desactive apres une erreur : MlflowException
+[17:06:14] train    : 869,896 speeches, 24 columns
+[17:06:18] model    : saved to outputs\models\emotion-index-cfinal_pca1_run-01_date-2026-11-28\model.json
+[17:06:18]   valence/tau2_shortest_decile 3.0842  valence/tau2_median_decile 0.1317  valence/out_std 0.0639
+[17:06:18]   arousal/tau2_shortest_decile 1.2945  arousal/tau2_median_decile 0.0305  arousal/out_std 0.0565
+[17:06:21]   test/valence_chunks_weighted_mean_mean 0.5650  test/valence_chunks_weighted_mean_std 0.0944
+[17:06:21]   test/arousal_chunks_weighted_mean_mean 0.4721  test/arousal_chunks_weighted_mean_std 0.0813
+[17:06:21] submit   : outputs\submissions\cfinal_pca1.csv (372,812 rows, format OK) in 7.3 s
+[17:06:21] --- termine en 00:10 ---
+[17:06:21] final    : valence/tau2_shortest_decile 3.0842  valence/tau2_median_decile 0.1317  valence/out_std 0.0639  arousal/tau2_shortest_decile 1.2945  arousal/tau2_median_decile 0.0305  arousal/out_std 0.0565  test/valence_chunks_weighted_mean_mean 0.5650  test/valence_chunks_weighted_mean_std 0.0944  test/arousal_chunks_weighted_mean_mean 0.4721  test/arousal_chunks_weighted_mean_std 0.0813
+[17:06:21] modeles  : C:\Users\sevki\Documents\HICKATHON\Hi-Paris_grp_30\outputs\models\emotion-index-cfinal_pca1_run-01_date-2026-11-28
