@@ -79,6 +79,7 @@ htmlcov/
 
 # LaTeX (paper/)
 paper/.tmp/
+paper/**/.tmp/
 *.aux
 *.log
 *.out

@@ -1,0 +1,18 @@
+\section{Overview}\label{sec:overview}
+
+\textbf{Problem statement.}
+Emotion and authorship shape how citizens read a debate.
+The organizers asked for the valence (unpleasant to pleasant) and the arousal (calm to excited) of each speech, but gave no training label and banned pretrained models.
+Since ChatGPT (30 Nov. 2022), a speech can also be drafted in seconds, and nobody knows how far this reached parliaments (tracks 5 and 2 of the challenge: generative AI, and comparing parliaments).
+Both questions call for measures that anyone can audit, built from word counts.
+
+\textbf{Our project.}
+We bring two contributions, both computed on a laptop CPU:
+\begin{itemize}
+\item a label-free emotion index (Section~\ref{sec:emotion}): 14 sign-fixed cues averaged with equal weights, then placed on the centre and spread of the target found by three leaderboard probes,
+\item an excess-vocabulary test after Kobak et al.~\cite{kobak2025delving} (Section~\ref{sec:vocab}), with placebo dates, template removal and a train/test replication, on five chambers. We extended the UK and Italian series to Nov. 2026 with open data, so every chamber is observed after ChatGPT.
+\end{itemize}
+
+\textbf{Our team.}
+Team Stonks gathers five students (authors above).
+We worked in two streams, emotion estimation and AI vocabulary, on one public repository with unit tests, MLflow tracking and a log where each leaderboard submission changes one thing only.

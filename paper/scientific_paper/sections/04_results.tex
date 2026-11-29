@@ -1,0 +1,59 @@
+\section{Results and future potential}\label{sec:results}
+
+\begin{table}[t]
+\centering
+\caption{Leaderboard scores (CCC) of label-free candidates.}
+\label{tab:emotion}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Submission & Valence & Arousal \\
+\midrule
+Raw NRC lexicon means (baseline) & 0.27 & 0.13 \\
+Same means, half the spread & 0.18 & 0.08 \\
+KNN on lexicon-reliable speeches & 0.27 & 0.11 \\
+PCA-weighted composite (spread $\times$0.25) & 0.10 & 0.04 \\
+Equal-weight index, Eq.~\eqref{eq:index} & \textbf{0.30} & \textbf{0.37} \\
+\quad recentred on 0.5 (expected, not scored) & 0.38 & 0.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Emotion.}
+Table~\ref{tab:emotion} shows that arousal gains most (0.13 to 0.37) from expressiveness cues that the lexicon ignores.
+Every failed candidate had a spread that was too narrow, which the CCC penalises (Eq.~\eqref{eq:ccc}): halving the lexicon spread drops valence from 0.27 to 0.18.
+Placing the index on the target's centre and spread should reach about 0.38 and 0.40, a value derived from the CCC algebra and not yet confirmed.
+
+\begin{table}[t]
+\centering
+\caption{Marker words against the pre-ChatGPT trend (per million words, and share of speeches with a marker, \%). Bold: $|z|\geq2$.}
+\label{tab:tests}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+Chamber & Year & Obs. & Exp. & Ratio & $z$ & \% sp. & Exp. \\
+\midrule
+\inputrows{tables/tests.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{AI vocabulary.}
+The US Congress leaves its trend one year after ChatGPT (Fig.~\ref{fig:index}, Table~\ref{tab:tests}): $\times\usRatio$ in 2024 ($z=\usZ$, Eq.~\eqref{eq:z}), still $\times\usDedupRatio$ once templates are removed.
+\usShare\,\% of its 2024 speeches hold a marker against \usShareExp\,\% expected, so at least \usGap\,\% of them moved towards LLM wording.
+The discovery confirms it with no list: \usWords{} words pass, \usReplicated\,\% replicate, and the strongest are praise (promising, unwavering, testament).
+No other chamber passes, and their discovered words are topics (end of life, farming, hereditary peers, regional autonomy).
+\placeboSig{} of \placeboN{} placebo tests is significant (Italy 2017), a reminder that one bump proves nothing.
+
+\textbf{Interpretation.}
+The UK Commons use the same English list and stay flat, so language does not explain the US rise.
+The Congressional Record prints prepared statements (tributes, congratulations), a written genre where drafting with an LLM is easy, while European records transcribe live debate.
+The US index fell from \usPeak{} to \usLast{} in late 2024, as LLM tells became known and newer models write differently: the trace may fade faster than the use.
+
+\textbf{Limits and next steps.}
+The emotion target comes from a model that reads speeches by chunks, and its centre 0.5 is a hypothesis.
+A word count shows a trend, never that a given speech was written by AI.
+The French and Italian lists are unvalidated translations, and the open data are a sample (one or two sittings a month) where Italy lacks mid-June to Nov. 2026.
+Next, we would annotate a sample of US speeches to test the written-genre hypothesis, learn French and Italian markers from known LLM text, and cross both tasks: do LLM-styled speeches carry a different emotional tone?
+Study run: \runName.

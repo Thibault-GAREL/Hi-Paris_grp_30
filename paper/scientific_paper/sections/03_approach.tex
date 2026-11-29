@@ -1,0 +1,62 @@
+\setcounter{section}{2}
+\section{Scientific approach}\label{sec:approach}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig_index.pdf}
+\caption{AI vocabulary index by half-year (marker words per million words, 100 = average of 2016 to 2022 of each series). Only the US Congress leaves its range after ChatGPT. UK and Italy: open data sample.}
+\label{fig:index}
+\end{figure*}
+
+\subsection{Data and pre-processing}
+The organizers provide 1.24\,M speeches (US Congress 1994 to 2024, Assemblée 2007 to June 2024, Sénat 1996 to June 2026, UK Commons 1988 to 2019) with 214 features, among them statistics of the NRC VAD lexicon~\cite{mohammad2018vad}, and a separate Italian file (2006 to Sept. 2022).
+The text is kept in a parquet corpus that loads in seconds.
+For the UK and Italy we add open data from 2016 to Nov. 2026: the TheyWorkForYou debate XML (Open Parliament Licence) and the stenographic PDFs listed by dati.camera.it (CC BY-SA).
+We keep one sitting a month before 2023 and two after, chosen by their position in the month, which gives 95,597 speeches without speaker names.
+
+\subsection{Emotion without labels}\label{sec:emotion}
+\textbf{First approach.}
+The NRC scores of a speech are approximated by a normal law, and $P=2\Phi(\varepsilon/\sigma)-1$ ($\varepsilon=0.10$) measures how concentrated they are.
+Uncertain speeches borrow a weighted $K$-nearest-neighbour estimate ($K=5$ in valence, 3 in arousal) in a PCA space of decorrelated features, and both estimates are fused in proportion to their confidence.
+Its references are lexicon scores, so it cannot see beyond the lexicon, and averaging pulled the predictions towards 0.5.
+
+\textbf{Final index.}
+We keep 14 cues, each a column of the feature table or the difference of two columns, with a sign $s_j\in\{-1,+1\}$ fixed by its meaning, never by a target.
+A negated word has its distance to neutral reversed and damped, $x'=0.5-0.74\,(x-0.5)$, as in VADER~\cite{hutto2014vader}.
+Densities are clipped at the 0.5\,\% and 99.5\,\% train quantiles.
+Valence uses lexicon cues, and arousal adds expressiveness cues (exclamations, intensifiers, questions, second person, confrontation).
+The index of a speech is
+\begin{equation}
+I=\frac{1}{q}\sum_{j=1}^{q}s_j\,\frac{F_j-\mu_j}{\sigma_j},\label{eq:index}
+\end{equation}
+since nothing can be fitted without labels and equal weights on standardised cues lose little against fitted ones~\cite{dawes1979robust}.
+
+\textbf{Calibration.}
+The leaderboard behaves like Lin's concordance correlation~\cite{lin1989ccc},
+\begin{equation}
+\mathrm{CCC}=\frac{2\,\mathrm{cov}(y,p)}{\sigma_y^2+\sigma_p^2+(\mu_y-\mu_p)^2},\label{eq:ccc}
+\end{equation}
+which, unlike $R^2$, punishes a prediction that is too narrow.
+Three submissions of the raw lexicon, scaled by 1, 0.5 and 1.25 around its mean $m$, give $K=\sigma_y^2+(\mu_y-m)^2$.
+Assuming $\mu_y=0.5$, the neutral point of the scale, gives $\sigma_y=0.087$ (valence) and $0.090$ (arousal), and a file is mapped to $p'=0.5+\sigma_y(p-\mu_p)/\sigma_p$.
+
+\subsection{Vocabulary footprint of ChatGPT}\label{sec:vocab}
+\textbf{Markers.}
+We count 28 English words that LLMs over-use according to published studies~\cite{kobak2025delving,liang2024monitoring} (delve, testament, unwavering, crucial\ldots), with all their forms, and 18 French and 18 Italian translations of our own.
+Topic phrases such as ``critical race theory'' are blanked before counting.
+
+\textbf{Test.}
+For a chamber and a year $t$, $r_t=C_t/N_t$ is the number of marker occurrences per word.
+A least-squares line fitted on 2016 to 2022 ($n$ years, residual variance $s^2$) gives the expected rate $\hat r_t$, and
+\begin{equation}
+z=\frac{r_t-\hat r_t}{\sqrt{C_t/N_t^2+s^2\left(1+\frac{1}{n}+\frac{(t-\bar t)^2}{S_{tt}}\right)}},\label{eq:z}
+\end{equation}
+which adds the counting noise of the year to the prediction error of the trend.
+The excess of the share of speeches with a marker is a lower bound on the share of speeches whose wording moved towards LLM style~\cite{kobak2025delving}.
+A discovery pass takes every lower-case word of three letters or more (names are capitalised, so they never enter), keeps those with a ratio $\geq1.5$ and $z\geq4$ on the train split, and requires them to replicate on the test split.
+
+\subsection{Frugal, robust and fair}
+\textbf{Frugal.} No GPU and no neural network.
+The whole vocabulary study runs in under 5 minutes on a laptop CPU, and the emotion index is a weighted sum of existing columns.
+\textbf{Robust.} Placebo breaks in 2017 and 2018 (trend 2012 to 2016), every copy-paste template counted once, replication on held-out speeches, 13 unit tests, and an overlap check of the open data: their marker rate is $\times1.09$ the organizers' one for the UK and $\times1.64$ for Italy, so each open series keeps its own trend.
+\textbf{Fair.} Results are aggregated by chamber and year, never by member, no name can surface in the discovery, each language has its own list, and equal weights avoid fitting the index to a model-made target.
