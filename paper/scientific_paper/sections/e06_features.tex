@@ -1,0 +1,10 @@
+\section{Feature engineering: putting emotions in context}\label{sec:features}
+We experimented with 58 new statistical and linguistic features: negation, intensification, attenuation, contrast and persistence.
+The net polarity $P_+-P_-$ separates orientation from polarisation $P_++P_-$.
+For a share $h$ of negated NRC words, of mean valence $m$, a partial inversion gives:
+\begin{equation}
+\mu_{\mathrm{corr}}=\mu+2\lambda h\,(0.5-m),\qquad 0\le\lambda\le1.\label{eq:neg}
+\end{equation}
+In arousal, the interactions activation $\times$ intensification, persistence or dominance aim to capture the emotional dynamics.
+These features are an exploratory lead.
+Their integration into the Gaussian-KNN pipeline is not established.

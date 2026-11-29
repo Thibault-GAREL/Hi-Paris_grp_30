@@ -1,0 +1,59 @@
+% Appendix: diagnostic figures of the first approach (sections I to V) and Fig. 7 (section VII).
+% Vector clips cut by src/paper/crop_appendix_figures.py, speech quotes blanked.
+\clearpage
+\onecolumn
+\section*{Appendix: figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{assets/figA_1a.pdf}\\[2pt]
+\includegraphics[width=0.72\textwidth]{assets/figA_1b.pdf}
+\caption{Gaussian statistical confidence (Section~\ref{sec:gauss}). (a) Valence: two examples of concentration around the weighted NRC mean. At equal lexical coverage (73\,\%), $P$ falls from 0.979 to 0.402 as the dispersion grows. (b) Arousal: concentrations $P=0.911$ and $P=0.361$. Coloured areas show the $\pm0.10$ interval, the weighted variance is approximated. Speech excerpts removed.}
+\label{fig:conf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_2a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_2b.pdf}
+\caption{Pearson matrices of the 28 input features (Section~\ref{sec:pca}). (a) Valence: at the active cut, each of the 28 features forms its own group. (b) Arousal: outlined squares mark groups with several features.}
+\label{fig:pearson}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_3a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_3b.pdf}
+\caption{Hierarchical clustering of the features (Section~\ref{sec:pca}). (a) Valence: 28 representatives out of 28 features at distance cut 0.20. Asterisks mark the selected features. (b) Arousal: 22 representatives out of 28 features at distance cut 0.40. Grey branches connect groups above the cut.}
+\label{fig:dendro}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_4a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_4b.pdf}
+\caption{Speeches in the PCA space (Section~\ref{sec:pca}). (a) Valence: 1,782 validation speeches, 13 components keep 90.95\,\% of the variance, the two axes shown explain 47.3\,\%. (b) Arousal: 16 components keep 99.04\,\% of the variance, the two axes shown explain 55.9\,\%. Colour is the weighted NRC score.}
+\label{fig:proj}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_5a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_5b.pdf}
+\caption{Contextual estimate by weighted KNN (Section~\ref{sec:knn}). (a) Valence: estimate of 0.603 from five neighbours, distances computed on the 13 components and not on the two axes shown. (b) Arousal: estimate of 0.550 from three neighbours, distances computed on the 16 retained components.}
+\label{fig:knn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{assets/figA_6.pdf}
+\caption{Mean absolute error (MAE) against $K$, measured on the weighted NRC proxy (Section~\ref{sec:extremes}). In arousal, the proxy error decreases beyond $K=3$. Active values of $K$ are circled. This comparison measures neither human emotional accuracy nor the official score.}
+\label{fig:k}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/fig_emotion.pdf}
+\caption{Yearly means of the valence and arousal predicted by the cfinal index (Section~\ref{sec:index}), per chamber, on the 372,809 test speeches (years with at least 300 speeches). Lexicon scale, before the recentring of Section~\ref{sec:calib}. French scores rely on an English translation.}
+\label{fig:emotion}
+\end{figure}

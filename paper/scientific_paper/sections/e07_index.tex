@@ -1,0 +1,24 @@
+\section{Task 1: transforming the dataset into an emotion index}\label{sec:index}
+Alongside the Gaussian and KNN approach, the \textbf{cfinal} index learns no coefficient from labels.
+
+\textbf{Selection and orientation.}
+Fourteen indicators, each a column of the organizers or the difference of two columns, are kept for their meaning.
+\emph{Valence (4)}: NRC mean corrected for negation, extremely positive minus extremely negative words, share of words above 0.6 minus below 0.4, positive minus negative framing.
+\emph{Arousal (10)}: NRC mean, activating words, negative and activating words, exclamations, confrontation, intensifiers, distance of valence from neutral, emotional magnitude, direct address and questions.
+The sign $s_j\in\{-1,+1\}$ is fixed a priori, never by a target.
+
+\textbf{Negation and clipping.}
+As in VADER~\cite{hutto2014vader}, a negated word becomes $x'=0.5-0.74\,(x-0.5)$, which is correction~\eqref{eq:neg} with $\lambda=0.87$.
+Densities are clipped (0.5\,\% and 99.5\,\% quantiles).
+
+\textbf{Aggregation.}
+Each indicator is standardised on train, then averaged with equal weights:
+\begin{equation}
+I=\frac{1}{q}\sum_{j=1}^{q}s_j\,\frac{F_j-\mu_j}{\sigma_j}.\label{eq:index}
+\end{equation}
+Equal weights avoid estimating weights without labels~\cite{dawes1979robust}.
+$I$ is brought back to the lexicon scale, with a spread $\times1.3$ in valence and $\times1.6$ in arousal, because a too narrow output is penalised (Section~\ref{sec:calib}).
+
+\textbf{Effect of each step.}
+Aggregating the families lifts arousal from 0.13 to 0.27, expressiveness to 0.32, widening to 0.37 and recentring (Section~\ref{sec:calib}) to 0.43 (valence 0.27, 0.30, then 0.42).
+On the test set, English-speaking chambers are more positive (0.58 against 0.55) and the arousal of the Assemblée peaks in 2023 (Fig.~\ref{fig:emotion}).

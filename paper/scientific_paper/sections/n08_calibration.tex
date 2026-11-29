@@ -1,0 +1,39 @@
+\section{Calibration des prédictions et résultats}\label{sec:calib}
+Le leaderboard semble suivre le coefficient de concordance (CCC)~\cite{lin1989ccc}, qui pénalise aussi les écarts de moyenne et de dispersion entre la cible $y$ et la prédiction $p$.
+Une bonne corrélation ne suffit donc pas :
+\begin{equation}
+\mathrm{CCC}=\frac{2\,\mathrm{Cov}(y,p)}{\mathrm{Var}(y)+\mathrm{Var}(p)+(\mu_y-\mu_p)^2}.\label{eq:ccc}
+\end{equation}
+Trois soumissions NRC, de dispersion $\times1$, $\times0{,}5$ et $\times1{,}25$ autour de leur moyenne $m$ (0,564 et 0,459), permettent d'estimer $K=\mathrm{Var}(y)+(\mu_y-m)^2$ sous l'hypothèse CCC.
+En supposant $\mu_y=0{,}5$, on déduit $\sigma_y=0{,}087$ en valence et 0,090 en arousal.
+Le recalibrage affine proposé est :
+\begin{equation}
+p'=0\dc5+\sigma_y\,\frac{p-\mu_p}{\sigma_p}.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Scores au leaderboard (CCC) des soumissions.}
+\label{tab:scores}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Soumission & Valence & Arousal \\
+\midrule
+NRC VAD brut & 0,27 & 0,13 \\
+NRC : dispersion réduite de moitié & 0,18 & 0,08 \\
+KNN sur références NRC fiables & 0,27 & 0,11 \\
+Composite prudent (dispersion $4\times$ trop faible) & 0,10 & 0,04 \\
+Indice émotionnel cfinal, Eq.~\eqref{eq:index} & \textbf{0,30} & \textbf{0,37} \\
+Indice recentré (estimations, non confirmées) & 0,38 & 0,40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le Tableau~\ref{tab:scores} résume les soumissions.
+
+\section{Limites et perspectives}\label{sec:limits}
+La cible est issue d'un modèle analysant les discours par segments, non d'annotations humaines.
+La normalité, la métrique CCC et le centrage à 0,5 ne sont pas établis, et les scores recentrés restent attendus.
+Les traductions anglaises des discours français peuvent biaiser le lexique.
+Une validation externe doit confirmer la calibration et l'apport des interactions.

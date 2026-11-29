@@ -1,0 +1,41 @@
+\section{Calibration of the predictions and results}\label{sec:calib}
+The leaderboard seems to follow the concordance correlation coefficient (CCC)~\cite{lin1989ccc}, which also penalises gaps in mean and spread between the target $y$ and the prediction $p$.
+A good correlation is therefore not enough:
+\begin{equation}
+\mathrm{CCC}=\frac{2\,\mathrm{Cov}(y,p)}{\mathrm{Var}(y)+\mathrm{Var}(p)+(\mu_y-\mu_p)^2}.\label{eq:ccc}
+\end{equation}
+Three NRC submissions, with a spread of $\times1$, $\times0.5$ and $\times1.25$ around their mean $m$ (0.564 and 0.459), give $K=\mathrm{Var}(y)+(\mu_y-m)^2$ under the CCC hypothesis.
+Assuming $\mu_y=0.5$, we derive $\sigma_y=0.087$ in valence and 0.090 in arousal.
+The proposed affine recalibration is:
+\begin{equation}
+p'=0.5+\sigma_y\,\frac{p-\mu_p}{\sigma_p}.
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Leaderboard scores (CCC) of the submissions.}
+\label{tab:scores}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Submission & Valence & Arousal \\
+\midrule
+Raw NRC VAD & 0.27 & 0.13 \\
+NRC, spread halved & 0.18 & 0.08 \\
+KNN on reliable NRC references & 0.27 & 0.11 \\
+Cautious composite (spread $4\times$ too narrow) & 0.10 & 0.04 \\
+cfinal emotion index, Eq.~\eqref{eq:index} & 0.30 & 0.37 \\
+Recentred index, final & \textbf{0.42} & \textbf{0.43} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:scores} summarises the submissions.
+Recentring cfinal raised it to 0.42 and 0.43, above the 0.38 and 0.40 that the CCC algebra predicted, while an $R^2$ metric would have given 0.14 to 0.25 in valence.
+This submission confirms the CCC reading of the leaderboard.
+
+\section{Limits and outlook}\label{sec:limits}
+The target comes from a model that reads speeches by segments, not from human annotations.
+Normality and the 0.5 centre remain hypotheses, supported by a single recentred submission.
+English translations of French speeches may bias the lexicon.
+An external validation must confirm the calibration and the gain from the interactions.

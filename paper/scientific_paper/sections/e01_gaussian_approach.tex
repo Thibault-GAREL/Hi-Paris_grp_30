@@ -1,0 +1,52 @@
+\section{Statistical estimate and Gaussian confidence}\label{sec:gauss}
+For each dimension $X$, the NRC VAD lexicon~\cite{mohammad2018vad} gives word scores whose mean $\mu$ and variance $\sigma^2$ we estimate.
+We approximate their distribution by a normal law: a low dispersion means a strong concentration, without guaranteeing that the mean is right (Fig.~\ref{fig:conf}).
+\begin{equation}
+P=\mathrm{P}(|X-\mu|\le\varepsilon)=2\,\Phi(\varepsilon/\sigma)-1,\quad \varepsilon=0.10.
+\end{equation}
+$\Phi$ is the cumulative distribution function of the standard normal law.
+The lexical coverage $c$ and the effective number of words $n_e$ limit the confidence given to speeches with few NRC matches:
+\begin{equation}
+C_{\mathrm{stat}}=P\times c\times\frac{n_e}{n_e+5}.
+\end{equation}
+
+\section{Fusion of the statistical and contextual estimates}\label{sec:fusion}
+When the lexicon is not enough, we combine its estimate $X_{\mathrm{stat}}$ with the estimate from similar speeches $X_{\mathrm{ctx}}$.
+$Q$ measures the quality of the neighbourhood (proximity, confidence and homogeneity).
+\begin{gather}
+\hat X=\alpha X_{\mathrm{stat}}+\beta X_{\mathrm{ctx}},\quad \alpha+\beta=1,\\
+C_{\mathrm{ctx}}=(1-C_{\mathrm{stat}})\,Q,\quad Z=C_{\mathrm{stat}}+C_{\mathrm{ctx}},\\
+\alpha=C_{\mathrm{stat}}/Z,\quad \beta=C_{\mathrm{ctx}}/Z.
+\end{gather}
+An adaptive cap limits the context when the lexicon is enough.
+If both branches are unusable, the fallback value is 0.5.
+
+\section{Correlations, clustering and PCA}\label{sec:pca}
+After standardisation, we measure the linear redundancy between features $F_i$ and $F_j$ with Pearson, then define a dissimilarity (Fig.~\ref{fig:pearson}):
+\begin{equation}
+\rho_{ij}=\frac{\mathrm{Cov}(F_i,F_j)}{\sigma_i\,\sigma_j},\qquad d_{ij}=1-|\rho_{ij}|.
+\end{equation}
+Hierarchical clustering (average linkage) groups redundant features and selects representatives, which are then weighted before the PCA.
+The transformations are fitted on the development set only.
+In the restored DEBUG run, 13 components keep 90.95\,\% of the variance in valence, and 16 keep 99.04\,\% in arousal.
+Dendrograms: Fig.~\ref{fig:dendro}, PCA projections: Fig.~\ref{fig:proj}.
+
+\section{Contextual estimate by weighted KNN}\label{sec:knn}
+The references are speeches with concentrated and diverse NRC scores.
+For the $K$ nearest ones in the PCA space, the Euclidean distance $d_i=\lVert z-z_i\rVert_2$ and the confidence $C_i$ set the weight of each pseudo-label $X_i$:
+\begin{equation}
+a_i=\frac{C_i}{(d_i+\delta)^p},\qquad X_{\mathrm{ctx}}=\frac{\sum_i a_iX_i}{\sum_i a_i}.
+\end{equation}
+We keep $K=5$ in valence, $K=3$ in arousal, $p=3$ and $\delta=10^{-8}$, from internal experiments.
+The KNN fills uncertain or missing scores, but depends on the quality of the NRC pseudo-labels (Fig.~\ref{fig:knn}).
+
+\section{Critical analysis and weighting of extremes}\label{sec:extremes}
+The predictions were too close to 0.5: neutral words dilute strong expressions, and KNN averaging adds to this compression.
+We tested weights that are symmetric around neutrality:
+\begin{equation}
+w_i=1+b\,|x_i-0.5|,\qquad \mu_w=\frac{\sum_i w_ix_i}{\sum_i w_i}.
+\end{equation}
+With $b=1$ in valence and $b=2$ in arousal, the weighted variance $\sum_i w_i(x_i-\mu_w)^2/\sum_i w_i$ also replaces $\sigma^2$.
+Since the individual NRC moments are not available, some are approximated from the aggregates.
+This approach does not model word order, and the restored recipe has no official score.
+Fig.~\ref{fig:k} measures the error against the NRC proxy, not against the official target.

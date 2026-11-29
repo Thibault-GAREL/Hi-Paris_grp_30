@@ -1,0 +1,24 @@
+\section{Task 1 : transformation du dataset et indice émotionnel}\label{sec:index}
+En parallèle de l'approche gaussienne et KNN, l'indice \textbf{cfinal} n'apprend aucun coefficient sur des labels.
+
+\textbf{Sélection et orientation.}
+Quatorze indicateurs, chacun une colonne des organisateurs ou une différence de deux colonnes, sont retenus pour leur sens.
+\emph{Valence (4)} : moyenne NRC corrigée de la négation, mots extrêmes positifs moins négatifs, part des mots au-dessus de 0,6 moins sous 0,4, cadrage positif moins négatif.
+\emph{Arousal (10)} : moyenne NRC, mots activants, mots négatifs et activants, exclamations, confrontation, intensifieurs, écart de la valence au neutre, magnitude émotionnelle, adresse directe et questions.
+Le signe $s_j\in\{-1,+1\}$ est fixé a priori, jamais par une cible.
+
+\textbf{Négation et écrêtage.}
+Comme dans VADER~\cite{hutto2014vader}, un mot nié devient $x'=0\dc5-0\dc74\,(x-0\dc5)$, soit la correction~\eqref{eq:neg} avec $\lambda=0{,}87$.
+Les densités sont écrêtées (quantiles 0,5\,\% et 99,5\,\%).
+
+\textbf{Agrégation.}
+Chaque indicateur est centré-réduit sur le train, puis moyenné à poids égaux :
+\begin{equation}
+I=\frac{1}{q}\sum_{j=1}^{q}s_j\,\frac{F_j-\mu_j}{\sigma_j}.\label{eq:index}
+\end{equation}
+Des poids égaux évitent d'estimer des poids sans labels~\cite{dawes1979robust}.
+$I$ est ramené à l'échelle du lexique, dispersion $\times1{,}3$ en valence et $\times1{,}6$ en arousal, car une sortie trop étroite est pénalisée (section~\ref{sec:calib}).
+
+\textbf{Effet de chaque étape.}
+Agréger les familles porte l'arousal de 0,13 à 0,27, l'expressivité à 0,32, l'élargissement à 0,37 (valence 0,27 à 0,30).
+Sur le test, les chambres anglophones sont plus positives (0,58 contre 0,55) et l'arousal de l'Assemblée culmine en 2023 (Fig.~\ref{fig:emotion}).

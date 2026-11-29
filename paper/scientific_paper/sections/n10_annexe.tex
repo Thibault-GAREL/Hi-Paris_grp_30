@@ -1,0 +1,59 @@
+% Appendix: diagnostic figures of the first approach (sections I to V) and Fig. 7 (section VII).
+% Vector clips cut by src/paper/crop_appendix_figures.py, speech quotes blanked.
+\clearpage
+\onecolumn
+\section*{Annexe : figures}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{assets/figA_1a.pdf}\\[2pt]
+\includegraphics[width=0.72\textwidth]{assets/figA_1b.pdf}
+\caption{Confiance statistique gaussienne (section~\ref{sec:gauss}). (a) Valence : deux exemples de concentration autour de la moyenne NRC pondérée. À couverture lexicale égale (73\,\%), $P$ passe de 0,979 à 0,402 lorsque la dispersion augmente. (b) Arousal : comparaison des concentrations $P=0{,}911$ et $P=0{,}361$. Les zones colorées représentent l'intervalle $\pm0{,}10$, la variance pondérée est approximée. Les extraits de discours sont retirés.}
+\label{fig:conf}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_2a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_2b.pdf}
+\caption{Matrices de Pearson des 28 variables d'entrée (section~\ref{sec:pca}). (a) Valence : au seuil actif, chacune des 28 variables forme son propre groupe. (b) Arousal : les carrés encadrés identifient les groupes contenant plusieurs variables.}
+\label{fig:pearson}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_3a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_3b.pdf}
+\caption{Clustering hiérarchique des variables (section~\ref{sec:pca}). (a) Valence : 28 représentants sur 28 variables au seuil de distance 0,20. Les astérisques signalent les variables retenues. (b) Arousal : 22 représentants sur 28 variables au seuil de distance 0,40. Les branches grises relient les groupes au-dessus du seuil de coupure.}
+\label{fig:dendro}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_4a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_4b.pdf}
+\caption{Projection des discours dans l'espace PCA (section~\ref{sec:pca}). (a) Valence : 1\,782 discours de validation, 13 composantes retiennent 90,95\,\% de la variance, les deux axes affichés en expliquent 47,3\,\%. (b) Arousal : 16 composantes retiennent 99,04\,\% de la variance, les deux axes affichés en expliquent 55,9\,\%. La couleur représente le score NRC pondéré.}
+\label{fig:proj}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\textwidth]{assets/figA_5a.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{assets/figA_5b.pdf}
+\caption{Estimation contextuelle par KNN pondéré (section~\ref{sec:knn}). (a) Valence : estimation de 0,603 à partir de cinq voisins, distances calculées sur les 13 composantes et non sur les deux axes affichés. (b) Arousal : estimation de 0,550 à partir de trois voisins, distances calculées sur les 16 composantes retenues.}
+\label{fig:knn}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{assets/figA_6.pdf}
+\caption{Erreur absolue moyenne (MAE) selon $K$, par rapport au proxy NRC pondéré (section~\ref{sec:extremes}). En arousal, l'erreur au proxy diminue au-delà de $K=3$. Les valeurs actives de $K$ sont entourées. Cette comparaison ne mesure ni la précision émotionnelle humaine ni le score officiel.}
+\label{fig:k}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{assets/fig_emotion.pdf}
+\caption{Moyennes annuelles de la valence et de l'arousal prédits par l'indice cfinal (section~\ref{sec:index}), par chambre, sur les 372\,809 discours du test (années d'au moins 300 discours). Échelle du lexique, avant le recentrage de la section~\ref{sec:calib}. Les scores français reposent sur une traduction anglaise.}
+\label{fig:emotion}
+\end{figure}

@@ -1,0 +1,52 @@
+\section{Estimation statistique et confiance gaussienne}\label{sec:gauss}
+Pour chaque dimension $X$, le lexique NRC VAD~\cite{mohammad2018vad} fournit des scores dont nous estimons la moyenne $\mu$ et la variance $\sigma^2$.
+Nous approximons leur distribution par une loi normale : une faible dispersion traduit une forte concentration, sans garantir la justesse de la moyenne (Fig.~\ref{fig:conf}).
+\begin{equation}
+P=\mathrm{P}(|X-\mu|\le\varepsilon)=2\,\Phi(\varepsilon/\sigma)-1,\quad \varepsilon=0\dc10.
+\end{equation}
+$\Phi$ désigne la fonction de répartition de la normale centrée réduite.
+La couverture lexicale $c$ et l'effectif efficace $n_e$ limitent la confiance accordée aux discours pauvres en correspondances NRC :
+\begin{equation}
+C_{\mathrm{stat}}=P\times c\times\frac{n_e}{n_e+5}.
+\end{equation}
+
+\section{Fusion des estimations statistique et contextuelle}\label{sec:fusion}
+Lorsque le lexique est insuffisant, nous combinons son estimation $X_{\mathrm{stat}}$ et celle des discours similaires $X_{\mathrm{ctx}}$.
+$Q$ mesure la qualité du voisinage (proximité, confiance et homogénéité).
+\begin{gather}
+\hat X=\alpha X_{\mathrm{stat}}+\beta X_{\mathrm{ctx}},\quad \alpha+\beta=1,\\
+C_{\mathrm{ctx}}=(1-C_{\mathrm{stat}})\,Q,\quad Z=C_{\mathrm{stat}}+C_{\mathrm{ctx}},\\
+\alpha=C_{\mathrm{stat}}/Z,\quad \beta=C_{\mathrm{ctx}}/Z.
+\end{gather}
+Un plafond adaptatif limite le contexte lorsque le lexique suffit.
+Si les deux branches sont inexploitables, la valeur de repli est 0,5.
+
+\section{Corrélations, clustering et PCA}\label{sec:pca}
+Après standardisation, nous mesurons la redondance linéaire entre les features $F_i$ et $F_j$ par Pearson, puis définissons une dissimilarité (Fig.~\ref{fig:pearson}) :
+\begin{equation}
+\rho_{ij}=\frac{\mathrm{Cov}(F_i,F_j)}{\sigma_i\,\sigma_j},\qquad d_{ij}=1-|\rho_{ij}|.
+\end{equation}
+Le clustering hiérarchique (average linkage) regroupe les features redondantes et sélectionne des représentants, ensuite pondérés avant la PCA.
+Les transformations sont ajustées sur le développement uniquement.
+Dans le DEBUG restauré, 13 composantes conservent 90,95\,\% de variance en valence, et 16 en conservent 99,04\,\% en arousal.
+Dendrogrammes : Fig.~\ref{fig:dendro}, projections PCA : Fig.~\ref{fig:proj}.
+
+\section{Estimation contextuelle par KNN pondéré}\label{sec:knn}
+Les références sont des discours aux scores NRC concentrés et diversifiés.
+Pour les $K$ plus proches dans l'espace PCA, la distance euclidienne $d_i=\lVert z-z_i\rVert_2$ et la confiance $C_i$ déterminent le poids de chaque pseudo-label $X_i$ :
+\begin{equation}
+a_i=\frac{C_i}{(d_i+\delta)^p},\qquad X_{\mathrm{ctx}}=\frac{\sum_i a_iX_i}{\sum_i a_i}.
+\end{equation}
+Nous retenons $K=5$ en valence, $K=3$ en arousal, $p=3$ et $\delta=10^{-8}$, issus d'expérimentations internes.
+Le KNN complète les scores incertains ou manquants, mais dépend de la qualité des pseudo-labels NRC (Fig.~\ref{fig:knn}).
+
+\section{Analyse critique et pondération des extrêmes}\label{sec:extremes}
+Les prédictions étaient trop proches de 0,5 : des mots neutres diluent les expressions fortes, et le moyennage KNN accentue cette compression.
+Nous avons testé des poids symétriques autour de la neutralité :
+\begin{equation}
+w_i=1+b\,|x_i-0\dc5|,\qquad \mu_w=\frac{\sum_i w_ix_i}{\sum_i w_i}.
+\end{equation}
+Avec $b=1$ en valence et $b=2$ en arousal, la variance pondérée $\sum_i w_i(x_i-\mu_w)^2/\sum_i w_i$ remplace aussi $\sigma^2$.
+Les moments individuels NRC étant indisponibles, certains sont approximés à partir des agrégats.
+Cette approche ne modélise pas l'ordre des mots et la recette restaurée n'a pas de score officiel.
+La Fig.~\ref{fig:k} mesure l'erreur face au proxy NRC, et non face à la cible officielle.

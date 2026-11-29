@@ -133,8 +133,8 @@ The leaderboard behaves like a concordance correlation, so a good ranking is not
 | Same means, squeezed to half their spread | 0.18 | 0.08 |
 | Nearest neighbours of lexicon-reliable speeches | 0.27 | 0.11 |
 | Cautious composite, spread 4 times too narrow | 0.10 | 0.04 |
-| **Emotion index** (`cfinal`) | **0.30** | **0.37** |
-| Emotion index recentred on 0.5 | 0.38 *(expected)* | 0.40 *(expected)* |
+| Emotion index (`cfinal`) | 0.30 | 0.37 |
+| **Emotion index recentred on 0.5** | **0.42** | **0.43** |
 
 <details>
 <summary>🧩 <b>The 14 cues, and why equal weights</b></summary>
@@ -161,8 +161,8 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 - Unlike an R², the CCC never rewards squeezing the predictions towards their mean. The best spread is the target's own.
 - Three submissions of the raw lexicon (×1, ×0.5, ×1.25 around its mean) give `K = var(y) + (mean(y) - m)²`, with `m` the lexicon mean (0.564 in valence, 0.459 in arousal).
 - The target is a mean of scores on a [0, 1] scale, so we centre it on its neutral point, 0.5. Its spread then follows from `K`: 0.087 in valence, 0.090 in arousal.
-- A file already scored gives its own correlation with the target, from its score, its mean and its spread. That correlation is what it scores once recentred, hence the expected values of the table.
-- The three probes alone fit an R² almost as well as a CCC. The recentred file is the test that separates them (about 0.38 in valence under a CCC, 0.14 to 0.25 under an R²).
+- A file already scored gives its own correlation with the target, from its score, its mean and its spread. That correlation is what it scores once recentred: about 0.38 and 0.40 were expected for `cfinal`.
+- The three probes alone fit an R² almost as well as a CCC. The recentred file is the test that separates them (about 0.38 in valence under a CCC, 0.14 to 0.25 under an R²). It scored 0.42 and 0.43, which confirms the CCC.
 
 </details>
 
@@ -234,6 +234,17 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 
 ## 💻 Run it on Your PC
 Clone the repository and install dependencies:
+```bash& c:\0-Code_py_temp\pytorch_py310\Scripts\Activate.ps1
+cd "D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30"
+
+# 1. entraîner l'index (sans étiquette) et écrire outputs\submissions\cfinal.csv
+python -m src.models.train_index cfinal
+# 2. recentrer pour le CCC, écrit outputs\results\probes\submission_cfinal_ccc_c050.csv
+python -m src.models.ccc_recenter --input outputs/submissions/cfinal.csv --score-valence 0.30 --score-arousal 0.37
+# 3. run en direct (évaluation de 16 h), écrit outputs\predictions\live_predictions.csv
+python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000
+```
+
 ```bash
 git clone https://github.com/Thibault-GAREL/Hi-Paris_grp_30.git
 cd Hi-Paris_grp_30

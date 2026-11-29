@@ -1,0 +1,10 @@
+\section{Feature engineering : contextualiser les émotions}\label{sec:features}
+Nous avons expérimenté 58 nouvelles features statistiques et linguistiques : négation, intensification, atténuation, contraste et persistance.
+La polarité nette $P_+-P_-$ distingue l'orientation de la polarisation $P_++P_-$.
+Pour une proportion $h$ de mots NRC niés, de valence moyenne $m$, une inversion partielle donne :
+\begin{equation}
+\mu_{\mathrm{corr}}=\mu+2\lambda h\,(0\dc5-m),\qquad 0\le\lambda\le1.\label{eq:neg}
+\end{equation}
+En arousal, les interactions activation $\times$ intensification, persistance ou dominance visent à représenter la dynamique émotionnelle.
+Ces variables constituent une piste exploratoire.
+Leur intégration au pipeline gaussien-KNN n'est pas établie.
