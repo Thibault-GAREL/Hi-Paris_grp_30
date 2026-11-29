@@ -1,0 +1,10 @@
+[09:27:46] === llm-vocab_run-04 ===
+[09:27:46] projet   : C:\Users\rayan\Desktop\Ecole\Hackathon\Hi-Paris_grp_30
+[09:27:46] python   : 3.10.11 | torch absent
+[09:27:46] git      : 71927cc (main, modifie)
+[09:27:46] logs     : C:\Users\rayan\Desktop\Ecole\Hackathon\Hi-Paris_grp_30\outputs\logs\llm-vocab_run-04\run.log
+[09:28:02] mlflow   : C:\Users\rayan\Desktop\Ecole\Hackathon\Hi-Paris_grp_30\mlruns (experience Hi-Paris_grp_30, run bc7df163878b483c84077d7b080c7dc9)
+[09:28:02] config   : LLM_SOURCES=['us_congress', 'assemblee', 'senat', 'uk_commons'], LLM_FIRST_YEAR=2012, LLM_BASELINE_START=2016, LLM_BASELINE_END=2022, LLM_PLACEBO_BASELINE_START=2012, LLM_PLACEBO_BASELINE_END=2016 ...
+[09:28:02]            detail complet dans config.json
+[09:28:02] --- 1. corpus ---
+[09:28:02] ECHEC : FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rayan\\Desktop\\Ecole\\Hackathon\\Hi-Paris_grp_30\\Info\\x_train_final.csv'

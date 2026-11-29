@@ -42,7 +42,10 @@ data/2-processed/*
 data/3-external/*
 !data/**/.gitkeep
 
-# Outputs and MLflow: NOTHING is excluded here.
+# Emotion estimation artifacts are local.
+/outputs/emotion_estimation/
+
+# Other outputs and MLflow are versioned.
 # outputs/models/, outputs/results/, outputs/logs/ and mlruns/ are versioned on purpose,
 # so a run stays readable and plottable from GitHub alone (RunLogger keeps the logs light).
 # Only add an exclusion here if a file crosses GitHub's 100 MB limit, e.g.:

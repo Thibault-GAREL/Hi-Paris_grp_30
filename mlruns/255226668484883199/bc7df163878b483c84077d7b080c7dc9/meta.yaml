@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/rayan/Desktop/Ecole/Hackathon/Hi-Paris_grp_30/mlruns/255226668484883199/bc7df163878b483c84077d7b080c7dc9/artifacts
+end_time: 1795854482157
+entry_point_name: ''
+experiment_id: '255226668484883199'
+lifecycle_stage: active
+run_id: bc7df163878b483c84077d7b080c7dc9
+run_name: llm-vocab_run-04
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795854481986
+status: 4
+tags: []
+user_id: rayan
