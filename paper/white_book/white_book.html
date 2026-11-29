@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Book · Team Stonks · Hi!ckathon #7</title>
+<!-- Template: the numbers (double-brace placeholders) and the chart are filled by python -m src.paper.white_book -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0b132b; --gold: #f2c14e; --gold-soft: #fdf3d6;
+    --ink: #1e293b; --muted: #5b6577; --line: #e2e8f0; --soft: #f5f7fb;
+    --us: #338ced; --an: #e76624; --senat: #00a888;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; }
+  body { font-family: var(--sans); color: var(--ink); font-size: 7.6pt; line-height: 1.36;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
+  .body { padding: 3mm 9mm 0; display: flex; flex-direction: column; gap: 2.4mm; flex: 1; }
+  h2 { font-family: var(--serif); font-size: 10.5pt; line-height: 1.15; color: var(--navy); margin-bottom: 1mm; }
+  h2 .n { display: inline-block; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: var(--gold);
+          color: var(--navy); font: 800 6.8pt/4.6mm var(--sans); text-align: center; margin-right: 1.4mm;
+          vertical-align: 0.4mm; }
+  b, strong { font-weight: 700; color: var(--navy); }
+  .row { display: grid; gap: 4mm; }
+
+  /* ---------- header ---------- */
+  .hero { background: var(--navy); color: #f1eee8; padding: 4mm 9mm 4.2mm; display: grid;
+          grid-template-columns: 1fr 19mm; gap: 3mm; align-items: center; position: relative; }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1mm; background: var(--gold); }
+  .kicker { font-size: 6.4pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .hero h1 { font-family: var(--serif); font-size: 17.5pt; line-height: 1.1; margin: 1mm 0 1.2mm; color: #fff; white-space: nowrap; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .dek { font-size: 8.2pt; line-height: 1.38; color: #d5dbe8; }
+  .dek b { color: #fff; }
+  .mascot { text-align: center; }
+  .mascot img { width: 17mm; display: block; margin: 0 auto 0.6mm; }
+  .mascot span { font-size: 5.6pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); line-height: 1.2; display: block; }
+
+  /* ---------- 1. problem ---------- */
+  .problem { grid-template-columns: 1.3fr 1fr; align-items: center; }
+  .why { display: grid; gap: 1.1mm; }
+  .why div { background: var(--soft); border-left: 0.9mm solid var(--gold); border-radius: 1.4mm; padding: 1mm 2.2mm;
+             display: grid; grid-template-columns: 5mm 1fr; align-items: center; font-size: 7.2pt; }
+  .why .ic { font-size: 9pt; }
+  .why small { color: var(--muted); font-size: 7.1pt; }
+
+  /* ---------- 2. method ---------- */
+  .pipeline { width: 100%; display: block; }
+  .frugal { margin-top: 1mm; font-size: 7.1pt; color: var(--muted); }
+  .frugal b { color: #047857; }
+
+  /* ---------- 3. findings ---------- */
+  .findings { grid-template-columns: 1.5fr 1fr; align-items: stretch; }
+  .chart-box { border: 0.3mm solid var(--line); border-radius: 2.4mm; padding: 2mm 2.4mm 0.6mm; display: flex; flex-direction: column; }
+  .chart-box .ttl { font-weight: 700; color: var(--navy); font-size: 7.5pt; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.8mm 3mm; font-size: 6.8pt; color: var(--muted); margin: 0.6mm 0 0.2mm; }
+  .legend i { display: inline-block; width: 4mm; height: 0.9mm; border-radius: 0.5mm; vertical-align: 0.5mm; margin-right: 0.9mm; }
+  .legend i.band { height: 2.4mm; background: #e3e8f1; vertical-align: -0.4mm; }
+  .legend i.ref { height: 0; border-top: 0.35mm dashed #94a3b8; border-radius: 0; }
+  .chart { width: 100%; display: block; margin-top: auto; }
+  .chart .grid { stroke: #eef1f6; stroke-width: 1; }
+  .chart .ref { stroke: #94a3b8; stroke-width: 1.3; stroke-dasharray: 5 3; }
+  .chart .release { stroke: #475569; stroke-width: 1.1; stroke-dasharray: 2 3; }
+  .chart text { font-family: var(--sans); }
+  .chart .t-axis { font-size: 11.5px; fill: #64748b; }
+  .chart .t-ref { font-size: 11px; fill: #475569; font-weight: 600; }
+  .chart .t-band { font-size: 11px; fill: #64748b; font-style: italic; }
+  .chart .t-release { font-size: 12px; fill: #334155; font-weight: 700; }
+  .chart .t-label { font-size: 12.5px; fill: #1e293b; font-weight: 700; }
+  .chart .t-callout { font-size: 12px; fill: #1e293b; font-weight: 700; }
+  .chart .t-label, .chart .t-callout, .chart .t-release { paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+  .stats { display: grid; gap: 1.6mm; grid-template-rows: repeat(3, 1fr); }
+  .stat { border-radius: 2.2mm; padding: 1.5mm 2.4mm; border: 0.3mm solid var(--line); border-left-width: 1.1mm; }
+  .stat.us { border-left-color: var(--us); background: #f1f7fe; }
+  .stat.fr { border-left-color: var(--an); background: #fef5f0; }
+  .stat.ctl { border-left-color: #94a3b8; background: var(--soft); }
+  .stat .top { display: flex; align-items: center; gap: 1.4mm; }
+  .stat .top img { height: 3.2mm; border-radius: 0.4mm; }
+  .stat .who { font-size: 6.4pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .stat .big { font-family: var(--serif); font-size: 14.5pt; line-height: 1.05; color: var(--navy); margin: 0.3mm 0 0.4mm; }
+  .stat .big small { font-family: var(--sans); font-size: 6.8pt; font-weight: 600; color: var(--muted); }
+  .stat p { font-size: 6.9pt; line-height: 1.3; }
+
+  .words { display: flex; flex-wrap: wrap; align-items: center; gap: 1mm; font-size: 6.9pt; color: var(--muted); }
+  .words .lbl { font-weight: 700; color: var(--navy); margin-right: 0.4mm; }
+  .chip { background: #eaf3fd; color: #1d4f91; border-radius: 3mm; padding: 0.3mm 1.8mm; font-size: 6.9pt; }
+  .chip b { color: #1d4f91; }
+  .chip.lit { background: var(--gold-soft); color: #7a5a06; box-shadow: inset 0 0 0 0.25mm var(--gold); }
+  .chip.lit b { color: #7a5a06; }
+
+  /* ---------- 4 and 5. value and use ---------- */
+  .value-use { grid-template-columns: 1fr 1.1fr; align-items: start; }
+  ul.dots { list-style: none; display: grid; gap: 1mm; }
+  ul.dots li { position: relative; padding-left: 3.4mm; }
+  ul.dots li::before { content: ""; position: absolute; left: 0.4mm; top: 1.2mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--gold); }
+  .tag { font-size: 5.8pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #92400e; background: var(--gold-soft); border-radius: 1mm; padding: 0 0.9mm; }
+  .uses { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4mm; }
+  .use { background: var(--soft); border-radius: 1.8mm; padding: 1.3mm 2mm; }
+  .use .h { display: flex; align-items: center; gap: 1.2mm; font-weight: 700; color: var(--navy); font-size: 7.3pt; margin-bottom: 0.2mm; }
+  .use .h span { font-size: 9pt; }
+  .use p { font-size: 6.8pt; line-height: 1.3; color: #334155; }
+
+  /* ---------- 6. takeaway ---------- */
+  .takeaway { background: var(--navy); color: #e8ebf2; border-radius: 2.4mm; padding: 2.2mm 4mm; display: grid;
+              grid-template-columns: 8mm 1fr; gap: 2.2mm; align-items: center; border-left: 1.5mm solid var(--gold); }
+  .takeaway .ic { font-size: 15pt; text-align: center; }
+  .takeaway .k { font-size: 6.5pt; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+  .takeaway p { font-size: 8pt; line-height: 1.38; }
+  .takeaway b { color: #fff; }
+
+  /* ---------- footer ---------- */
+  .foot { grid-template-columns: 1.25fr 1fr; gap: 4.5mm; align-items: start; margin-top: auto; padding-bottom: 4mm; }
+  .limits h3, .team h3 { font-size: 6.7pt; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); margin-bottom: 0.7mm; }
+  .limits ul { list-style: none; display: grid; gap: 0.4mm; font-size: 6.5pt; line-height: 1.28; color: #3f4a5c; }
+  .limits li::before { content: "⚠ "; color: #b45309; }
+  .limits li.src::before { content: "📚 "; }
+  .team .faces { display: flex; justify-content: space-between; margin-bottom: 0.8mm; }
+  .team figure { text-align: center; width: 13mm; }
+  .team img { width: 10.5mm; height: 10.5mm; border-radius: 50%; object-fit: cover; border: 0.5mm solid var(--gold); display: block; margin: 0 auto 0.4mm; }
+  .team figcaption { font-size: 6pt; line-height: 1.1; font-weight: 700; color: var(--navy); }
+  .team p { font-size: 6.2pt; line-height: 1.3; color: var(--muted); }
+  .team p a { color: #1d4f91; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div>
+      <div class="kicker">White Book · Hi!ckathon #7 · AI &amp; Democracy</div>
+      <h1>Are our parliaments starting to sound like <em>ChatGPT</em>?</h1>
+      <p class="dek">We counted the words ChatGPT over-uses in <b>{{n_speeches}} speeches</b> from five chambers in four
+        countries, 2012 to 2026. <b>The US Congress changed its vocabulary after ChatGPT. The French Parliament did not.</b></p>
+    </div>
+    <div class="mascot"><img src="../../web/assets/img/stonks.webp" alt="Stonks, the team mascot"><span>Team Stonks<br>group 30</span></div>
+  </header>
+
+  <div class="body">
+
+    <section class="row problem">
+      <div>
+        <h2><span class="n">1</span>The problem</h2>
+        <p>Citizens expect the words in a parliamentary record to come from the members who speak them. Since ChatGPT
+          (30 Nov. 2022, 100 million users in two months), a speech can be drafted in seconds, and in January 2023 the
+          first speech written by ChatGPT was read on the floor of the US House. <b>Nobody knows how widespread it has
+          become.</b> Did ChatGPT leave a visible trace in the vocabulary of parliaments?</p>
+      </div>
+      <div class="why">
+        <div><span class="ic">🗣️</span><span><strong>Authenticity.</strong> <small>Whose voice is in the official record?</small></span></div>
+        <div><span class="ic">⚖️</span><span><strong>Accountability.</strong> <small>Who answers for a claim drafted by an AI?</small></span></div>
+        <div><span class="ic">🧩</span><span><strong>Diversity.</strong> <small>Same models for all, debates that sound alike?</small></span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span>How we measure it</h2>
+      <svg class="pipeline" viewBox="0 0 964 100" xmlns="http://www.w3.org/2000/svg" role="img">
+        <title>Method: speeches, marker words, half-year rates, statistical tests</title>
+        <!-- node registry (x, y, w, h): N1 2,4,218,92 · N2 250,4,218,92 · N3 498,4,218,92 · N4 746,4,218,92
+             arrows at y = 50, from the right edge of a node to 3 px before the left edge of the next one -->
+        <defs>
+          <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+        <g font-family="Inter, Segoe UI, sans-serif">
+          <rect x="2" y="4" width="218" height="92" rx="10" fill="#FFEDD5" stroke="#F97316" stroke-width="1.5"/>
+          <circle cx="26" cy="28" r="13" fill="#F97316"/><text x="26" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">1</text>
+          <text x="46" y="33" font-size="15" font-weight="700" fill="#9A3412">{{n_speeches}} speeches</text>
+          <text x="18" y="59" font-size="12.5" fill="#475569">Official transcripts of the</text>
+          <text x="18" y="74" font-size="12.5" fill="#475569">US Congress, Assemblée, Sénat,</text>
+          <text x="18" y="89" font-size="12.5" fill="#475569">UK Commons and Italy</text>
+
+          <rect x="250" y="4" width="218" height="92" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+          <circle cx="274" cy="28" r="13" fill="#3B82F6"/><text x="274" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text>
+          <text x="294" y="33" font-size="15" font-weight="700" fill="#1D4ED8">ChatGPT's pet words</text>
+          <text x="266" y="59" font-size="12.5" fill="#475569">28 English words from</text>
+          <text x="266" y="74" font-size="12.5" fill="#475569">published studies (delve,</text>
+          <text x="266" y="89" font-size="12.5" fill="#475569">testament, crucial…), 18 FR, 18 IT</text>
+
+          <rect x="498" y="4" width="218" height="92" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+          <circle cx="522" cy="28" r="13" fill="#8B5CF6"/><text x="522" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">3</text>
+          <text x="542" y="33" font-size="15" font-weight="700" fill="#6D28D9">Count each half-year</text>
+          <text x="514" y="59" font-size="12.5" fill="#475569">Rate per million words,</text>
+          <text x="514" y="74" font-size="12.5" fill="#475569">indexed: 100 = the trend</text>
+          <text x="514" y="89" font-size="12.5" fill="#475569">of 2016 to 2022</text>
+
+          <rect x="746" y="4" width="218" height="92" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+          <circle cx="770" cy="28" r="13" fill="#10B981"/><text x="770" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">4</text>
+          <text x="790" y="33" font-size="15" font-weight="700" fill="#065F46">Test, don't eyeball</text>
+          <text x="762" y="59" font-size="12.5" fill="#475569">z-test against the trend,</text>
+          <text x="762" y="74" font-size="12.5" fill="#475569">fake ChatGPT dates (2017, 2018),</text>
+          <text x="762" y="89" font-size="12.5" fill="#475569">chambers with no ChatGPT</text>
+
+          <line x1="220" y1="50" x2="247" y2="50" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="468" y1="50" x2="495" y2="50" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="716" y1="50" x2="743" y2="50" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+        </g>
+      </svg>
+      <p class="frugal">🌱 <b>Frugal and explainable:</b> no AI model, no GPU. The study runs in a few minutes on a laptop CPU,
+        and every number traces back to a word count.</p>
+    </section>
+
+    <section class="row findings">
+      <div class="chart-box">
+        <h2><span class="n">3</span>What we found</h2>
+        <div class="ttl">AI vocabulary index, by half-year</div>
+        <div class="legend">
+          <span><i style="background:var(--us)"></i>US Congress</span>
+          <span><i style="background:var(--an)"></i>Assemblée</span>
+          <span><i style="background:var(--senat)"></i>Sénat</span>
+          <span><i class="ref"></i>100 = trend before ChatGPT</span>
+          <span><i class="band"></i>Swings with no ChatGPT (UK, Italy)</span>
+        </div>
+        {{chart}}
+      </div>
+      <div class="stats">
+        <div class="stat us">
+          <div class="top"><img src="../../web/assets/img/flag_us.webp" alt=""><span class="who">US Congress, 2024</span></div>
+          <div class="big">{{us_pct}} <small>AI-typical words vs trend, z = {{us_z}}</small></div>
+          <p>Still <b>{{us_dedup_pct}}</b> without copied template speeches. <b>{{us_share}}</b> of speeches use a marker
+            word ({{us_share_expected}} expected).</p>
+        </div>
+        <div class="stat fr">
+          <div class="top"><img src="../../web/assets/img/flag_fr.webp" alt=""><span class="who">French Parliament</span></div>
+          <div class="big">No clear effect</div>
+          <p>Assemblée 2024: {{an_pct}} (z = {{an_z}}). Sénat 2025: {{senat_pct}} (z = {{senat_z}}). The words that rise
+            are topics (end of life, farming), not a style.</p>
+        </div>
+        <div class="stat ctl">
+          <div class="top"><img src="../../web/assets/img/flag_uk.webp" alt=""><img src="../../web/assets/img/flag_it.webp" alt=""><span class="who">Controls, no ChatGPT</span></div>
+          <div class="big">{{uk_pct}} <small>UK, fake ChatGPT in 2017, z = {{uk_z}}</small></div>
+          <p>Italy shows one false alarm in 2017 ({{it_pct}}, z = {{it_z}}). We trust tests, not bumps.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="words"><span class="lbl">US words that jumped in 2024 (no list set in advance):</span>{{us_words}}
+      <span>Gold = on published AI lists. Mostly praise.</span></div>
+
+    <section class="row value-use">
+      <div>
+        <h2><span class="n">4</span>What it tells us about democracy</h2>
+        <ul class="dots">
+          <li><b>ChatGPT's signature reached a national parliament within a year</b>, and simple counts on public
+            records are enough to see it.</li>
+          <li><span class="tag">Our reading</span> It shows up in speech <b>written in advance</b>: the US record prints
+            prepared tributes, and the words that jumped are praise. French records transcribe live debate.</li>
+          <li><span class="tag">Our reading</span> <b>The trace may fade faster than the use.</b> The US index fell from
+            {{us_peak}} to {{us_last}} in late 2024, as AI tells became known and models sound more human.</li>
+        </ul>
+      </div>
+      <div>
+        <h2><span class="n">5</span>Who can use it</h2>
+        <div class="uses">
+          <div class="use"><div class="h"><span>📰</span>Media, fact-checkers</div><p>Follow the index each quarter, then
+            read the speeches behind an unusual jump.</p></div>
+          <div class="use"><div class="h"><span>🏛️</span>Parliament staff</div><p>Measure the effect of an AI disclosure
+            rule or drafting guideline, chamber by chamber.</p></div>
+          <div class="use"><div class="h"><span>🔬</span>Researchers</div><p>An open, replicable baseline (public code,
+            placebo tests) to extend to new languages.</p></div>
+          <div class="use"><div class="h"><span>🗳️</span>Citizens</div><p>Every number explained in plain words on
+            hickathon7-group30.github.io</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="takeaway">
+      <div class="ic">💡</div>
+      <div>
+        <div class="k">Key takeaway</div>
+        <p><b>The ChatGPT effect on political speech is real, but not universal.</b> AI-typical words more than doubled in
+          the US Congress in 2024 and stayed within normal noise in France. Parliaments should <b>ask members to disclose
+          AI-drafted written statements</b> and <b>follow an open indicator like ours</b>, renewed for each new generation
+          of models.</p>
+      </div>
+    </section>
+
+    <footer class="row foot">
+      <div class="limits">
+        <h3>Limits and biases</h3>
+        <ul>
+          <li>A word count shows a trend, never that a given speech was written by AI. We report chambers and years, never people.</li>
+          <li>The French and Italian lists are our translations, validated by no study. Topics also move the counts.</li>
+          <li>UK data stop in 2019 and Italy in Sept. 2022: references, not verdicts.</li>
+          <li>Newer models leave fewer marker words, so recent years may be under-counted.</li>
+          <li class="src">Kobak et al. 2025 (Science Advances), Liang et al. 2024 (ICML). Data: Hi! PARIS. Study {{run}}.</li>
+        </ul>
+      </div>
+      <div class="team">
+        <h3>Team Stonks · group 30</h3>
+        <div class="faces">
+          <figure><img src="../../web/assets/team/daniel-bal.png" alt=""><figcaption>Daniel</figcaption></figure>
+          <figure><img src="../../web/assets/team/noah-belz.png" alt=""><figcaption>Noah</figcaption></figure>
+          <figure><img src="../../web/assets/team/rayane-djoma.png" alt=""><figcaption>Rayane</figcaption></figure>
+          <figure><img src="../../web/assets/team/thibault-garel.png" alt=""><figcaption>Thibault</figcaption></figure>
+          <figure><img src="../../web/assets/team/joao-pedro.png" alt=""><figcaption>Joao Pedro</figcaption></figure>
+        </div>
+        <p>Daniel Bal, Noah Belz, Rayane Djoma, Thibault Garel, Joao Pedro Pereira de Almeida Tavares de Lima.
+          ENSTA, 27 to 30 Nov. 2026. Code: <a href="https://github.com/Thibault-GAREL/Hi-Paris_grp_30">github.com/Thibault-GAREL/Hi-Paris_grp_30</a></p>
+      </div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
