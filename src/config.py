@@ -28,6 +28,9 @@ class Config(BaseSettings):
     # Italian Parliament, delivered apart: no id, no source, no target, 2006 to Sept 2022.
     ITALY_FILE: str = "x_Italia.csv"
     ITALY_CORPUS_FILE: str = "corpus_text_italia.parquet"
+    # UK Commons and Italian Chamber rebuilt from 2016 to today with open data
+    # (src/data/open_data.py): sources "uk_open" and "italia_open".
+    OPEN_CORPUS_FILE: str = "corpus_text_open.parquet"
     FEATURES_FILE: str = "features.parquet"
     SAMPLE_FILE: str = "sample_x_test.csv"
     SUBMISSION_TEMPLATE: str = "y_test_sample.csv"
@@ -51,10 +54,11 @@ class Config(BaseSettings):
     VAD_MIN_LOADING: float = 0.05
 
     # --- LLM vocabulary study -------------------------------------------------
-    # Parliaments studied. UK Commons stops in 2019 and the Italian Parliament in
-    # September 2022, so both only serve as pre-ChatGPT controls (placebo test and
-    # flat reference line).
-    LLM_SOURCES: list[str] = ["us_congress", "assemblee", "senat", "uk_commons", "italia"]
+    # Parliaments studied. In the organizers' data, UK Commons stops in 2019 and the
+    # Italian Parliament in September 2022, so both serve as pre-ChatGPT controls
+    # (placebo test and flat reference line). "uk_open" and "italia_open" are the same
+    # two chambers rebuilt from open data, 2016 to today, so they get the real test.
+    LLM_SOURCES: list[str] = ["us_congress", "assemblee", "senat", "uk_commons", "italia", "uk_open", "italia_open"]
     LLM_FIRST_YEAR: int = 2012
     # Years used to fit the "no LLM" trend. ChatGPT was released on 30 Nov 2022.
     LLM_BASELINE_START: int = 2016

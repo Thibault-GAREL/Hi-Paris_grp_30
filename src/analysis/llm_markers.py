@@ -122,6 +122,9 @@ LANGUAGE_OF_SOURCE: dict[str, str] = {
     "assemblee": "fr",
     "senat": "fr",
     "italia": "it",
+    # Same chambers rebuilt from open data, 2016 to today (src/data/open_data.py).
+    "uk_open": "en",
+    "italia_open": "it",
 }
 
 _LISTS = {

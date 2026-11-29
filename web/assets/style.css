@@ -36,6 +36,9 @@
   --s-senat: #00a888;
   --s-uk: #d28e05;
   --s-it: #9887ef;
+  /* UK and Italy rebuilt from open data up to 2026: a lighter tint of the same hue. */
+  --s-uk-open: #f5c451;
+  --s-it-open: #c9b8ff;
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

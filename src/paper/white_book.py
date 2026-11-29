@@ -31,6 +31,7 @@ COLORS = {"us_congress": "#338ced", "assemblee": "#e76624", "senat": "#00a888"}
 LABELS = {"us_congress": "US Congress", "assemblee": "Assemblée", "senat": "Sénat"}
 CONTROLS = ["uk_commons", "italia"]
 CHATGPT = 2022 + 334 / 365  # 30 Nov 2022
+OPEN_YEAR = 2025  # last full year of the UK and Italian open data
 
 
 def latest_run() -> Path:
@@ -65,6 +66,8 @@ def numbers(run: Path) -> dict[str, str]:
     us, us_dedup = row("real", "us_congress", 2024), row("real_dedup", "us_congress", 2024)
     an, senat = row("real", "assemblee", 2024), row("real", "senat", 2025)
     uk, it = row("placebo", "uk_commons", 2017), row("placebo", "italia", 2017)
+    # UK and Italy rebuilt from open data up to 2026 (src/data/open_data.py)
+    uk_open, it_open = row("real", "uk_open", OPEN_YEAR), row("real", "italia_open", OPEN_YEAR)
     us_half = index[index["source"] == "us_congress"].set_index("period")["index"]
 
     words = pd.read_csv(run / "excess_words_us_congress.csv")
@@ -89,6 +92,11 @@ def numbers(run: Path) -> dict[str, str]:
         "uk_z": z(uk["rate_z"]),
         "it_pct": pct(it["rate_ratio"]),
         "it_z": z(it["rate_z"]),
+        "open_year": str(OPEN_YEAR),
+        "uk_open_pct": pct(uk_open["rate_ratio"]),
+        "uk_open_z": z(uk_open["rate_z"]),
+        "it_open_pct": pct(it_open["rate_ratio"]),
+        "it_open_z": z(it_open["rate_z"]),
         "us_peak": f"{us_half['2024-H1']:.0f}",
         "us_last": f"{us_half['2024-H2']:.0f}",
         "us_words": chips,

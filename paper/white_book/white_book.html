@@ -137,7 +137,7 @@
       <div class="kicker">White Book · Hi!ckathon #7 · AI &amp; Democracy</div>
       <h1>Are our parliaments starting to sound like <em>ChatGPT</em>?</h1>
       <p class="dek">We counted the words ChatGPT over-uses in <b>{{n_speeches}} speeches</b> from five chambers in four
-        countries, 2012 to 2026. <b>The US Congress changed its vocabulary after ChatGPT. The French Parliament did not.</b></p>
+        countries, 2012 to 2026. <b>The US Congress changed its vocabulary after ChatGPT. The French, British and Italian chambers did not.</b></p>
     </div>
     <div class="mascot"><img src="../../web/assets/img/stonks.webp" alt="Stonks, the team mascot"><span>Team Stonks<br>group 30</span></div>
   </header>
@@ -176,7 +176,7 @@
           <text x="46" y="33" font-size="15" font-weight="700" fill="#9A3412">{{n_speeches}} speeches</text>
           <text x="18" y="59" font-size="12.5" fill="#475569">Official transcripts of the</text>
           <text x="18" y="74" font-size="12.5" fill="#475569">US Congress, Assemblée, Sénat,</text>
-          <text x="18" y="89" font-size="12.5" fill="#475569">UK Commons and Italy</text>
+          <text x="18" y="89" font-size="12.5" fill="#475569">UK, Italy (+ open data to 2026)</text>
 
           <rect x="250" y="4" width="218" height="92" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
           <circle cx="274" cy="28" r="13" fill="#3B82F6"/><text x="274" y="33" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">2</text>
@@ -235,9 +235,10 @@
             are topics (end of life, farming), not a style.</p>
         </div>
         <div class="stat ctl">
-          <div class="top"><img src="../../web/assets/img/flag_uk.webp" alt=""><img src="../../web/assets/img/flag_it.webp" alt=""><span class="who">Controls, no ChatGPT</span></div>
-          <div class="big">{{uk_pct}} <small>UK, fake ChatGPT in 2017, z = {{uk_z}}</small></div>
-          <p>Italy shows one false alarm in 2017 ({{it_pct}}, z = {{it_z}}). We trust tests, not bumps.</p>
+          <div class="top"><img src="../../web/assets/img/flag_uk.webp" alt=""><img src="../../web/assets/img/flag_it.webp" alt=""><span class="who">UK and Italy, open data to 2026</span></div>
+          <div class="big">{{uk_open_pct}} <small>UK Commons {{open_year}}, z = {{uk_open_z}}</small></div>
+          <p>Italy {{open_year}}: {{it_open_pct}} (z = {{it_open_z}}). Same English words as the US, yet flat in the UK.
+            Fake ChatGPT in 2017: UK {{uk_pct}}, Italy {{it_pct}} (a false alarm).</p>
         </div>
       </div>
     </section>
@@ -252,7 +253,7 @@
           <li><b>ChatGPT's signature reached a national parliament within a year</b>, and simple counts on public
             records are enough to see it.</li>
           <li><span class="tag">Our reading</span> It shows up in speech <b>written in advance</b>: the US record prints
-            prepared tributes, and the words that jumped are praise. French records transcribe live debate.</li>
+            prepared tributes, and the words that jumped are praise. French and British records transcribe live debate.</li>
           <li><span class="tag">Our reading</span> <b>The trace may fade faster than the use.</b> The US index fell from
             {{us_peak}} to {{us_last}} in late 2024, as AI tells became known and models sound more human.</li>
         </ul>
@@ -277,7 +278,7 @@
       <div>
         <div class="k">Key takeaway</div>
         <p><b>The ChatGPT effect on political speech is real, but not universal.</b> AI-typical words more than doubled in
-          the US Congress in 2024 and stayed within normal noise in France. Parliaments should <b>ask members to disclose
+          the US Congress in 2024 and stayed within normal noise in France, the UK and Italy. Parliaments should <b>ask members to disclose
           AI-drafted written statements</b> and <b>follow an open indicator like ours</b>, renewed for each new generation
           of models.</p>
       </div>
@@ -289,9 +290,9 @@
         <ul>
           <li>A word count shows a trend, never that a given speech was written by AI. We report chambers and years, never people.</li>
           <li>The French and Italian lists are our translations, validated by no study. Topics also move the counts.</li>
-          <li>UK data stop in 2019 and Italy in Sept. 2022: references, not verdicts.</li>
+          <li>UK after 2019 and Italy after 2022 come from our open data sample (1 to 2 sittings a month): lighter, noisier.</li>
           <li>Newer models leave fewer marker words, so recent years may be under-counted.</li>
-          <li class="src">Kobak et al. 2025 (Science Advances), Liang et al. 2024 (ICML). Data: Hi! PARIS. Study <span style="white-space:nowrap">{{run}}</span>.</li>
+          <li class="src">Kobak et al. 2025 (Science Advances), Liang et al. 2024 (ICML). Data: Hi! PARIS, TheyWorkForYou, dati.camera.it. Study <span style="white-space:nowrap">{{run}}</span>.</li>
         </ul>
       </div>
       <div class="team">

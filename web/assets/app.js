@@ -22,6 +22,9 @@
     senat: { color: 'var(--s-senat)', en: 'French Senate', fr: 'Sénat' },
     uk_commons: { color: 'var(--s-uk)', en: 'UK House of Commons', fr: 'Communes (R.-U.)' },
     italia: { color: 'var(--s-it)', en: 'Italian Parliament', fr: 'Parlement italien' },
+    // Same two chambers rebuilt from open data, 2016 to today (src/data/open_data.py).
+    uk_open: { color: 'var(--s-uk-open)', en: 'UK Commons, open data', fr: 'Communes, open data' },
+    italia_open: { color: 'var(--s-it-open)', en: 'Italian Chamber, open data', fr: 'Chambre italienne, open data' },
   };
 
   /* --- Language and formatting ------------------------------------------------ */
@@ -101,6 +104,8 @@
    *   speeches|source                      speeches of one parliament in the study
    *   years|source                         first and last year of one parliament
    *   indexrange|source                    lowest and highest half-year index
+   *   overlap|source                       open data marker rate / organizers' one, common years
+   *   overlapyears|source                  common years of that check
    */
   const FORMATS = {
     ratio: (v) => ratio(v),
@@ -143,6 +148,14 @@
     if (kind === 'years') {
       const years = indexRows(args[0]).map((r) => r.year);
       return years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '?';
+    }
+    if (kind === 'overlap' || kind === 'overlapyears') {
+      const rows = (DATA.open_data_overlap || []).filter((r) => r.source === args[0]);
+      if (!rows.length) return '?';
+      if (kind === 'overlapyears') return `${rows[0].year}–${rows[rows.length - 1].year}`;
+      const open = rows.reduce((s, r) => s + r.open_per_million, 0);
+      const organizers = rows.reduce((s, r) => s + r.organizers_per_million, 0);
+      return '×' + num(open / organizers, 2);
     }
     if (kind === 'indexrange') {
       const values = indexRows(args[0]).map((r) => r.index);
@@ -553,20 +566,21 @@
       return;
     }
     commandBlocks();
-    indexChart(document.getElementById('chart-overview'), ['us_congress', 'assemblee', 'senat', 'uk_commons', 'italia'], false);
+    indexChart(document.getElementById('chart-overview'), ['us_congress', 'assemblee', 'senat', 'uk_commons', 'italia', 'uk_open', 'italia_open'], false);
     indexChart(document.getElementById('chart-us-index'), ['us_congress'], true);
     wordExplorer(document.getElementById('chart-us-words'), {
-      chartSources: ['us_congress', 'uk_commons'], tableSources: ['us_congress'], defaultWord: 'unwavering', controls: ['critical'],
+      chartSources: ['us_congress', 'uk_commons', 'uk_open'], tableSources: ['us_congress', 'uk_open'], defaultWord: 'unwavering', controls: ['critical'],
     });
     excessChart(document.getElementById('chart-us-excess'), 'us_congress');
     indexChart(document.getElementById('chart-eu-index'), ['assemblee', 'senat', 'uk_commons', 'italia'], true);
+    indexChart(document.getElementById('chart-open-index'), ['uk_commons', 'uk_open', 'italia', 'italia_open'], true);
     wordExplorer(document.getElementById('chart-fr-words'), {
       chartSources: ['assemblee', 'senat'], tableSources: ['assemblee', 'senat'], defaultWord: 'crucial',
     });
     excessChart(document.getElementById('chart-fr-excess'), 'assemblee');
     excessChart(document.getElementById('chart-fr-excess'), 'senat');
     wordExplorer(document.getElementById('chart-it-words'), {
-      chartSources: ['italia'], tableSources: ['italia'], defaultWord: 'cruciale', table: false,
+      chartSources: ['italia', 'italia_open'], tableSources: ['italia', 'italia_open'], defaultWord: 'cruciale', table: false,
     });
     testsTable(document.getElementById('tests'));
     document.querySelectorAll('[data-table="index"]').forEach(indexTable);

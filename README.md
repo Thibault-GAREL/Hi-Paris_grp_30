@@ -16,8 +16,8 @@
 ---
 
 ## 📝 Project Description
-Since ChatGPT came out in November 2022, a few words have become the signature of AI-written text: "delve", "testament", "crucial", "unwavering". We built this project during the **Hi!ckathon #7** (AI and democracy) to check whether parliaments now talk like ChatGPT, by counting these words in **573,644 speeches** from the US Congress, the French National Assembly, the French Senate and the UK House of Commons.
-The US Congress uses **2.4 times** more LLM-style words in 2024 than its pre-ChatGPT trend predicts (z = 10.2), which means at least 5% of its 2024 speeches drifted towards that style. The French Parliament shows nothing significant, and every placebo test stays flat.
+Since ChatGPT came out in November 2022, a few words have become the signature of AI-written text: "delve", "testament", "crucial", "unwavering". We built this project during the **Hi!ckathon #7** (AI and democracy) to check whether parliaments now talk like ChatGPT, by counting these words in **958,197 speeches** from the US Congress, the French National Assembly, the French Senate, the UK House of Commons and the Italian Chamber of Deputies. The organizers' UK and Italian data stop before ChatGPT, so we extended both to November 2026 with a light sample of open data.
+The US Congress uses **2.4 times** more LLM-style words in 2024 than its pre-ChatGPT trend predicts (z = 10.2), which means at least 5% of its 2024 speeches drifted towards that style. The French, British and Italian chambers show nothing significant, even the UK Commons with the same English words. Every placebo test stays flat except one Italian year (2017).
 Everything is explorable on the **[interactive website](https://hickathon7-group30.github.io/)**, where each chart comes with the command that rebuilds it.
 
 ---
@@ -48,16 +48,18 @@ Tick every marker word and the global trend appears: flat until 2022 in the US C
 
 ![LLM vocabulary index](assets/fig1_marker_index.png)
 
-The marker index per half-year, 100 being each parliament's 2016 to 2022 average.
+The marker index per half-year, 100 being each series' 2016 to 2022 average. Dark brown and dark purple: the UK and Italy rebuilt from open data up to 2026.
 
 ![Excess words in 2024](assets/fig4_excess_words.png)
 
-The words that rise the most in 2024 with no list set in advance: praise words in the US Congress, policy topics in the French National Assembly.
+The words that rise the most in 2024 with no list set in advance: praise words in the US Congress, policy topics in the French National Assembly. In the UK and Italian open data, the 2024 words are topics too (hereditary peers, tenancy, regional autonomy).
 
 <details>
 <summary>📝 <b>Notes and observations</b></summary>
 
 - The US words that jump the most are words of praise ("promising", "unwavering", "testament", "remarkable"). They mostly show up in tributes and congratulations, a genre often written in advance, where an LLM is easiest to use. This is a hypothesis, still to check on a sample of speeches without naming anyone.
+- The UK Commons use the same English list as the US Congress, yet stay flat from 2023 to 2026 (+4% in 2025, z = 0.3). The rise follows the written genre of the Congressional Record more than the English language. In Italy, 2025 sits at −34% (z = −1.4), within the noise of a series that already spiked in 2021.
+- The words that rise in 2024 in the UK and in Italy are topics, as in France: hereditary peers and tenancy reform in London, regional autonomy ("differenziata") in Rome.
 - "critical" was our first intuition, but it has been rising since 2012, even once "critical race theory", "critical minerals" and "critical infrastructure" are removed. It is kept as a control, outside the index.
 - In the French National Assembly, the words that rise in 2024 are the end of life bill ("létale", "palliatifs", "euthanasie") and the farming crisis ("élevage", "exploitations"). No style word passes the test, and in the Senate no word passes at all.
 - French records mostly transcribe spoken words, while the Congressional Record also prints written texts. This may explain the gap between the two countries better than a difference in LLM use.
@@ -71,6 +73,16 @@ The words that rise the most in 2024 with no list set in advance: praise words i
 ![How the study works](assets/how_it_works.svg)
 
 We fit the 2016 to 2022 trend of each word, extend it past ChatGPT, and measure how far the real curve goes above it, in the way of Kobak et al. (2025). A fixed list of words from published studies gives the main test, and a second pass over the whole vocabulary, found on the train split and checked on the test split, makes sure we did not cherry-pick.
+
+<details>
+<summary>🇬🇧🇮🇹 <b>UK and Italy extended to 2026 with open data</b></summary>
+
+- The organizers' corpus stops in 2019 for the UK Commons and in September 2022 for the Italian Chamber, so neither could be tested after ChatGPT.
+- `python -m src.data.open_data` rebuilds both from 2016 to November 2026: 1 sitting day per month before 2023 and 2 after, chosen by position in the month, never by content. About 250 MB are downloaded once (no web page is read), and speaker names are dropped.
+- Each country becomes one more series (`uk_open`, `italia_open`) with its own 2016 to 2022 trend, so the trend and the tested years go through the same cleaning.
+- The Chamber's export holds no sitting yet from mid-June to early November 2026, so Italy has no yearly test for 2026 (its first half still enters the index).
+
+</details>
 
 <details>
 <summary>📐 <b>The marker lists</b></summary>
@@ -95,10 +107,11 @@ We fit the 2016 to 2022 trend of each word, extend it past ChatGPT, and measure 
 <details>
 <summary>🧪 <b>The robustness checks</b></summary>
 
-- **Placebo**: the same test with a fake break, trend 2012 to 2016 and test in 2017 and 2018, when no LLM existed. 0 of 8 tests come out significant.
+- **Placebo**: the same test with a fake break, trend 2012 to 2016 and test in 2017 and 2018, when no LLM existed. 1 of 10 tests comes out significant: Italy in 2017 (×1.6, z = 3.7), a reminder that a bump alone proves nothing.
 - **Copy-paste templates**: capitalised words and digits are masked, and identical texts count once per year. The US 2024 excess stays at ×2.2 (z = 9.2).
 - **Topic phrases** such as "critical race theory" are removed before counting.
-- **8 unit tests** check the counting, the trend and the template detection on hand-made data.
+- **Open data check**: on the years both cover, our open data give a marker rate ×1.09 the organizers' one for the UK (2016 to 2019) and ×1.64 for Italy (2016 to 2022). Each open data series keeps its own trend, so it is never spliced onto the organizers' one.
+- **13 unit tests** check the counting, the trend, the template detection, the sampling of sitting days and the Italian speaker turns on hand-made data.
 
 </details>
 
@@ -180,6 +193,7 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 
 ```bash
 ├── assets/                        # Images for this README
+├── data/1-raw/open_data/          # UK and Italian open data files, downloaded once (not versioned)
 ├── data/2-processed/              # Parquet corpus, built from the raw CSVs (not versioned)
 ├── Info/                          # Competition data, never versioned (not redistributed)
 │
@@ -187,6 +201,7 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 │   ├── config.py                  # Every setting of the study (periods, thresholds, model releases)
 │   ├── run_logger.py              # Run journal + MLflow tracking
 │   ├── data/make_dataset.py       # CSV to parquet corpus
+│   ├── data/open_data.py          # UK Commons and Italian Chamber, 2016 to 2026, from open data
 │   ├── models/                    # Task 1
 │   │   ├── emotion_index.py       # The label-free emotion index
 │   │   ├── specs.py               # Every tested candidate, one change each
@@ -204,7 +219,7 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 │       └── show.py                # Prints the numbers behind one chart
 │
 ├── web/                           # The website (static, published on GitHub Pages)
-├── tests/test_llm_vocabulary.py   # 8 unit tests
+├── tests/                         # 13 unit tests (counting, trend, templates, open data)
 ├── outputs/                       # Results, logs and figures of every run
 ├── mlruns/                        # MLflow store
 │
@@ -230,6 +245,7 @@ source .venv/bin/activate   # Linux / macOS
 pip install -r requirements.txt
 
 # the competition CSVs go in Info/ (they are not redistributed)
+python -m src.data.open_data                # UK and Italy up to today, about 200 MB, needs PyMuPDF
 python -m src.analysis.run_llm_vocabulary   # about 3 minutes on a laptop CPU
 python -m src.web.build_site                # then open web/index.html
 ```
@@ -262,6 +278,7 @@ python -m src.web.show tests                   # every statistical test
 
 ```bash
 python -m tests.test_llm_vocabulary   # no pytest needed
+python -m tests.test_open_data
 mlflow ui                             # every run, its parameters and metrics
 ```
 
@@ -290,6 +307,10 @@ The method builds on:
 - [Empirical evidence of large language model's influence on human spoken communication](https://arxiv.org/abs/2409.01754), Yakura et al. (paper)
 - [Why does ChatGPT "delve" so much?](https://aclanthology.org/2025.coling-main.426), Juzek and Ward (paper)
 - [La fièvre parlementaire](https://cepremap.fr/depot/2025/01/2025-01-Fievre-Parlementaire.pdf), Algan, Subtil and Renault (report)
+
+The UK and Italian extension uses open data only:
+- [TheyWorkForYou debate XML](https://www.theyworkforyou.com/pwdata/scrapedxml/debates/), mySociety, Open Parliament Licence (UK Commons, one file per sitting day)
+- [dati.camera.it](https://dati.camera.it/dataset/5315), Camera dei deputati, CC BY-SA (list of sittings, then the stenographic PDF of each sampled sitting)
 
 ---
 

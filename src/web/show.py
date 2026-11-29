@@ -25,7 +25,9 @@ from src.web.build_site import WEB_DATA_DIR
 
 US = ["us_congress", "uk_commons"]
 EUROPE = ["assemblee", "senat", "uk_commons", "italia"]
-ITALY = ["italia"]
+ITALY = ["italia", "italia_open"]
+# UK and Italy rebuilt from open data up to 2026, next to the organizers' series
+OPEN_DATA = ["uk_commons", "uk_open", "italia", "italia_open"]
 FRANCE = ["assemblee", "senat"]
 BASELINE = (2016, 2022)
 SUMMARY_YEAR = 2024
@@ -70,12 +72,12 @@ def word_table(data: dict, sources: list[str], word: str | None) -> pd.DataFrame
 
 
 def italy_words(data: dict, word: str | None) -> pd.DataFrame:
-    """Italian marker words per year (per million words). The data stop in 2022, so no 2024 summary."""
+    """Italian marker words per year (per million words), organizers' data then open data."""
     if word:
         return word_table(data, ITALY, word)
     rates = pd.DataFrame(data["word_rates"])
     rates = rates[rates["source"].isin(ITALY)]
-    return rates.pivot(index="year", columns="word", values="per_million").round(1)
+    return rates.pivot_table(index="year", columns=["source", "word"], values="per_million").round(1)
 
 
 def excess_table(data: dict, sources: list[str]) -> pd.DataFrame:
@@ -95,6 +97,15 @@ def excess_table(data: dict, sources: list[str]) -> pd.DataFrame:
     table = pd.concat(frames)
     columns = ["source", "word", "observed %", "expected %", "ratio", "z", "ratio_test", "replicated", "literature"]
     return table[columns].sort_values(["source", "ratio"], ascending=[True, False]).round(2)
+
+
+def overlap_table(data: dict) -> pd.DataFrame:
+    """Marker rate per million words, open data and organizers' data, on the years both cover."""
+    table = pd.DataFrame(data.get("open_data_overlap", []))
+    if table.empty:
+        return table
+    table["ratio"] = table["open_per_million"] / table["organizers_per_million"]
+    return table.round(2)
 
 
 def tests_table(data: dict) -> pd.DataFrame:
@@ -118,6 +129,8 @@ CHARTS: dict[str, tuple[str, Callable[[dict, argparse.Namespace], pd.DataFrame]]
     "excess-us": ("discovered excess words, US Congress", lambda d, a: excess_table(d, ["us_congress"])),
     "excess-france": ("discovered excess words, French Parliament", lambda d, a: excess_table(d, FRANCE)),
     "tests": ("statistical tests and controls", lambda d, a: tests_table(d)),
+    "index-open": ("marker index, UK and Italy, organizers' data and open data", lambda d, a: index_table(d, OPEN_DATA)),
+    "open-overlap": ("open data against the organizers' data, common years", lambda d, a: overlap_table(d)),
 }
 
 

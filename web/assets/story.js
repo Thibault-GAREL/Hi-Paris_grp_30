@@ -103,7 +103,9 @@
       ['assemblee', 'flag_fr'],
       ['senat', 'flag_fr'],
       ['uk_commons', 'flag_uk'],
+      ['uk_open', 'flag_uk'],
       ['italia', 'flag_it'],
+      ['italia_open', 'flag_it'],
     ];
     const pos = (x) => `${((x - START) / (END - START)) * 100}%`;
     App.register(() => {

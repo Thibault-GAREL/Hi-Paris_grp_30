@@ -135,6 +135,41 @@ def test_marker_set(by_year: pd.DataFrame, cfg: Config, run: RunLogger, tag: str
     return pd.DataFrame(rows)
 
 
+# Open data series and the organizers' series of the same chamber.
+OPEN_DATA_PAIRS = {"uk_open": "uk_commons", "italia_open": "italia"}
+
+
+def check_open_data(by_year: pd.DataFrame, cfg: Config, run: RunLogger) -> pd.DataFrame:
+    """Marker rate of each open data series against the organizers' corpus, on common years.
+
+    The open data go through our own cleaning, not the organizers' one. If the two
+    rates agree on the years both cover, the open data series can be read like the
+    others. Each series keeps its own trend anyway, so a level gap would not bias
+    its post-ChatGPT test, only its comparison with the organizers' curve.
+    """
+    rows = []
+    for open_source, organizers in OPEN_DATA_PAIRS.items():
+        if open_source not in by_year.index.get_level_values(0) or organizers not in by_year.index.get_level_values(0):
+            continue
+        a, b = by_year.loc[open_source], by_year.loc[organizers]
+        years = sorted(set(valid_years(a["n_speeches"], cfg.LLM_MIN_SPEECHES_PER_YEAR))
+                       & set(valid_years(b["n_speeches"], cfg.LLM_MIN_SPEECHES_PER_YEAR)))
+        for year in years:
+            rate_a = a.loc[year, "n_markers"] / a.loc[year, "n_words"] * 1e6
+            rate_b = b.loc[year, "n_markers"] / b.loc[year, "n_words"] * 1e6
+            rows.append({"source": open_source, "organizers": organizers, "year": year,
+                         "open_per_million": rate_a, "organizers_per_million": rate_b,
+                         "open_words": int(a.loc[year, "n_words"]), "organizers_words": int(b.loc[year, "n_words"])})
+        if years:
+            part = pd.DataFrame([r for r in rows if r["source"] == open_source])
+            ratio = part["open_per_million"].sum() / part["organizers_per_million"].sum()
+            corr = part["open_per_million"].corr(part["organizers_per_million"]) if len(part) > 2 else float("nan")
+            run.metric(**{f"open_data/{open_source}/level_ratio": ratio})
+            run.log(f"  {open_source:12s} vs {organizers:10s}: {len(years)} common years ({years[0]} to {years[-1]}), "
+                    f"marker rate x{ratio:.2f} of the organizers' one, year to year correlation {corr:+.2f}")
+    return pd.DataFrame(rows)
+
+
 def discover_all_sources(corpus: pd.DataFrame, cfg: Config, run: RunLogger) -> dict[str, pd.DataFrame]:
     """Data-driven discovery of excess words for every parliament with data in the target year."""
     baseline = (cfg.LLM_BASELINE_START, cfg.LLM_BASELINE_END)
@@ -193,6 +228,7 @@ def write_web_data(
     rates: pd.DataFrame,
     summary: pd.DataFrame,
     discovered: dict[str, pd.DataFrame],
+    overlap: pd.DataFrame | None = None,
 ) -> None:
     """One JSON file with every aggregate the web page needs (no speech text, no name)."""
     data = {
@@ -207,6 +243,7 @@ def write_web_data(
         "excess_words": {
             source: table.reset_index().head(50).to_dict("records") for source, table in discovered.items()
         },
+        "open_data_overlap": [] if overlap is None else overlap.to_dict("records"),
     }
     with path.open("w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
@@ -242,6 +279,9 @@ def main(argv: list[str] | None = None) -> None:
         run.log("  robustness: every copy-paste template counted once")
         summary = pd.concat([summary, test_marker_set(by_year_unique, cfg, run, tag="_dedup")], ignore_index=True)
         summary.to_csv(out / "marker_excess.csv", index=False)
+        run.log("  open data against the organizers' corpus, on common years")
+        overlap = check_open_data(by_year, cfg, run)
+        overlap.to_csv(out / "open_data_overlap.csv", index=False)
 
         run.section("4. data-driven discovery (train) and replication (test)")
         discovered = discover_all_sources(corpus, cfg, run)
@@ -252,7 +292,7 @@ def main(argv: list[str] | None = None) -> None:
         chatgpt = cfg.LLM_MODEL_RELEASES["ChatGPT"]
         k = cfg.LLM_WORDS_PER_FIGURE
         figures = plot_marker_index(index, cfg.LLM_MODEL_RELEASES, out / "fig1_marker_index")
-        en_sources = ["us_congress", "uk_commons"]
+        en_sources = ["us_congress", "uk_commons", "uk_open"]
         en_words = most_frequent_words(rates, en_sources, EN_MARKERS, EN_CONTROLS, k)
         figures += plot_word_rates(rates, en_words, en_sources, chatgpt, out / "fig2_words_en",
                                    "LLM marker words in English-speaking parliaments")
@@ -260,14 +300,17 @@ def main(argv: list[str] | None = None) -> None:
         fr_words = most_frequent_words(rates, fr_sources, FR_MARKERS, FR_CONTROLS, k)
         figures += plot_word_rates(rates, fr_words, fr_sources, chatgpt, out / "fig3_words_fr",
                                    "LLM marker words in the French Parliament")
-        it_words = most_frequent_words(rates, ["italia"], IT_MARKERS, IT_CONTROLS, k)
+        it_sources = ["italia", "italia_open"]
+        it_words = most_frequent_words(rates, it_sources, IT_MARKERS, IT_CONTROLS, k)
         if it_words:
-            figures += plot_word_rates(rates, it_words, ["italia"], chatgpt, out / "fig5_words_it",
-                                       "LLM marker words in the Italian Parliament (control, data stop in Sept 2022)")
+            figures += plot_word_rates(rates, it_words, it_sources, chatgpt, out / "fig5_words_it",
+                                       "LLM marker words in the Italian Chamber (organizers' data, then open data)")
         if discovered:
-            figures += plot_excess_words(discovered, cfg.LLM_DISCOVERY_TOP_K, cfg.LLM_DISCOVERY_YEAR,
+            # Three panels at most: the UK and Italian open data words are shown on the website.
+            shown = {s: discovered[s] for s in ("us_congress", "assemblee", "senat") if s in discovered}
+            figures += plot_excess_words(shown, cfg.LLM_DISCOVERY_TOP_K, cfg.LLM_DISCOVERY_YEAR,
                                          out / "fig4_excess_words")
-        write_web_data(out / "web_data.json", cfg, index, rates, summary, discovered)
+        write_web_data(out / "web_data.json", cfg, index, rates, summary, discovered, overlap)
         run.log(f"figures  : {len(figures)} files in {out}")
 
         if run.run_id:

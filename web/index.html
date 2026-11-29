@@ -176,7 +176,7 @@
         <p><span lang="en">speeches from official parliamentary transcripts, provided by Hi! PARIS</span><span lang="fr">discours tirés des comptes rendus officiels des parlements, fournis par Hi! PARIS</span></p>
       </div>
       <div id="coverage" class="coverage reveal" style="--d:3"></div>
-      <p class="note reveal" style="--d:4"><span lang="en">Only three chambers speak after ChatGPT. The UK and Italy stop before it: they show what “no ChatGPT” looks like.</span><span lang="fr">Seules trois chambres ont des discours après ChatGPT. Le Royaume-Uni et l'Italie s'arrêtent avant : ils montrent à quoi ressemble « sans ChatGPT ».</span></p>
+      <p class="note reveal" style="--d:4"><span lang="en">The organizers' UK and Italian data stop before ChatGPT. We extended both to November 2026 with open data (light bars), so all five chambers now speak after ChatGPT.</span><span lang="fr">Les données UK et italiennes des organisateurs s'arrêtent avant ChatGPT. Nous les avons prolongées jusqu'en novembre 2026 avec l'open data (barres claires) : les cinq chambres parlent donc après ChatGPT.</span></p>
     </div>
   </section>
 
@@ -230,15 +230,16 @@
     <div class="slide-inner country-grid">
       <div class="country-side">
         <img class="flag-sticker reveal" src="assets/img/flag_uk.webp" alt="Flag of the United Kingdom" width="150">
-        <p class="kicker reveal" style="--d:1"><span lang="en">Control · United Kingdom</span><span lang="fr">Témoin · Royaume-Uni</span></p>
+        <p class="kicker reveal" style="--d:1"><span lang="en">Results · United Kingdom</span><span lang="fr">Résultats · Royaume-Uni</span></p>
         <h2 class="reveal" style="--d:1"><span lang="en">House of Commons</span><span lang="fr">Chambre des communes</span></h2>
-        <div class="big-number reveal" style="--d:2" data-stat="test|rate_ratio|placebo|uk_commons|2017|ratio"></div>
-        <p class="big-label reveal" style="--d:2"><span lang="en">with a fake ChatGPT in 2017: nothing found, as it should be</span><span lang="fr">avec un faux ChatGPT en 2017 : rien, comme attendu</span> (z = <span data-stat="test|rate_z|placebo|uk_commons|2017|z"></span>)</p>
-        <p class="fact reveal" style="--d:3"><span lang="en">Data stop in 2019, before ChatGPT. A line that stays around 100 is what “no LLM” looks like.</span><span lang="fr">Les données s'arrêtent en 2019, avant ChatGPT. Une courbe qui reste autour de 100, voilà à quoi ressemble « sans LLM ».</span></p>
+        <div class="big-number reveal" style="--d:2" data-stat="test|rate_ratio|real|uk_open|2025|ratio"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">AI-typical words in 2025, compared with the pre-ChatGPT trend</span><span lang="fr">de mots typiques de l'IA en 2025, par rapport à la tendance d'avant ChatGPT</span> (z = <span data-stat="test|rate_z|real|uk_open|2025|z"></span>)</p>
+        <p class="fact reveal" style="--d:3"><span lang="en">The same English words as in the US Congress, yet no rise from 2023 to 2026. Dark line: the organizers' data, until 2019. Light line: our open data, which matches them before ChatGPT</span><span lang="fr">Les mêmes mots anglais qu'au Congrès américain, et pourtant aucune hausse de 2023 à 2026. Ligne foncée : les données des organisateurs, jusqu'en 2019. Ligne claire : notre open data, qui les rejoint avant ChatGPT</span> (<span data-stat="overlap|uk_open"></span>).</p>
         <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
       </div>
-      <figure class="chart-panel reveal" style="--d:2" data-story-chart="uk_commons">
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="uk_commons,uk_open">
         <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="legend"></div>
         <div class="chart-box"></div>
         <p class="chart-note"><span lang="en">Line: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Ligne : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
       </figure>
@@ -250,15 +251,16 @@
     <div class="slide-inner country-grid">
       <div class="country-side">
         <img class="flag-sticker reveal" src="assets/img/flag_it.webp" alt="Flag of Italy" width="120">
-        <p class="kicker reveal" style="--d:1"><span lang="en">Control · Italy</span><span lang="fr">Témoin · Italie</span></p>
-        <h2 class="reveal" style="--d:1"><span lang="en">Italian Parliament</span><span lang="fr">Parlement italien</span></h2>
-        <div class="big-number reveal" style="--d:2" data-stat="indexrange|italia"></div>
-        <p class="big-label reveal" style="--d:2"><span lang="en">the index swings this much with no LLM at all</span><span lang="fr">l'indice varie autant sans aucun LLM</span></p>
-        <p class="fact reveal" style="--d:3"><span lang="en">Data stop in Sept. 2022, two months before ChatGPT. Short speeches, few marker words: one false alarm in 2017</span><span lang="fr">Les données s'arrêtent en sept. 2022, deux mois avant ChatGPT. Discours courts, peu de mots marqueurs : une fausse alerte en 2017</span> (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). <span lang="en">That is why we trust tests, not bumps.</span><span lang="fr">D'où l'intérêt des tests plutôt que des bosses.</span></p>
+        <p class="kicker reveal" style="--d:1"><span lang="en">Results · Italy</span><span lang="fr">Résultats · Italie</span></p>
+        <h2 class="reveal" style="--d:1"><span lang="en">Italian Chamber</span><span lang="fr">Chambre des députés</span></h2>
+        <div class="big-number reveal" style="--d:2" data-stat="test|rate_ratio|real|italia_open|2025|ratio"></div>
+        <p class="big-label reveal" style="--d:2"><span lang="en">AI-typical words in 2025, open data: no rise</span><span lang="fr">de mots typiques de l'IA en 2025, open data : aucune hausse</span> (z = <span data-stat="test|rate_z|real|italia_open|2025|z"></span>)</p>
+        <p class="fact reveal" style="--d:3"><span lang="en">The organizers' data stop in Sept. 2022, our open data go on to 2026. A noisy series with few marker words: one false alarm in 2017</span><span lang="fr">Les données des organisateurs s'arrêtent en sept. 2022, notre open data continue jusqu'en 2026. Une série bruitée, avec peu de mots marqueurs : une fausse alerte en 2017</span> (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>). <span lang="en">That is why we trust tests, not bumps.</span><span lang="fr">D'où l'intérêt des tests plutôt que des bosses.</span></p>
         <button class="method-btn reveal" style="--d:4" type="button" data-open-method>ⓘ <span lang="en">Methodology &amp; index calculation</span><span lang="fr">Méthodologie et calcul de l'indice</span></button>
       </div>
-      <figure class="chart-panel reveal" style="--d:2" data-story-chart="italia">
+      <figure class="chart-panel reveal" style="--d:2" data-story-chart="italia,italia_open">
         <figcaption><span lang="en">AI vocabulary index, by half-year</span><span lang="fr">Indice du vocabulaire IA, par semestre</span></figcaption>
+        <div class="legend"></div>
         <div class="chart-box"></div>
         <p class="chart-note"><span lang="en">Line: smoothed trend · dots: each half-year · grey lines: model releases</span><span lang="fr">Ligne : tendance lissée · points : chaque semestre · traits gris : sorties de modèles</span></p>
       </figure>
@@ -304,14 +306,14 @@
             </span>
             <img class="race-person" src="assets/img/xi.webp" alt="">
           </div>
-          <p><span lang="en">United States against China: ChatGPT and Claude face DeepSeek and Qwen. Each new generation writes differently, so a 2023 word list ages fast. Only the Senate has data after Jan. 2025.</span><span lang="fr">États-Unis contre Chine : ChatGPT et Claude face à DeepSeek et Qwen. Chaque génération écrit autrement, une liste de mots de 2023 vieillit vite. Seul le Sénat a des données après janv. 2025.</span></p>
+          <p><span lang="en">United States against China: ChatGPT and Claude face DeepSeek and Qwen. Each new generation writes differently, so a 2023 word list ages fast. Only the Senate, the Commons and the Italian Chamber have data after Jan. 2025.</span><span lang="fr">États-Unis contre Chine : ChatGPT et Claude face à DeepSeek et Qwen. Chaque génération écrit autrement, une liste de mots de 2023 vieillit vite. Seuls le Sénat, les Communes et la Chambre italienne ont des données après janv. 2025.</span></p>
         </article>
         <article class="why-card reveal" style="--d:4">
           <h3><span lang="en">Each country its own story</span><span lang="fr">À chaque pays son histoire</span></h3>
           <ul class="country-list">
             <li><img src="assets/img/flag_us.webp" alt="" aria-hidden="true"><span><span lang="en">The Congressional Record prints written tributes and congratulations: easy to draft with AI.</span><span lang="fr">Le compte rendu du Congrès publie des hommages et félicitations écrits : faciles à rédiger avec une IA.</span></span></li>
             <li><img src="assets/img/flag_fr.webp" alt="" aria-hidden="true"><span><span lang="en">French records transcribe live debate: little room for a prompt.</span><span lang="fr">Les comptes rendus français transcrivent un débat oral : peu de place pour un prompt.</span></span></li>
-            <li><img src="assets/img/flag_uk.webp" alt="" aria-hidden="true"><img src="assets/img/flag_it.webp" alt="" aria-hidden="true"><span><span lang="en">Data end before ChatGPT: a reference, not a verdict.</span><span lang="fr">Données arrêtées avant ChatGPT : une référence, pas un verdict.</span></span></li>
+            <li><img src="assets/img/flag_uk.webp" alt="" aria-hidden="true"><img src="assets/img/flag_it.webp" alt="" aria-hidden="true"><span><span lang="en">Extended to 2026 with open data: no rise, even with the same English words as the US.</span><span lang="fr">Prolongés jusqu'en 2026 avec l'open data : aucune hausse, même avec les mêmes mots anglais qu'aux États-Unis.</span></span></li>
           </ul>
         </article>
       </div>
@@ -410,14 +412,14 @@
         <li><strong>Congrès américain :</strong> le vocabulaire typique des LLM décolle en 2024, et la hausse résiste à tous nos contrôles.</li>
         <li><strong>Des mots d'éloge :</strong> ceux qui montent le plus sont « unwavering », « testament », « promising », « remarkable ». Ils apparaissent surtout dans des hommages, un genre souvent rédigé à l'écrit.</li>
         <li><strong>Parlement français :</strong> rien de significatif. Les mots qui montent en 2024 sont des sujets (fin de vie, crise agricole), pas un style.</li>
-        <li><strong>Royaume-Uni et Italie :</strong> leurs données s'arrêtent avant ChatGPT et servent de témoins. Les Communes restent plates. L'Italie, avec peu de mots marqueurs par an, oscille fortement sans aucun LLM.</li>
+        <li><strong>Royaume-Uni et Italie :</strong> les données des organisateurs s'arrêtent avant ChatGPT, nous les avons prolongées jusqu'en 2026 avec l'open data. Aucune hausse après ChatGPT : Communes <span data-stat="test|rate_ratio|real|uk_open|2025|ratio"></span> en 2025 (z = <span data-stat="test|rate_z|real|uk_open|2025|z"></span>), Chambre italienne <span data-stat="test|rate_ratio|real|italia_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2025|z"></span>).</li>
         <li><strong>« critical », notre intuition de départ,</strong> est un mauvais marqueur : il monte depuis 2012 pour des raisons politiques.</li>
       </ul>
       <ul lang="en">
         <li><strong>US Congress:</strong> typical LLM vocabulary takes off in 2024, and the rise survives every check we ran.</li>
         <li><strong>Words of praise:</strong> the fastest risers are "unwavering", "testament", "promising", "remarkable". They mostly appear in tributes, a genre often drafted in writing.</li>
         <li><strong>French Parliament:</strong> nothing significant. The words that rise in 2024 are topics (end of life, farming crisis), not a style.</li>
-        <li><strong>United Kingdom and Italy:</strong> their data stop before ChatGPT, so they serve as controls. The Commons stay flat. Italy, with few marker words a year, swings widely without any LLM.</li>
+        <li><strong>United Kingdom and Italy:</strong> the organizers' data stop before ChatGPT, so we extended both to 2026 with open data. No rise after ChatGPT: Commons <span data-stat="test|rate_ratio|real|uk_open|2025|ratio"></span> in 2025 (z = <span data-stat="test|rate_z|real|uk_open|2025|z"></span>), Italian Chamber <span data-stat="test|rate_ratio|real|italia_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2025|z"></span>).</li>
         <li><strong>"critical", our first intuition,</strong> is a poor marker: it has been rising since 2012 for political reasons.</li>
       </ul>
     </div>
@@ -555,8 +557,8 @@
     <!-- US words -->
     <div class="card" id="chart-us-words">
       <h3><span lang="fr">Mot par mot</span><span lang="en">Word by word</span></h3>
-      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots : la courbe additionne les mots cochés. « Cocher tous les mots marqueurs » fait émerger la tendance globale. La Chambre des communes (jusqu'en 2019) sert de point de comparaison d'avant ChatGPT. Un clic sur une ligne du tableau affiche ce mot seul.</p>
-      <p class="card-sub" lang="en">Tick one or more words: the chart adds up the ticked words. "Tick every marker word" brings out the global trend. The House of Commons (until 2019) is a pre-ChatGPT point of comparison. A click on a table row shows that word alone.</p>
+      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots : la courbe additionne les mots cochés. « Cocher tous les mots marqueurs » fait émerger la tendance globale. La Chambre des communes sert de point de comparaison : données des organisateurs jusqu'en 2019, puis notre open data jusqu'en 2026. Un clic sur une ligne du tableau affiche ce mot seul.</p>
+      <p class="card-sub" lang="en">Tick one or more words: the chart adds up the ticked words. "Tick every marker word" brings out the global trend. The House of Commons is the point of comparison: organizers' data until 2019, then our open data until 2026. A click on a table row shows that word alone.</p>
       <div class="word-actions"></div>
       <div class="chips"></div>
       <div class="chart-box"></div>
@@ -586,13 +588,13 @@
             <li>« unwavering » (<span data-stat="wordratio|us_congress|unwavering"></span>), « testament » (<span data-stat="wordratio|us_congress|testament"></span>) et « crucial » (<span data-stat="wordratio|us_congress|crucial"></span>) font les plus grands sauts en 2024.</li>
             <li>« comprehensive » (<span data-stat="wordratio|us_congress|comprehensive"></span>) et « robust » (<span data-stat="wordratio|us_congress|robust"></span>) ne bougent pas : tous les mots repérés dans les articles scientifiques ne passent pas dans les discours politiques.</li>
             <li>« critical » est un contrôle, hors de l'indice. Même nettoyé des sujets politiques, il monte régulièrement depuis 2012, avant ChatGPT.</li>
-            <li>La Chambre des communes reste plate jusqu'en 2019 pour la plupart des mots. C'est le comportement attendu sans LLM.</li>
+            <li>La Chambre des communes reste plate pour la plupart des mots, avant comme après ChatGPT (open data jusqu'en 2026). Même liste anglaise qu'aux États-Unis, mais pas de hausse.</li>
           </ul>
           <ul lang="en">
             <li>"unwavering" (<span data-stat="wordratio|us_congress|unwavering"></span>), "testament" (<span data-stat="wordratio|us_congress|testament"></span>) and "crucial" (<span data-stat="wordratio|us_congress|crucial"></span>) make the largest jumps in 2024.</li>
             <li>"comprehensive" (<span data-stat="wordratio|us_congress|comprehensive"></span>) and "robust" (<span data-stat="wordratio|us_congress|robust"></span>) do not move: not every word spotted in scientific papers carries over to political speeches.</li>
             <li>"critical" is a control, left out of the index. Even cleaned of policy topics, it has been rising steadily since 2012, before ChatGPT.</li>
-            <li>The House of Commons stays flat until 2019 for most words. That is the expected behaviour without LLMs.</li>
+            <li>The House of Commons stays flat for most words, before and after ChatGPT (open data until 2026). Same English list as in the US, but no rise.</li>
           </ul>
 
           <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
@@ -661,15 +663,15 @@
     <h2>🏛️ <span lang="fr">Parlements européens</span><span lang="en">European parliaments</span></h2>
     <p class="section-intro" lang="fr">
       <strong>France :</strong> l'Assemblée nationale (données jusqu'en 2024) et le Sénat (jusqu'en juin 2026).
-      <strong>Royaume-Uni :</strong> la Chambre des communes, mais nos données s'arrêtent en 2019, avant ChatGPT.
-      <strong>Italie :</strong> le fichier <code>x_Italia</code>, livré à part (438 394 discours de 2006 à septembre 2022, sans identifiant ni cible), s'arrête deux mois avant ChatGPT.
-      Ces deux parlements servent donc de témoins : sans LLM, l'indice doit rester autour de 100. Les données allemandes annoncées n'ont pas été fournies.
+      <strong>Royaume-Uni :</strong> la Chambre des communes. Les données des organisateurs s'arrêtent en 2019, nous les prolongeons jusqu'en novembre 2026 avec l'open data (carte plus bas).
+      <strong>Italie :</strong> la Chambre des députés. Le fichier <code>x_Italia</code>, livré à part (438 394 discours de 2006 à septembre 2022, sans identifiant ni cible), s'arrête deux mois avant ChatGPT. Nous la prolongeons aussi jusqu'en 2026 avec l'open data.
+      Avant ChatGPT, ces séries servent de témoins : sans LLM, l'indice doit rester autour de 100. Les données allemandes annoncées n'ont pas été fournies.
     </p>
     <p class="section-intro" lang="en">
       <strong>France:</strong> the National Assembly (data until 2024) and the Senate (until June 2026).
-      <strong>United Kingdom:</strong> the House of Commons, but our data stop in 2019, before ChatGPT.
-      <strong>Italy:</strong> the file <code>x_Italia</code>, delivered apart (438,394 speeches from 2006 to September 2022, with no id and no target), stops two months before ChatGPT.
-      These two parliaments are therefore controls: without LLMs, the index should stay around 100. The announced German data were not delivered.
+      <strong>United Kingdom:</strong> the House of Commons. The organizers' data stop in 2019, we extend them to November 2026 with open data (card below).
+      <strong>Italy:</strong> the Chamber of Deputies. The file <code>x_Italia</code>, delivered apart (438,394 speeches from 2006 to September 2022, with no id and no target), stops two months before ChatGPT. We extend it to 2026 with open data too.
+      Before ChatGPT, these series are controls: without LLMs, the index should stay around 100. The announced German data were not delivered.
     </p>
 
     <!-- Europe index -->
@@ -703,14 +705,14 @@
           <ul lang="fr">
             <li>Assemblée nationale, 2024 : <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> par rapport à la tendance (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), dans le bruit habituel.</li>
             <li>Sénat, 2025 : <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), puis 2026 : <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. Le Sénat oscille fortement d'un semestre à l'autre, déjà avant 2022.</li>
-            <li>La Chambre des communes reste autour de 100 de 2012 à 2019 : c'est ce qu'on attend sans LLM.</li>
+            <li>La Chambre des communes reste autour de 100 de 2012 à 2019 : c'est ce qu'on attend sans LLM. Notre open data la prolonge jusqu'en 2026 sans hausse (carte suivante).</li>
             <li>L'Italie oscille de <span data-stat="indexrange|italia"></span> sans aucun LLM. Ses discours sont courts et ne contiennent qu'environ 200 mots marqueurs par an, d'où un fort bruit. Son placebo de 2017 sort même significatif (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>) : un témoin utile pour rappeler qu'une bosse ne suffit pas.</li>
             <li>Une piste pour expliquer l'écart avec les États-Unis : les comptes rendus français transcrivent surtout de l'oral, alors que le Congrès publie aussi des textes écrits.</li>
           </ul>
           <ul lang="en">
             <li>National Assembly, 2024: <span data-stat="test|rate_ratio|real|assemblee|2024|ratio"></span> against the trend (z = <span data-stat="test|rate_z|real|assemblee|2024|z"></span>), within the usual noise.</li>
             <li>Senate, 2025: <span data-stat="test|rate_ratio|real|senat|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|senat|2025|z"></span>), then 2026: <span data-stat="test|rate_ratio|real|senat|2026|ratio"></span>. The Senate swings widely from one half-year to the next, already before 2022.</li>
-            <li>The House of Commons stays around 100 from 2012 to 2019: what we expect without LLMs.</li>
+            <li>The House of Commons stays around 100 from 2012 to 2019: what we expect without LLMs. Our open data extend it to 2026 with no rise (next card).</li>
             <li>Italy swings from <span data-stat="indexrange|italia"></span> without any LLM. Its speeches are short and hold only about 200 marker words a year, hence a strong noise. Its 2017 placebo even comes out significant (<span data-stat="test|rate_ratio|placebo|italia|2017|ratio"></span>, z = <span data-stat="test|rate_z|placebo|italia|2017|z"></span>): a useful control, a reminder that a bump is not enough.</li>
             <li>One lead to explain the gap with the United States: French records mostly transcribe spoken words, while the Congress also publishes written texts.</li>
           </ul>
@@ -725,6 +727,61 @@
           <details class="inner">
             <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
             <div data-table="index" data-sources="assemblee,senat,uk_commons,italia"></div>
+          </details>
+        </div>
+      </details>
+    </div>
+
+    <!-- UK and Italy extended to 2026 with open data -->
+    <div class="card" id="chart-open-index">
+      <h3><span lang="fr">Royaume-Uni et Italie prolongés jusqu'en 2026 (open data)</span><span lang="en">UK and Italy extended to 2026 (open data)</span></h3>
+      <p class="card-sub" lang="fr">Par semestre, 100 = moyenne de 2016 à 2022 de chaque série. Couleurs foncées : les données des organisateurs. Couleurs claires : notre échantillon d'open data, 1 jour de séance par mois avant 2023 et 2 par mois ensuite.</p>
+      <p class="card-sub" lang="en">By half-year, 100 = 2016 to 2022 average of each series. Dark colours: the organizers' data. Light colours: our open data sample, 1 sitting day per month before 2023 and 2 per month after.</p>
+      <div class="chips"></div>
+      <div class="chart-box"></div>
+
+      <details class="explain">
+        <div class="explain-body">
+          <h4><span lang="fr">1. Les commandes</span><span lang="en">1. The commands</span></h4>
+          <pre class="code"><code>python -m src.data.open_data</code><button class="copy-btn" type="button">Copy</button></pre>
+          <div class="cmds" data-show="index-open"></div>
+
+          <h4><span lang="fr">2. D'où viennent ces discours</span><span lang="en">2. Where these speeches come from</span></h4>
+          <ul lang="fr">
+            <li><strong>Communes :</strong> les fichiers XML des débats publiés par mySociety (TheyWorkForYou, Open Parliament Licence), un fichier par jour de séance.</li>
+            <li><strong>Chambre des députés italienne :</strong> l'open data officiel de dati.camera.it (CC BY-SA). Son export RDF liste toutes les séances, puis on lit le compte rendu sténographique en PDF de chaque séance retenue, de « La seduta comincia » à « La seduta termina ».</li>
+            <li>Les jours sont choisis par leur position dans le mois, jamais par leur contenu. Environ 200 Mo téléchargés une seule fois, aucune page web lue. Les noms des orateurs ne sont pas gardés.</li>
+            <li>Chaque série vient d'une seule source de 2016 à 2026 : la tendance d'avant ChatGPT et les années testées passent par le même nettoyage.</li>
+          </ul>
+          <ul lang="en">
+            <li><strong>Commons:</strong> the debate XML files published by mySociety (TheyWorkForYou, Open Parliament Licence), one file per sitting day.</li>
+            <li><strong>Italian Chamber of Deputies:</strong> the official open data of dati.camera.it (CC BY-SA). Its RDF export lists every sitting, then we read the stenographic PDF of each sampled sitting, from "La seduta comincia" to "La seduta termina".</li>
+            <li>Days are chosen by their position in the month, never by their content. About 200 MB downloaded once, no web page read. Speaker names are not kept.</li>
+            <li>Each series comes from one source from 2016 to 2026, so the pre-ChatGPT trend and the tested years go through the same cleaning.</li>
+          </ul>
+
+          <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
+          <ul lang="fr" id="open-read-fr">
+            <li>Communes, open data : 2024 <span data-stat="test|rate_ratio|real|uk_open|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2024|z"></span>), 2025 <span data-stat="test|rate_ratio|real|uk_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2025|z"></span>), 2026 <span data-stat="test|rate_ratio|real|uk_open|2026|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2026|z"></span>).</li>
+            <li>Chambre italienne, open data : 2024 <span data-stat="test|rate_ratio|real|italia_open|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2024|z"></span>), 2025 <span data-stat="test|rate_ratio|real|italia_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2025|z"></span>). L'export de la Camera ne contient encore aucune séance de mi-juin à début novembre 2026, donc 2026 a trop peu de discours pour un test annuel (seul son premier semestre entre dans l'indice).</li>
+            <li>Contrôle sur les années communes : le taux de mots marqueurs de l'open data vaut <span data-stat="overlap|uk_open"></span> celui des organisateurs pour les Communes (<span data-stat="overlapyears|uk_open"></span>) et <span data-stat="overlap|italia_open"></span> pour l'Italie (<span data-stat="overlapyears|italia_open"></span>).</li>
+          </ul>
+          <ul lang="en" id="open-read-en">
+            <li>Commons, open data: 2024 <span data-stat="test|rate_ratio|real|uk_open|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2024|z"></span>), 2025 <span data-stat="test|rate_ratio|real|uk_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2025|z"></span>), 2026 <span data-stat="test|rate_ratio|real|uk_open|2026|ratio"></span> (z = <span data-stat="test|rate_z|real|uk_open|2026|z"></span>).</li>
+            <li>Italian Chamber, open data: 2024 <span data-stat="test|rate_ratio|real|italia_open|2024|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2024|z"></span>), 2025 <span data-stat="test|rate_ratio|real|italia_open|2025|ratio"></span> (z = <span data-stat="test|rate_z|real|italia_open|2025|z"></span>). The Chamber's export holds no sitting yet from mid-June to early November 2026, so 2026 has too few speeches for a yearly test (only its first half enters the index).</li>
+            <li>Check on the common years: the marker rate of the open data is <span data-stat="overlap|uk_open"></span> the organizers' one for the Commons (<span data-stat="overlapyears|uk_open"></span>) and <span data-stat="overlap|italia_open"></span> for Italy (<span data-stat="overlapyears|italia_open"></span>).</li>
+          </ul>
+
+          <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>
+          <ul>
+            <li><code>src/data/open_data.py</code> : <code>pick_days</code>, <code>parse_uk_file</code>, <code>parse_camera_file</code></li>
+            <li><code>src/analysis/run_llm_vocabulary.py</code> : <code>check_open_data</code></li>
+            <li><code>tests/test_open_data.py</code></li>
+          </ul>
+
+          <details class="inner">
+            <summary>📋 <span lang="fr">Tableau des données</span><span lang="en">Data table</span></summary>
+            <div data-table="index" data-sources="uk_commons,uk_open,italia,italia_open"></div>
           </details>
         </div>
       </details>
@@ -823,9 +880,9 @@
 
     <!-- Italian words -->
     <div class="card" id="chart-it-words">
-      <h3><span lang="fr">Mot par mot, Parlement italien (témoin)</span><span lang="en">Word by word, Italian Parliament (control)</span></h3>
-      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots, ou tous d'un coup pour voir la tendance globale de la liste italienne. Les données s'arrêtent en 2022, avant ChatGPT : pas de tableau 2024 ici.</p>
-      <p class="card-sub" lang="en">Tick one or more words, or all of them at once to see the global trend of the Italian list. The data stop in 2022, before ChatGPT: no 2024 table here.</p>
+      <h3><span lang="fr">Mot par mot, Chambre italienne</span><span lang="en">Word by word, Italian Chamber</span></h3>
+      <p class="card-sub" lang="fr">Cochez un ou plusieurs mots, ou tous d'un coup pour voir la tendance globale de la liste italienne. Données des organisateurs jusqu'en 2022, puis notre open data (2016 à 2026).</p>
+      <p class="card-sub" lang="en">Tick one or more words, or all of them at once to see the global trend of the Italian list. Organizers' data until 2022, then our open data (2016 to 2026).</p>
       <div class="word-actions"></div>
       <div class="chips"></div>
       <div class="chart-box"></div>
@@ -849,11 +906,11 @@
           <h4><span lang="fr">3. Comment la lire</span><span lang="en">3. How to read it</span></h4>
           <ul lang="fr">
             <li>« approfondire » et « cruciale » portent l'essentiel des occurrences. Les autres mots ne comptent que quelques emplois par an.</li>
-            <li>Avec si peu d'occurrences, une année isolée bouge beaucoup. C'est exactement pourquoi l'Italie ne sert ici que de témoin.</li>
+            <li>Avec si peu d'occurrences, une année isolée bouge beaucoup. C'est pourquoi on lit l'Italie avec ses tests, jamais avec une bosse isolée.</li>
           </ul>
           <ul lang="en">
             <li>"approfondire" and "cruciale" carry most of the occurrences. The other words only count a few uses a year.</li>
-            <li>With so few occurrences, a single year moves a lot. That is exactly why Italy only serves as a control here.</li>
+            <li>With so few occurrences, a single year moves a lot. That is why Italy is read through its tests, never through a single bump.</li>
           </ul>
 
           <h4><span lang="fr">4. Dans le code</span><span lang="en">4. In the code</span></h4>

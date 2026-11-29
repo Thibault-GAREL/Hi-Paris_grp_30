@@ -26,6 +26,8 @@ SOURCE_LABELS = {
     "senat": "Sénat",
     "uk_commons": "UK Commons",
     "italia": "Italian Parliament",
+    "uk_open": "UK Commons (open data)",
+    "italia_open": "Italian Chamber (open data)",
 }
 SOURCE_COLORS = {
     "us_congress": "#257de0",
@@ -33,6 +35,8 @@ SOURCE_COLORS = {
     "senat": "#00b894",
     "uk_commons": "#f2a600",
     "italia": "#9b59b6",
+    "uk_open": "#9c6500",
+    "italia_open": "#5b2c83",
 }
 TEXT_PRIMARY = "#191919"
 TEXT_SECONDARY = "#666666"

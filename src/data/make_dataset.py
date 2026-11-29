@@ -65,6 +65,7 @@ def build_text_corpus(
 
 
 ITALY_SOURCE = "italia"
+OPEN_SOURCES = ["uk_open", "italia_open"]
 
 
 def build_italy_corpus(
@@ -186,11 +187,17 @@ def load_text_corpus(
         where `half` is 1 for January to June and 2 for July to December.
     """
     corpus = pd.read_parquet(cfg.PROCESSED_DIR / cfg.CORPUS_FILE)
+    extra = []
     italy_path = cfg.PROCESSED_DIR / cfg.ITALY_CORPUS_FILE
     if sources is not None and ITALY_SOURCE in list(sources) and italy_path.is_file():
-        italy = pd.read_parquet(italy_path)
+        extra.append(pd.read_parquet(italy_path))
+    # Open data extension (src/data/open_data.py), only when one of its sources is named.
+    open_path = cfg.PROCESSED_DIR / cfg.OPEN_CORPUS_FILE
+    if sources is not None and set(OPEN_SOURCES) & set(sources) and open_path.is_file():
+        extra.append(pd.read_parquet(open_path))
+    if extra:
         corpus = pd.concat(
-            [corpus.astype({"source": str, "split": str}), italy.astype({"source": str, "split": str})],
+            [part.astype({"source": str, "split": str}) for part in [corpus, *extra]],
             ignore_index=True,
         )
     corpus = corpus.dropna(subset=["date"])
