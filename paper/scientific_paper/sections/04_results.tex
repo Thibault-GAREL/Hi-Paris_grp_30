@@ -2,58 +2,46 @@
 
 \begin{table}[t]
 \centering
-\caption{Leaderboard scores (CCC) of label-free candidates.}
+\caption{Leaderboard scores (CCC, hidden test targets). Each line changes one thing.}
 \label{tab:emotion}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcc}
 \toprule
 Submission & Valence & Arousal \\
 \midrule
 Raw NRC lexicon means (baseline) & 0.27 & 0.13 \\
-Same means, half the spread & 0.18 & 0.08 \\
+Same means, half the spread (probe) & 0.18 & 0.08 \\
 KNN on lexicon-reliable speeches & 0.27 & 0.11 \\
-PCA-weighted composite (spread $\times$0.25) & 0.10 & 0.04 \\
-Equal-weight index, Eq.~\eqref{eq:index} & \textbf{0.30} & \textbf{0.37} \\
+PCA-weighted composite, shrunk (spread $\times$0.25) & 0.10 & 0.04 \\
+All cue families, Eq.~\eqref{eq:index} & 0.28 & 0.27 \\
+\quad + expressiveness cues in arousal & 0.27 & 0.32 \\
+Final: best cues of each, widened & \textbf{0.30} & \textbf{0.37} \\
 \quad recentred on 0.5 (expected, not scored) & 0.38 & 0.40 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Emotion.}
-Table~\ref{tab:emotion} shows that arousal gains most (0.13 to 0.37) from expressiveness cues that the lexicon ignores.
-Every failed candidate had a spread that was too narrow, which the CCC penalises (Eq.~\eqref{eq:ccc}): halving the lexicon spread drops valence from 0.27 to 0.18.
-Placing the index on the target's centre and spread should reach about 0.38 and 0.40, a value derived from the CCC algebra and not yet confirmed.
+\textbf{Scores.}
+Table~\ref{tab:emotion} reads as an ablation.
+Aggregating cue families doubles the arousal score (0.13 to 0.27), and cues outside the lexicon (address, questions, emotional magnitude) bring it to 0.32.
+Valence moves little (0.27 to 0.30): the lexicon already carries most of what our features can see.
+Every narrow candidate failed, as the CCC predicts (Eq.~\eqref{eq:ccc}): halving the lexicon spread drops valence from 0.27 to 0.18, and the shrunk composite scored 0.10.
+Widening the final index to the target's scale gives the last gain, and recentring it on 0.5 should reach about 0.38 and 0.40, a value derived from the CCC algebra and not yet confirmed.
 
-\begin{table}[t]
-\centering
-\caption{Marker words against the pre-ChatGPT trend (per million words, and share of speeches with a marker, \%). Bold: $|z|\geq2$.}
-\label{tab:tests}
-\footnotesize
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{lccccccc}
-\toprule
-Chamber & Year & Obs. & Exp. & Ratio & $z$ & \% sp. & Exp. \\
-\midrule
-\inputrows{tables/tests.tex}
-\bottomrule
-\end{tabular}
-\end{table}
-
-\textbf{AI vocabulary.}
-The US Congress leaves its trend one year after ChatGPT (Fig.~\ref{fig:index}, Table~\ref{tab:tests}): $\times\usRatio$ in 2024 ($z=\usZ$, Eq.~\eqref{eq:z}), still $\times\usDedupRatio$ once templates are removed.
-\usShare\,\% of its 2024 speeches hold a marker against \usShareExp\,\% expected, so at least \usGap\,\% of them moved towards LLM wording.
-The discovery confirms it with no list: \usWords{} words pass, \usReplicated\,\% replicate, and the strongest are praise (promising, unwavering, testament).
-No other chamber passes, and their discovered words are topics (end of life, farming, hereditary peers, regional autonomy).
-\placeboSig{} of \placeboN{} placebo tests is significant (Italy 2017), a reminder that one bump proves nothing.
+\textbf{Emotion across chambers.}
+On the test speeches (Fig.~\ref{fig:emotion}), English-speaking chambers are more positive (mean valence \valUs{} in the US Congress, \valUk{} in the Commons) than French ones (\valAn{} in the Assemblée, \valSenat{} in the Sénat).
+Mean arousal is close everywhere (\aroSenat{} to \aroAn{}), but it varies far more inside the French chambers (standard deviation \aroSdAn{} in the Assemblée against \aroSdUs{} in the US Congress).
+The Assemblée reaches its highest arousal in 2023, after the 2022 election left the government without an absolute majority, while the arousal of the Sénat has declined since 2012.
+Valence and arousal are nearly independent (correlation \corrVA{}).
 
 \textbf{Interpretation.}
-The UK Commons use the same English list and stay flat, so language does not explain the US rise.
-The Congressional Record prints prepared statements (tributes, congratulations), a written genre where drafting with an LLM is easy, while European records transcribe live debate.
-The US index fell from \usPeak{} to \usLast{} in late 2024, as LLM tells became known and newer models write differently: the trace may fade faster than the use.
+Part of the valence gap may be methodological: French lexicon scores are computed on a translation, which can flatten idioms and irony.
+The wider French arousal likely comes from source-language punctuation, since French transcripts keep exclamations and interjections that the US record smooths out.
+The 2023 peak matches a known period of conflict, but we did not test the link, and it should be read as a hypothesis.
 
 \textbf{Limits and next steps.}
-The emotion target comes from a model that reads speeches by chunks, and its centre 0.5 is a hypothesis.
-A word count shows a trend, never that a given speech was written by AI.
-The French and Italian lists are unvalidated translations, and the open data are a sample (one or two sittings a month) where Italy lacks mid-June to Nov. 2026.
-Next, we would annotate a sample of US speeches to test the written-genre hypothesis, learn French and Italian markers from known LLM text, and cross both tasks: do LLM-styled speeches carry a different emotional tone?
-Study run: \runName.
+The target comes from a model that reads speeches by chunks, and our best ranking correlates only about 0.4 with it.
+The centre 0.5 is a hypothesis, checked by one submission, and equal weights ignore how reliable each cue is.
+With 10 submissions, the leaderboard is our only validation, so we kept the number of tuned choices small (three scale parameters and the choice among candidates).
+Next, a small human-annotated sample would validate the cues, per-language calibration would correct the translation bias, and scoring speeches by chunks would mimic the target.

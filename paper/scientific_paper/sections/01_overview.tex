@@ -1,18 +1,19 @@
 \section{Overview}\label{sec:overview}
 
 \textbf{Problem statement.}
-Emotion and authorship shape how citizens read a debate.
-The organizers asked for the valence (unpleasant to pleasant) and the arousal (calm to excited) of each speech, but gave no training label and banned pretrained models.
-Since ChatGPT (30 Nov. 2022), a speech can also be drafted in seconds, and nobody knows how far this reached parliaments (tracks 5 and 2 of the challenge: generative AI, and comparing parliaments).
-Both questions call for measures that anyone can audit, built from word counts.
+How emotional a parliamentary speech is (its valence, from unpleasant to pleasant, and its arousal, from calm to excited) tells how heated a democracy debates, and comparing it across chambers and years needs one consistent measure.
+The challenge asks for both scores on every speech, but provides no training label, and pretrained models and AutoML are banned.
+The scores must therefore be rebuilt from the 214 features given with each speech, and the only feedback is 10 leaderboard submissions per target.
 
 \textbf{Our project.}
-We bring two contributions, both computed on a laptop CPU:
+We bring three contributions:
 \begin{itemize}
-\item a label-free emotion index (Section~\ref{sec:emotion}): 14 sign-fixed cues averaged with equal weights, then placed on the centre and spread of the target found by three leaderboard probes,
-\item an excess-vocabulary test after Kobak et al.~\cite{kobak2025delving} (Section~\ref{sec:vocab}), with placebo dates, template removal and a train/test replication, on five chambers. We extended the UK and Italian series to Nov. 2026 with open data, so every chamber is observed after ChatGPT.
+\item a label-free pipeline: a first lexicon-and-neighbours model (Section~\ref{sec:first}), then an equal-weight index of 14 sign-fixed cues (Section~\ref{sec:index}),
+\item a submission protocol where each candidate changes one thing only, so the leaderboard scores read as an ablation (Table~\ref{tab:emotion}),
+\item a probe design that identifies the metric and the scale of the target from three submissions (Section~\ref{sec:calib}).
 \end{itemize}
+Our societal study (generative AI in parliaments) is covered by the White Book and the website.
 
 \textbf{Our team.}
 Team Stonks gathers five students (authors above).
-We worked in two streams, emotion estimation and AI vocabulary, on one public repository with unit tests, MLflow tracking and a log where each leaderboard submission changes one thing only.
+We explored three model families in parallel (lexicon confidence with neighbours, PCA composite, equal-weight index) and merged them through one public repository with unit tests and MLflow tracking.

@@ -984,6 +984,60 @@
   </section>
 
   <!-- ========================================================== METHOD -->
+  <!-- ========================================================== TASK 1 FIGURES -->
+  <section id="task1">
+    <h2>🎭 <span lang="fr">Tâche 1 : les figures de la première approche</span><span lang="en">Task 1: figures of the first approach</span></h2>
+    <p class="section-intro" lang="fr">
+      Avant l'indice à poids égaux, une première approche combinait une confiance gaussienne sur le lexique NRC et des voisins pondérés dans un espace PCA (papier, section III-B).
+      Ses figures de diagnostic ne tiennent pas dans le papier de 2 pages, elles sont donc ici, telles que l'équipe les a produites (pages de la note méthodologique, en français).
+    </p>
+    <p class="section-intro" lang="en">
+      Before the equal-weight index, a first approach combined a Gaussian confidence on the NRC lexicon with weighted nearest neighbours in a PCA space (paper, Section III-B).
+      Its diagnostic figures do not fit in the 2-page paper, so they live here, as the team produced them (pages of the methodological note, in French).
+    </p>
+    <div class="card">
+      <h3><span lang="fr">Confiance gaussienne, corrélations, PCA et voisins</span><span lang="en">Gaussian confidence, correlations, PCA and neighbours</span></h3>
+      <p class="card-sub" lang="fr">Un clic sur une figure l'ouvre en grand. Ces figures portent sur l'approche exploratoire, pas sur l'indice final (0,30 et 0,37 au leaderboard).</p>
+      <p class="card-sub" lang="en">Click a figure to open it full size. They describe the exploratory approach, not the final index (0.30 and 0.37 on the leaderboard).</p>
+      <details class="explain" data-title-fr="Voir les 7 figures" data-title-en="Show the 7 figures">
+        <div class="explain-body">
+          <div class="task1-figs">
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig1_gaussian_confidence.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig1_gaussian_confidence.webp" alt="Gaussian confidence of the lexicon estimate: a concentrated speech (P = 0.98) against a dispersed one (P = 0.40). Speech excerpts removed." loading="lazy"></a>
+            <figcaption><span lang="en">Gaussian confidence of the lexicon estimate: a concentrated speech (P = 0.98) against a dispersed one (P = 0.40). Speech excerpts removed.</span><span lang="fr">Confiance gaussienne de l'estimation lexicale : un discours concentré (P = 0,98) face à un discours dispersé (P = 0,40). Extraits de discours retirés.</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig2a_pearson_valence.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig2a_pearson_valence.webp" alt="Pearson correlations of the 28 valence inputs." loading="lazy"></a>
+            <figcaption><span lang="en">Pearson correlations of the 28 valence inputs.</span><span lang="fr">Corrélations de Pearson des 28 variables de valence.</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig2b_pearson_arousal.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig2b_pearson_arousal.webp" alt="Pearson correlations of the 28 arousal inputs." loading="lazy"></a>
+            <figcaption><span lang="en">Pearson correlations of the 28 arousal inputs.</span><span lang="fr">Corrélations de Pearson des 28 variables d'arousal.</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig3_feature_clustering.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig3_feature_clustering.webp" alt="Hierarchical clustering of the features (distance 1 − |ρ|): 28 representatives kept in valence, 22 in arousal." loading="lazy"></a>
+            <figcaption><span lang="en">Hierarchical clustering of the features (distance 1 − |ρ|): 28 representatives kept in valence, 22 in arousal.</span><span lang="fr">Clustering hiérarchique des variables (distance 1 − |ρ|) : 28 représentantes gardées en valence, 22 en arousal.</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig4_pca_projection.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig4_pca_projection.webp" alt="Speeches in the PCA space: 13 components keep 91% of the variance in valence, 16 keep 99% in arousal." loading="lazy"></a>
+            <figcaption><span lang="en">Speeches in the PCA space: 13 components keep 91% of the variance in valence, 16 keep 99% in arousal.</span><span lang="fr">Discours dans l'espace PCA : 13 composantes gardent 91 % de la variance en valence, 16 en gardent 99 % en arousal.</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig5_weighted_knn.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig5_weighted_knn.webp" alt="Weighted nearest neighbours: example estimates from 5 neighbours (valence) and 3 (arousal)." loading="lazy"></a>
+            <figcaption><span lang="en">Weighted nearest neighbours: example estimates from 5 neighbours (valence) and 3 (arousal).</span><span lang="fr">Voisins pondérés : exemples d'estimation à partir de 5 voisins (valence) et 3 (arousal).</span></figcaption>
+          </figure>
+          <figure class="task1-fig">
+            <a href="assets/img/task1/fig6_choice_of_k.webp" target="_blank" rel="noopener"><img src="assets/img/task1/fig6_choice_of_k.webp" alt="Choice of K: error against the NRC lexicon proxy, not against the official target." loading="lazy"></a>
+            <figcaption><span lang="en">Choice of K: error against the NRC lexicon proxy, not against the official target.</span><span lang="fr">Choix de K : erreur face au proxy du lexique NRC, et non face à la cible officielle.</span></figcaption>
+          </figure>
+          </div>
+          <p lang="fr">Les images sont extraites par <code>python -m src.web.make_task1_figures</code>. Les quatre citations de discours de la figure 1 sont effacées : les données du concours ne sont pas redistribuées et aucun député n'est nommé.</p>
+          <p lang="en">The images are extracted by <code>python -m src.web.make_task1_figures</code>. The four speech quotes of figure 1 are blanked: the competition data are not redistributed and no member is named.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section id="method">
     <h2>🧭 <span lang="fr">Méthode et limites</span><span lang="en">Method and limits</span></h2>
 

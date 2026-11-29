@@ -2054,3 +2054,9 @@ footer p {
     animation: none;
   }
 }
+
+/* Task 1 appendix: the diagnostic figures of the first approach, as white pages. */
+.task1-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+.task1-fig { margin: 0; }
+.task1-fig img { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; box-shadow: var(--shadow); }
+.task1-fig figcaption { font-size: 0.85rem; margin-top: 0.4rem; opacity: 0.85; }

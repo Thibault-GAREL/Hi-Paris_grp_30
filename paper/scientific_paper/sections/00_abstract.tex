@@ -1,9 +1,8 @@
 \begin{abstract}
-Parliamentary records are public, large and unlabelled.
-We study \nSpeeches{} speeches (2012 to 2026) from the US Congress, the French National Assembly and Senate, the UK House of Commons and the Italian Chamber of Deputies, with no label and no pretrained model.
-First, we estimate the valence and arousal of each speech with an equal-weight index of 14 cues whose sign is fixed by their meaning, calibrated under a concordance correlation.
-It scores 0.30 and 0.37 on the leaderboard, against 0.27 and 0.13 for the raw lexicon.
-Second, we test whether ChatGPT left a trace in political vocabulary with an excess-vocabulary design.
-The US Congress used \usRatio{} times more LLM-style words in 2024 than its pre-ChatGPT trend predicts ($z=\usZ$), while the French, British and Italian chambers stay within their noise.
-Since the UK Commons use the same English words and stay flat, the trace follows written statements rather than the language.
+We estimate the valence and arousal of 1.24\,M parliamentary speeches from four chambers (US Congress, French National Assembly and Senate, UK House of Commons) with no training label and no pretrained model.
+A first approach combines a Gaussian confidence on the NRC lexicon with weighted nearest neighbours, but it cannot see beyond the lexicon and squeezes its predictions towards the mean.
+Our final model is an equal-weight index of 14 cues whose sign is fixed by their meaning (4 for valence, 10 for arousal), corrected for negation and widened to the scale of the target.
+It reaches a concordance of 0.30 in valence and 0.37 in arousal on the leaderboard, against 0.27 and 0.13 for the raw lexicon, and arousal gains most from cues outside the lexicon.
+Three probe submissions show that the metric behaves like a concordance correlation, which explains why every narrow prediction failed.
+On the \nTest{} test speeches, the index finds English-speaking chambers more positive than French ones and the highest arousal of the National Assembly in 2023.
 \end{abstract}
