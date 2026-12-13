@@ -234,17 +234,6 @@ u = (mean(p) - mean(y)) / sqrt(std(p) × std(y))
 
 ## 💻 Run it on Your PC
 Clone the repository and install dependencies:
-```bash& c:\0-Code_py_temp\pytorch_py310\Scripts\Activate.ps1
-cd "D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30"
-
-# 1. entraîner l'index (sans étiquette) et écrire outputs\submissions\cfinal.csv
-python -m src.models.train_index cfinal
-# 2. recentrer pour le CCC, écrit outputs\results\probes\submission_cfinal_ccc_c050.csv
-python -m src.models.ccc_recenter --input outputs/submissions/cfinal.csv --score-valence 0.30 --score-arousal 0.37
-# 3. run en direct (évaluation de 16 h), écrit outputs\predictions\live_predictions.csv
-python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000
-```
-
 ```bash
 git clone https://github.com/Thibault-GAREL/Hi-Paris_grp_30.git
 cd Hi-Paris_grp_30
@@ -267,7 +256,7 @@ python -m src.web.build_site                # then open web/index.html
 ```bash
 python -m src.models.train_index cfinal   # fits the index on train, writes outputs/submissions/cfinal.csv
 python -m src.models.ccc_recenter --input outputs/submissions/cfinal.csv --score-valence 0.30 --score-arousal 0.37
-python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000   # live run of the index
+python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000   # live run: index + recentring
 ```
 
 </details>

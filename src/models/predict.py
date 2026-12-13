@@ -1,59 +1,118 @@
 # The present code is developed during a contest called « HI!CKATHON » organized at the request of HEC Paris and Institut Polytechnique de Paris, in the context of the Hi ! PARIS Center
 # Copyright (C) 2026 Hi!ckathon #7, Group 30. LGPL-3.0-or-later, see LICENSE.
-"""Preprocess a raw CSV and predict valence and arousal with the fitted model.
+"""Live run: preprocessing + inference of the final task 1 model on a raw organizers' CSV.
 
-This is the command of the live code assessment (10,000 rows), from the project root:
+Nothing is trained here. Two small JSON files are reloaded:
+1. the emotion index fitted by `python -m src.models.train_index cfinal`
+   (outputs/models/emotion-index-cfinal_run-XX/model.json),
+2. the CCC recentring written by `python -m src.models.ccc_recenter`
+   (outputs/models/ccc-recenter/cfinal_ccc_c050.json): a fixed affine map onto
+   the target's centre (0.5) and spread. It is the submitted model (0.42 / 0.43).
 
-    python -m src.models.predict --input Info/sample_x_test.csv
+Only the 24 columns the index needs are read, so 10 000 rows take under a second.
 
-It reads the organizers' CSV as is, applies the model fitted by
-`python -m src.models.make_submission` (the latest one by default) and writes
-outputs/predictions_<input name>.csv (never versioned).
+Usage (the code assessment), from the project root:
+    python -m src.models.predict --input Info/sample_x_test.csv --nrows 10000
+    python -m src.models.predict --input Info/sample_x_test.csv --no-recenter   # index alone
 """
 
 from __future__ import annotations
 
 import argparse
-import re
 import time
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 from src.config import PROJECT_ROOT
-from src.data.make_dataset import read_feature_csv
-from src.models import calibrated_lexicon
+from src.models import ccc_recenter
+from src.models.emotion_index import SUBMISSION_COLUMNS, EmotionIndexModel
 
-MODELS_ROOT = PROJECT_ROOT / "outputs" / "models"
-RUN_PATTERN = re.compile(r"^vad-lexicon_run-(\d+)_date-")
-MODEL_FILE = "calibrated_lexicon.json"
+MODELS_DIR = PROJECT_ROOT / "outputs" / "models"
+DEFAULT_CANDIDATE = "cfinal"
 
 
-def latest_model() -> Path:
-    """The calibrated_lexicon.json of the most recent run."""
-    runs = [(int(m.group(1)), p / MODEL_FILE) for p in MODELS_ROOT.iterdir()
-            if (m := RUN_PATTERN.match(p.name)) and (p / MODEL_FILE).is_file()]
+def latest_model_path(candidate: str) -> Path:
+    """Most recent `model.json` saved for a candidate (run folders sort by name)."""
+    runs = sorted(MODELS_DIR.glob(f"emotion-index-{candidate}_run-*/model.json"))
     if not runs:
-        raise SystemExit("no fitted model, run `python -m src.models.make_submission` first")
-    return max(runs)[1]
+        raise FileNotFoundError(
+            f"no fitted model for {candidate!r} in {MODELS_DIR}. "
+            f"Fit it first: python -m src.models.train_index {candidate}"
+        )
+    return runs[-1]
 
 
-def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Predict valence and arousal for a raw CSV.")
-    parser.add_argument("--input", required=True, help="organizers' CSV (same columns as x_test_final.csv)")
-    parser.add_argument("--model", help="calibrated_lexicon.json (default: the latest run)")
-    parser.add_argument("--output", help="output CSV (default: outputs/predictions_<input>.csv)")
-    args = parser.parse_args(argv)
+def recenter_path(candidate: str) -> Path:
+    """Constants of the CCC recentring written by `src.models.ccc_recenter`."""
+    path = ccc_recenter.MODEL_DIR / f"{candidate}_ccc_c050.json"
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"no recentring constants in {path}. Write them first: python -m src.models.ccc_recenter "
+            f"--input outputs/submissions/{candidate}.csv --score-valence 0.30 --score-arousal 0.37"
+        )
+    return path
 
+
+def preprocess(path: Path, columns: list[str], nrows: int | None) -> pd.DataFrame:
+    """Read only the model's columns, check them, and cast features to float.
+
+    Raises a clear error if a column is missing, reports and keeps missing values
+    (the model fills them with the train medians).
+    """
+    header = pd.read_csv(path, nrows=0).columns
+    missing = [c for c in columns if c not in header]
+    if missing:
+        raise ValueError(f"{path.name} lacks the columns {missing}")
+    df = pd.read_csv(path, usecols=columns, nrows=nrows)
+    features = [c for c in columns if c != "id"]
+    df[features] = df[features].astype("float64")
+    n_missing = int(df[features].isna().sum().sum())
+    if n_missing:
+        print(f"preprocess: {n_missing} missing values, filled with train medians")
+    return df
+
+
+def run(model_path: Path, recenter: Path | None, input_path: Path, nrows: int | None,
+        output: Path) -> pd.DataFrame:
+    """Load the model, preprocess the CSV, predict, recentre, write and summarise."""
     start = time.time()
-    model_path = Path(args.model) if args.model else latest_model()
-    features = read_feature_csv(Path(args.input))
-    print(f"input    : {args.input}, {len(features):,} rows, {features.shape[1]} columns (text left out)")
-    predictions = calibrated_lexicon.predict(features, calibrated_lexicon.load(model_path))
-    out_path = Path(args.output) if args.output else PROJECT_ROOT / "outputs" / f"predictions_{Path(args.input).stem}.csv"
-    predictions.to_csv(out_path, index=False, float_format="%.6f", lineterminator="\n")
-    print(f"model    : {model_path.relative_to(PROJECT_ROOT)}")
-    print(f"output   : {out_path}")
-    print(predictions.describe().loc[["mean", "std", "min", "max"]].round(3).to_string())
-    print(f"done in {time.time() - start:.1f} s")
+    model = EmotionIndexModel.load(model_path)
+    print(f"model     : {model.name} ({model_path.relative_to(PROJECT_ROOT)})")
+
+    df = preprocess(input_path, model.required_columns(), nrows)
+    print(f"preprocess: {len(df):,} speeches, {df.shape[1]} columns read from {input_path.name}")
+
+    pred = model.predict(df)
+    if recenter is not None:
+        pred = ccc_recenter.apply(pred, recenter)
+        print(f"recentre  : {recenter.relative_to(PROJECT_ROOT)}")
+    else:
+        print("recentre  : skipped (--no-recenter), raw index")
+    if not np.isfinite(pred[SUBMISSION_COLUMNS[1:]].to_numpy()).all():
+        raise ValueError("non-finite predictions")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    pred.to_csv(output, index=False, float_format="%.6f")
+
+    summary = pred[SUBMISSION_COLUMNS[1:]].describe().loc[["mean", "std", "min", "max"]]
+    print(summary.round(4).to_string())
+    print(f"output    : {output} written in {time.time() - start:.1f} s")
+    return pred
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Task 1 model: preprocessing + inference")
+    parser.add_argument("--input", type=Path, default=PROJECT_ROOT / "Info" / "sample_x_test.csv")
+    parser.add_argument("--nrows", type=int, default=None, help="read only the first rows")
+    parser.add_argument("--candidate", default=DEFAULT_CANDIDATE)
+    parser.add_argument("--model", type=Path, default=None, help="explicit model.json path")
+    parser.add_argument("--no-recenter", action="store_true", help="output the raw index")
+    parser.add_argument("--output", type=Path, default=PROJECT_ROOT / "outputs" / "predictions" / "live_predictions.csv")
+    args = parser.parse_args()
+    model_path = args.model or latest_model_path(args.candidate)
+    recenter = None if args.no_recenter else recenter_path(args.candidate)
+    run(model_path, recenter, args.input, args.nrows, args.output)
 
 
 if __name__ == "__main__":

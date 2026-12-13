@@ -10,6 +10,9 @@ c[0-9]*_*.csv
 y_test*.csv
 # Teammates drop their prediction files here under any name: none of them is versioned
 /outputs/results/*.csv
+# Task 1 files written by train_index and predict (test ids or rows of the data)
+outputs/submissions/
+outputs/predictions/
 
 # .gitignore template for a new AI/ML project of Thibault GAREL.
 # THIS FILE IS THE SINGLE SOURCE. Copy it as .gitignore at the project root, never retype

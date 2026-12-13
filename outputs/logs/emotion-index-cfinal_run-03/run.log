@@ -1,0 +1,19 @@
+[15:59:38] === emotion-index-cfinal_run-03 ===
+[15:59:38] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[15:59:44] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[15:59:44] git      : 6d12cff (main, modifie)
+[15:59:44] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\emotion-index-cfinal_run-03\run.log
+[15:59:47] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run 905a0873836846648b889415d0ebd2f9)
+[15:59:47] config   : candidate=cfinal, columns=['ctx_extreme_negative_fraction', 'ctx_extreme_positive_fraction', 'ctx_high_arousal_fraction', 'ctx_lexical_emotional_magnitude_mean', 'ctx_negation_scope_hit_fraction', 'ctx_negation_scope_valence_mean', 'ctx_negative_high_arousal_fraction', 'en_confrontation_density', 'en_emphasis_density', 'en_intensifier_density', 'en_negative_frame_density', 'en_positive_frame_density', 'en_pronoun_you_density', 'exclamation_density', 'id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_fraction_above_060', 'nrc_V_frac, valence.nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)=1, valence.ctx_extreme_positive_fraction - ctx_extreme_negative_fraction=1, valence.nrc_V_fraction_above_060 - nrc_V_fraction_below_040=1, valence.en_positive_frame_density - en_negative_frame_density=1 ...
+[15:59:47]            detail complet dans config.json
+[15:59:47] mlflow desactive apres une erreur : MlflowException
+[15:59:47] train    : 869,896 speeches, 24 columns
+[15:59:49] model    : saved to outputs\models\emotion-index-cfinal_run-03_date-2026-11-29\model.json
+[15:59:49]   valence/tau2_shortest_decile 1.9087  valence/tau2_median_decile 0.2265  valence/out_std 0.0639
+[15:59:49]   arousal/tau2_shortest_decile 0.6908  arousal/tau2_median_decile 0.0403  arousal/out_std 0.0565
+[15:59:51]   test/valence_chunks_weighted_mean_mean 0.5647  test/valence_chunks_weighted_mean_std 0.0925
+[15:59:51]   test/arousal_chunks_weighted_mean_mean 0.4654  test/arousal_chunks_weighted_mean_std 0.0872
+[15:59:51] submit   : outputs\submissions\cfinal.csv (372,812 rows, format OK) in 3.6 s
+[15:59:51] --- termine en 00:12 ---
+[15:59:51] final    : valence/tau2_shortest_decile 1.9087  valence/tau2_median_decile 0.2265  valence/out_std 0.0639  arousal/tau2_shortest_decile 0.6908  arousal/tau2_median_decile 0.0403  arousal/out_std 0.0565  test/valence_chunks_weighted_mean_mean 0.5647  test/valence_chunks_weighted_mean_std 0.0925  test/arousal_chunks_weighted_mean_mean 0.4654  test/arousal_chunks_weighted_mean_std 0.0872
+[15:59:51] modeles  : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\models\emotion-index-cfinal_run-03_date-2026-11-29

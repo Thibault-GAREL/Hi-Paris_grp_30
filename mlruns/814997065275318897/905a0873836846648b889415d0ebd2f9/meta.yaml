@@ -1,0 +1,14 @@
+artifact_uri: file:///D:/Ecole/travail-ECE-Annee5/Cours/Hackathon%20Hi%21Paris/Hi%21Paris_grp_30/mlruns/814997065275318897/905a0873836846648b889415d0ebd2f9/artifacts
+end_time: 1795964391258
+entry_point_name: ''
+experiment_id: '814997065275318897'
+lifecycle_stage: active
+run_id: 905a0873836846648b889415d0ebd2f9
+run_name: emotion-index-cfinal_run-03
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1795964387609
+status: 3
+tags: []
+user_id: garel

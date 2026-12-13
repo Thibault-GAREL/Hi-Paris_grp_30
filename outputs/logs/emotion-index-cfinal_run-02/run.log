@@ -1,0 +1,9 @@
+[15:55:41] === emotion-index-cfinal_run-02 ===
+[15:55:41] projet   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30
+[15:55:48] python   : 3.10.0 | torch 2.5.1+cu121, cuda sur NVIDIA GeForce GTX 1660 Ti with Max-Q Design (6.0 Go)
+[15:55:48] git      : 6d12cff (main, modifie)
+[15:55:48] logs     : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\outputs\logs\emotion-index-cfinal_run-02\run.log
+[15:55:51] mlflow   : D:\Ecole\travail-ECE-Annee5\Cours\Hackathon Hi!Paris\Hi!Paris_grp_30\mlruns (experience Hi!Paris_grp_30, run d4a6cbe99ae84fd1b436b409ed782a27)
+[15:55:51] config   : candidate=cfinal, columns=['ctx_extreme_negative_fraction', 'ctx_extreme_positive_fraction', 'ctx_high_arousal_fraction', 'ctx_lexical_emotional_magnitude_mean', 'ctx_negation_scope_hit_fraction', 'ctx_negation_scope_valence_mean', 'ctx_negative_high_arousal_fraction', 'en_confrontation_density', 'en_emphasis_density', 'en_intensifier_density', 'en_negative_frame_density', 'en_positive_frame_density', 'en_pronoun_you_density', 'exclamation_density', 'id', 'nrc_A_mean', 'nrc_A_std', 'nrc_V_fraction_above_060', 'nrc_V_frac, valence.nrc_V_mean - 1.74 * ctx_negation_scope_hit_fraction * (ctx_negation_scope_valence_mean - 0.5)=1, valence.ctx_extreme_positive_fraction - ctx_extreme_negative_fraction=1, valence.nrc_V_fraction_above_060 - nrc_V_fraction_below_040=1, valence.en_positive_frame_density - en_negative_frame_density=1 ...
+[15:55:51]            detail complet dans config.json
+[15:55:51] mlflow desactive apres une erreur : MlflowException
